@@ -411,6 +411,76 @@ input::placeholder{color:rgba(255,255,255,.55)}
  </div>
 </section>
 
+<style>
+#pos{position:fixed;inset:0;z-index:70;display:flex;padding:14px;background:rgba(10,4,2,.64);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto;transition:opacity .3s}
+#pos.hide{opacity:0;pointer-events:none}
+.posBox{display:grid;grid-template-columns:min(320px,88vw);grid-template-areas:"track" "term" "rcpt" "btn";row-gap:0;margin:auto}
+#pos:not(.hide) .posBox{animation:posIn .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes posIn{from{transform:translateY(40px) scale(.92);opacity:0}}
+.posTrack{grid-area:track;position:relative;height:66px;margin:0 8px;z-index:1}
+.posCard{position:absolute;left:0;top:0;width:46%;aspect-ratio:1.586;border-radius:9px;background:radial-gradient(circle at 80% 22%,rgba(255,228,160,.5) 0 10%,transparent 11%),linear-gradient(140deg,#5e1f0c,#9c4220 40%,#c9773b 75%,#e6b06a);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.22);color:#fff8ec;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;container-type:inline-size;overflow:hidden;will-change:transform}
+.posTrack.drag .posCard{cursor:grabbing}
+.posCard b{position:absolute;top:7%;left:8%;font:900 11px 'Reem Kufi',Cairo,sans-serif;font-size:10.5cqw;white-space:nowrap}
+.posCard svg{position:absolute;top:40%;left:8%;width:18%}
+.posCard em{position:absolute;top:41%;right:8%;font:900 10px 'Courier New',ui-monospace,monospace;font-size:9cqw;font-style:normal;letter-spacing:.04em}
+.posCard.wig{animation:posWig .5s}
+@keyframes posWig{25%{transform:translateX(14px)}55%{transform:translateX(-4px)}80%{transform:translateX(6px)}}
+.posArrow{position:absolute;right:6px;top:16px;font:900 24px sans-serif;color:#f5c542;letter-spacing:-5px;animation:posArr 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes posArr{0%,100%{transform:translateX(-8px);opacity:.3}50%{transform:translateX(4px);opacity:1}}
+#pos:not(.ready) .posArrow{display:none}
+.term{grid-area:term;position:relative;z-index:2;border-radius:22px;background:linear-gradient(#3b3b44,#1c1c21);padding:30px 16px 16px;box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.term .lip{position:absolute;left:8px;right:8px;top:0;height:7px;border-radius:0 0 5px 5px;background:#08080a;box-shadow:inset 0 3px 4px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.12)}
+.lcd{background:linear-gradient(#1c3c1f,#0e2511);border-radius:12px;padding:10px 12px;min-height:122px;font:700 15px/1.5 'Courier New',ui-monospace,monospace;color:#b8f5aa;text-shadow:0 0 6px rgba(140,255,120,.45);box-shadow:inset 0 3px 10px rgba(0,0,0,.7),0 0 0 3px #0d0d10;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.lcd div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.5em}
+.lcd .l1{font-size:12px;opacity:.75;letter-spacing:.1em}
+.lcd .l3{font-size:19px}
+.lcd .blink{animation:lcdB 1s steps(2) infinite}
+@keyframes lcdB{50%{opacity:.15}}
+.lcd .ok{color:#86ff7e}.lcd .bad{color:#ff9a88}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px;max-height:200px;overflow:hidden;transition:max-height .5s,opacity .4s,margin .5s}
+.keys i{font-style:normal;display:grid;place-items:center;height:24px;border-radius:7px;background:linear-gradient(#5a5a64,#3b3b43);color:#eee;font:800 12px sans-serif;box-shadow:0 2px 0 #111114}
+.keys i.r{background:#c0392b}.keys i.g{background:#1e8c45}
+#pos.done .keys{max-height:0;opacity:0;margin-top:0}
+.term .brand{text-align:center;margin-top:10px;font:800 11px sans-serif;letter-spacing:.14em;color:#9b9ba8}
+.term .pslot{height:6px;margin:10px 22px 0;border-radius:3px;background:#08080a;box-shadow:inset 0 2px 3px rgba(0,0,0,.95)}
+.rcpt{grid-area:rcpt;position:relative;z-index:1;margin:-10px 36px 0;max-height:0;overflow:hidden;transition:max-height 1.7s linear}
+#pos.done .rcpt{max-height:360px}
+.rin{background:#fffdf5;color:#262626;font:700 12px/1.55 'Courier New',ui-monospace,monospace;padding:20px 12px 22px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.rin .rh{text-align:center;font-weight:900}.rin .rs{text-align:center;font-size:11px;opacity:.7}
+.rin .rr{display:flex;justify-content:space-between;gap:10px}.rin .rr span:last-child{white-space:nowrap;direction:ltr}
+.rin .rb{font-weight:900;font-size:13px}
+.rin hr{border:0;border-top:1.5px dashed #9a9a9a;margin:6px 0}
+.rin .rh,[dir=rtl] .rin,[dir=rtl] .lcd{font-family:Cairo,'Segoe UI',Tahoma,sans-serif}[dir=rtl] .lcd .l3{font-size:20px}
+#posCancel,#posDone{grid-area:btn;margin-top:14px}
+#pos.done #posCancel,#pos:not(.done) #posDone{display:none}
+@media (max-height:520px){
+.posBox{grid-template-columns:min(290px,48vw) 210px;grid-template-areas:"track rcpt" "term rcpt" "btn rcpt";column-gap:18px}
+.keys{display:none}
+.lcd{min-height:100px;font-size:14px}
+.term{padding-top:24px;padding-bottom:12px}
+.rcpt{margin:0;align-self:start}
+#posCancel,#posDone{margin-top:12px;min-height:48px}
+}
+</style>
+<div id="pos" class="hide" role="dialog" aria-modal="true">
+ <div class="posBox">
+  <div class="posTrack" id="posTrack" dir="ltr">
+   <div class="posCard" id="posCard" tabindex="0" aria-label="Badia card: slide it to the right to pay"><b>بنك البادية</b><svg viewBox="0 0 54 42"><rect x="1" y="1" width="52" height="40" rx="8" fill="#e2b545" stroke="#8a6212" stroke-width="1.5"/><path d="M1 15h16m20 0h16M1 27h16m20 0h16M17 1v40M37 1v40" stroke="#8a6212" stroke-width="1.6" fill="none"/></svg><em id="posCardN">•••• 0000</em></div>
+   <div class="posArrow">›››</div>
+  </div>
+  <div class="term">
+   <div class="lip"></div>
+   <div class="lcd" id="posLcd"><div class="l1" id="posL1"></div><div class="l2" id="posL2"></div><div class="l3" id="posL3"></div><div class="l4" id="posL4"></div></div>
+   <div class="keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="r">✕</i><i>0</i><i class="g">✓</i></div>
+   <div class="brand">BADIA POS · بنك البادية</div>
+   <div class="pslot"></div>
+  </div>
+  <div class="rcpt" id="posRcpt"><div class="rin" id="posRin"></div></div>
+  <button class="btn ghost" id="posCancel">Cancel</button>
+  <button class="btn g" id="posDone">Done</button>
+ </div>
+</div>
+
 <!-- SHOP -->
 <section id="sShop" class="scr hide">
  <div class="panel shopP">
@@ -1025,11 +1095,13 @@ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ff9a5c');g.addColorSt
 if(tab==='power'){const div=document.createElement('div');const img=new Image();img.onload=()=>{c.drawImage(img,w/2-30,h/2-34,60,60)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PUI[id].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" '));return}
 const e=Object.assign({},u.equip),ch=Object.assign({},u.char);if(tab==='rider')applyRider(ch,id);else e[tab]=id;const k=Math.min(.52,h/180);c.save();c.translate(w/2-12*k,h-14);c.scale(k,k);drawCamel(c,0,0,.7,'run',lookOf(e,ch));c.restore()})}
 $('#shopTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){shopTab=b.dataset.tab;$('#shopMsg').textContent='';renderShop();}};
-$('#shopGrid').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;const u=curU();if(!u)return;const [tab,id]=b.dataset.buy.split(':'),m=$('#shopMsg');m.textContent='';
-if(tab==='power'){const it=SHOP.power.find(x=>x[0]===id);if(u.wallet<it[1]){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return}u.wallet-=it[1];u.items[id]++;u.use[id]=true}
-else if(tab==='city'){const i=id,it=SHOP.city.find(x=>x[0]===i);if(u.cities.includes(i))return;if(u.wallet<it[1]){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return}u.wallet-=it[1];u.cities.push(i);G.startCity=i}
-else{const it=SHOP[tab].find(x=>x[0]===id);if(!owns(u,tab,id,it[1])){if(u.wallet<it[1]){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return}u.wallet-=it[1];u.owned[tab+':'+id]=true}if(tab==='rider')applyRider(u.char,id);else u.equip[tab]=id}
-saveUsers();sfx.kn();m.style.color='#9ff0b8';m.textContent=t('bought');setTimeout(()=>{if(m.textContent===t('bought'))m.textContent=''},1500);refresh();renderShop()};
+$('#shopGrid').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;const u=curU();if(!u)return;const [tab,id]=b.dataset.buy.split(':'),m=$('#shopMsg'),ar=S.lang==='ar';m.textContent='';
+let price=0,label='',grant=null;
+if(tab==='power'){const it=SHOP.power.find(x=>x[0]===id);price=it[1];label=ar?it[3]:it[2];grant=()=>{u.items[id]++;u.use[id]=true}}
+else if(tab==='city'){const it=SHOP.city.find(x=>x[0]===id);if(u.cities.includes(id))return;const C0=CITIES[CI(id)];price=it[1];label=ar?C0.ar:C0.en;grant=()=>{u.cities.push(id);G.startCity=id}}
+else{const it=SHOP[tab].find(x=>x[0]===id);const eq=()=>{if(tab==='rider')applyRider(u.char,id);else u.equip[tab]=id};if(owns(u,tab,id,it[1])){eq();saveUsers();sfx.click();refresh();renderShop();return}price=it[1];label=ar?it[3]:it[2];grant=()=>{u.owned[tab+':'+id]=true;eq()}}
+if(u.wallet<price){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return}
+posPay(price,label,()=>{u.wallet-=price;grant();saveUsers();refresh()}).then(ok=>{if(!ok)return;sfx.kn();m.style.color='#9ff0b8';m.textContent=t('bought');setTimeout(()=>{if(m.textContent===t('bought'))m.textContent=''},1500);refresh();renderShop()})};
 $('#shopBtn').onclick=()=>{sfx.click();$('#shopMsg').textContent='';show('sShop');renderShop()};
 $('#shopBack').onclick=()=>goMenu();
 $('#startChips').onclick=e=>{const b=e.target.closest('[data-sc]');if(b){G.startCity=b.dataset.sc;sfx.click();refresh()}};
@@ -1309,10 +1381,11 @@ CH_OPTS.forEach(row=>{if(row.only&&row.only!==u.char.g)return;h+=`<div class="or
 if(row.shop)SHOP[row.k].forEach(([id,p,en,a],i)=>{const has=owns(u,row.k,id,p),on=u.equip[row.k]===id;h+=`<button data-k="${row.k}" data-i="${i}" class="${on?'on':''}">${ar?a:en}${has?'':' '+cn+p}</button>`});
 else row.opts.forEach((o,i)=>{const on=u.char[row.k]===o[0];if(row.sw)h+=`<button data-k="${row.k}" data-i="${i}" class="sw ${on?'on':''}" style="background:${o[1]}" aria-label="${row.en} ${i+1}"></button>`;else{const lock=o[3]&&!u.owned[o[4]];h+=`<button data-k="${row.k}" data-i="${i}" class="${on?'on':''}">${ar?o[2]:o[1]}${lock?' '+cn+o[3]:''}</button>`}});
 h+='</div></div>'});$('#chOpts').innerHTML=h}
-function chBuy(u,p){const m=$('#chMsg');if(u.wallet<p){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return false}u.wallet-=p;m.style.color='#9ff0b8';m.textContent=t('bought');setTimeout(()=>{if(m.textContent===t('bought'))m.textContent=''},1500);sfx.kn();return true}
+function chPay(u,p,label,grant){const m=$('#chMsg');if(u.wallet<p){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return}posPay(p,label,()=>{u.wallet-=p;grant();saveUsers();refreshLook();refresh()},T2('Character shop','متجر الشخصية')).then(ok=>{if(!ok)return;m.style.color='#9ff0b8';m.textContent=t('bought');setTimeout(()=>{if(m.textContent===t('bought'))m.textContent=''},1500);sfx.kn();refreshLook();renderChar();refresh()})}
 $('#chOpts').onclick=e=>{const b=e.target.closest('[data-k]');const u=curU();if(!b||!u)return;const k=b.dataset.k,i=+b.dataset.i,row=CH_OPTS.find(r=>r.k===k);if(!row)return;$('#chMsg').textContent='';
-if(row.shop){const it=SHOP[k][i];if(!owns(u,k,it[0],it[1])){if(!chBuy(u,it[1]))return;u.owned[k+':'+it[0]]=true}u.equip[k]=it[0]}
-else{const o=row.opts[i];if(o[3]&&!u.owned[o[4]]){if(!chBuy(u,o[3]))return;u.owned[o[4]]=true}u.char[k]=o[0];if(!o[3])sfx.click()}
+const ar=S.lang==='ar';
+if(row.shop){const it=SHOP[k][i];if(!owns(u,k,it[0],it[1])){chPay(u,it[1],ar?it[3]:it[2],()=>{u.owned[k+':'+it[0]]=true;u.equip[k]=it[0]});return}u.equip[k]=it[0]}
+else{const o=row.opts[i];if(o[3]&&!u.owned[o[4]]){chPay(u,o[3],ar?o[2]:o[1],()=>{u.owned[o[4]]=true;u.char[k]=o[0]});return}u.char[k]=o[0];if(!o[3])sfx.click()}
 saveUsers();refreshLook();renderChar();refresh()};
 $('#cName').addEventListener('input',()=>{const u=curU();if(!u)return;u.char.cname=$('#cName').value.replace(/\s+/g,' ').trimStart().slice(0,14);saveUsers();refreshLook();refresh()});
 $('#chRand').onclick=()=>{const u=curU();if(!u)return;const r=a=>a[Math.random()*a.length|0],c=u.char;c.g=r(['boy','girl']);c.skin=Math.random()*SKINS.length|0;c.hij=r(Object.keys(HIJ));c.cl=r(Object.keys(CLOTH));c.face=r(['none','mus','beard']);c.head=r(['red','kufi','none'].concat(u.owned['rider:black']?['black']:[],u.owned['rider:white']?['white']:[]));c.gl=r(['none','none','read'].concat(u.owned['rider:cool']?['sun']:[]));c.bisht=u.owned['rider:bisht']?Math.random()<.4:false;saveUsers();refreshLook();renderChar();sfx.click()};
@@ -1492,6 +1565,42 @@ requestAnimationFrame(loop);
 const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 20px Cairo'),document.fonts.load('700 20px "Reem Kufi"')]).catch(()=>{}):Promise.resolve();
 fontsReady.then(()=>{cache.clear();tiles(RUM);prebuild(0)});
 window.__G=G;
+
+/* ---------- Badia POS machine: swipe your card to pay ---------- */
+const POS={st:'',price:0,label:'',place:'',apply:null,res:null,x:0,drag:null,tm:[]};
+const posEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function posLines(a,b,c,d,cls){[a,b,c,d].forEach((v,i)=>{const el=$('#posL'+(i+1));el.textContent=v||'';el.className='l'+(i+1)+(cls&&cls[i]?' '+cls[i]:'')})}
+function posMax(){return Math.max(1,$('#posTrack').clientWidth-$('#posCard').offsetWidth)}
+function posSet(x,anim){const c=$('#posCard');c.style.transition=anim?'transform .4s cubic-bezier(.2,.8,.2,1)':'none';c.style.transform='translateX('+x+'px)';POS.x=x}
+function posClear(){POS.tm.forEach(clearTimeout);POS.tm=[]}
+function posLater(f,ms){POS.tm.push(setTimeout(f,ms))}
+function posReady(){POS.st='ready';$('#pos').classList.add('ready');posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',T2('SWIPE CARD ›››','مرّر البطاقة ›››'),[0,0,0,'blink'])}
+function posPay(price,label,apply,place){if(POS.st)return Promise.resolve(false);const u=curU();if(!u)return Promise.resolve(false);
+POS.price=price;POS.label=label;POS.apply=apply;POS.place=place||T2('Camel Run Shop','متجر جمل الأردن');posClear();
+$('#posCardN').textContent='•••• '+cardNo(u).slice(-4);$('#posCancel').textContent=T2('Cancel','إلغاء');$('#posDone').textContent=T2('Done','تمام');$('#posRin').innerHTML='';
+const P=$('#pos');P.classList.remove('done');P.classList.remove('hide');posSet(0);posReady();tone(988,.06,'square',.03);
+return new Promise(r=>{POS.res=r})}
+function posClose(ok){posClear();POS.drag=null;const r=POS.res;POS.res=null;POS.st='';$('#pos').classList.add('hide');$('#pos').classList.remove('ready');if(r)r(!!ok)}
+function posSwiped(){if(POS.st!=='ready')return;POS.st='proc';$('#pos').classList.remove('ready');posSet(posMax(),true);tone(200,.28,'sawtooth',.03,3);
+let k=0;posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('PROCESSING','جاري الدفع'),'');
+const dots=()=>{if(POS.st!=='proc')return;k=(k+1)%4;$('#posL3').textContent=T2('PROCESSING','جاري الدفع')+'.'.repeat(k);tone(880,.05,'square',.025);posLater(dots,260)};posLater(dots,260);
+posLater(()=>{const u=curU();if(POS.st!=='proc')return;if(!u||u.wallet<POS.price){POS.st='bad';posLines(T2('BADIA BANK','بنك البادية'),'✕ '+T2('DECLINED','مرفوضة'),T2('Not enough dinars','ما معك دنانير كفاية'),'',[0,'bad','bad']);tone(220,.35,'square',.06);posLater(()=>posClose(false),1700);return}
+try{POS.apply&&POS.apply()}catch(e){console.warn(e)}POS.st='ok';const left=wfmt(u),pd=POS.price;
+posLines('✓ '+T2('APPROVED','تمت العملية'),POS.label,T2('PAID  ','دفعت  ')+pd+' د',T2('LEFT  ','ضلّ معك  ')+left+' د',['ok',0,0,'ok']);
+tone(1046,.12,'triangle',.07);tone(1568,.22,'triangle',.07,0,.12);
+const d=new Date(),z=n=>String(n).padStart(2,'0');
+$('#posRin').innerHTML='<div class="rh">بنك البادية · BADIA BANK</div><div class="rs">'+posEsc(POS.place)+'</div><hr><div class="rr"><span>'+posEsc(POS.label)+'</span><span>'+pd+' د</span></div><hr><div class="rr rb"><span>'+T2('PAID','دفعت')+'</span><span>'+pd+' د</span></div><div class="rr rb"><span>'+T2('LEFT','الباقي')+'</span><span>'+left+' د</span></div><div class="rr"><span>'+T2('CARD','البطاقة')+'</span><span>•••• '+cardNo(u).slice(-4)+'</span></div><div class="rr"><span>'+z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+'</span><span>'+z(d.getHours())+':'+z(d.getMinutes())+'</span></div><hr><div class="rh">'+T2('THANK YOU!','شكراً إلك!')+'</div>';
+posLater(()=>{$('#pos').classList.add('done');for(let i=0;i<12;i++)tone(i%2?170:140,.05,'square',.022,0,i*.12)},450)},1300)}
+(()=>{const c=$('#posCard');
+c.addEventListener('pointerdown',e=>{if(POS.st!=='ready')return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.remove('wig');POS.drag={x0:e.clientX-POS.x,moved:false,max:posMax()};$('#posTrack').classList.add('drag')});
+c.addEventListener('pointermove',e=>{const d=POS.drag;if(!d)return;const x=Math.max(0,Math.min(d.max,e.clientX-d.x0));if(x>6)d.moved=true;posSet(x)});
+const up=()=>{const d=POS.drag;if(!d)return;POS.drag=null;$('#posTrack').classList.remove('drag');if(POS.st!=='ready')return;if(POS.x>=d.max*.82){posSwiped();return}posSet(0,true);if(d.moved){posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',T2('SWIPE ALL THE WAY','مرّرها للآخر'),[0,0,0,'bad']);tone(300,.12,'square',.04);posLater(()=>{if(POS.st==='ready')posReady()},1300)}else{void c.offsetWidth;c.classList.add('wig')}};
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('lostpointercapture',up);
+c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' '||e.key==='ArrowRight')&&POS.st==='ready'){e.preventDefault();posSwiped()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&POS.st==='ready')posClose(false)});
+$('#posCancel').onclick=()=>{if(POS.st==='ready'){sfx.click();posClose(false)}};
+$('#posDone').onclick=()=>{if(POS.st==='ok'){sfx.click();posClose(true)}};})();
+
 /* ---------- Badia Bank game card ---------- */
 function cardNo(u){let h=2166136261>>>0;const src=String((u&&(u.uid||u.name))||'x')+'#badia';for(let i=0;i<src.length;i++){h^=src.charCodeAt(i);h=Math.imul(h,16777619)>>>0}let d='';for(let i=0;i<12;i++){h=Math.imul(h^(h>>>13),1597334677)>>>0;d+=String(h%10)}return '0000 '+d.slice(0,4)+' '+d.slice(4,8)+' '+d.slice(8)}
 let ccRaf=0;
@@ -1508,7 +1617,7 @@ show('sBank');if(u.vip){cancelAnimationFrame(ccRaf);$('#ccBal').textContent='∞
 $('#walBtn').onclick=openBank;
 $('#cc').onclick=()=>{$('#cc').classList.toggle('flip');tone(520,.08,'triangle',.04);tone(780,.1,'triangle',.04,0,.07)};
 $('#bankBack').onclick=()=>{cancelAnimationFrame(ccRaf);goMenu()};
-window.__dbg={openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
+window.__dbg={posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
 }
 </script>
 </body>
