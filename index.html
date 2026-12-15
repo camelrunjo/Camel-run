@@ -202,6 +202,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <div class="wal"><span class="coin">د</span><b id="wallet1">0</b></div>
   <p class="gift" id="gift"></p>
   <button class="btn" id="playBtn" data-t="play">Play</button>
+  <button class="btn" id="raceBtn" data-t="race" style="display:none;background:#7d3c98;box-shadow:0 6px 0 #4a2060">Online race</button>
   <button class="btn y" id="charBtn" data-t="char">Character</button>
   <button class="btn g" id="shopBtn" data-t="shop">Shop</button>
   <button class="btn ghost" id="topBtn" data-t="top" style="display:none">Jordan Top 10</button>
@@ -276,6 +277,43 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <ol class="board" id="board"></ol>
   <p class="note" id="boardMsg"></p>
   <button class="btn" id="topBack" data-t="back">Back</button>
+ </div>
+</section>
+
+<!-- ONLINE RACE -->
+<style>
+.hide2{display:none!important}
+.bigcode{font:700 46px/1 'Reem Kufi',Cairo,sans-serif;letter-spacing:.12em;text-align:center;color:#ffe2b0;margin:10px 0 4px;direction:ltr}
+.bigcode:empty{display:none}
+.olStat{text-align:center;font-weight:700;margin:8px 0 0;min-height:24px}
+</style>
+<section id="sOnline" class="scr hide">
+ <div class="panel">
+  <h2 data-t="race">Online race</h2>
+  <div id="olHome">
+   <button class="btn" id="qBtn" data-t="quick">Quick match</button>
+   <h3 data-t="party">Party with friends</h3>
+   <button class="btn g" id="pCreate" data-t="pCreate">Create party</button>
+   <div class="pwrow" style="margin-top:12px"><input id="pCode" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em;direction:ltr"><button class="eye" id="pJoin" data-t="pJoin">Join</button></div>
+  </div>
+  <div id="olRoom" class="hide2">
+   <p class="bigcode" id="olCode"></p>
+   <p class="olStat" id="olStat"></p>
+   <ol class="board" id="olList"></ol>
+   <button class="btn g hide2" id="olStart" data-t="pStart">Start race</button>
+   <button class="btn ghost" id="olLeave" data-t="leave">Leave</button>
+  </div>
+  <p class="err" id="olErr"></p>
+  <button class="btn ghost" id="olBack" data-t="back">Back</button>
+ </div>
+</section>
+<section id="sREnd" class="scr hide">
+ <div class="panel" style="text-align:center">
+  <div class="logo" id="reTitle"></div>
+  <ol class="board" id="reList" style="text-align:start"></ol>
+  <p class="earn" id="reEarn"></p>
+  <button class="btn g" id="reAgain">Race again</button>
+  <button class="btn ghost" id="reMenu" data-t="menu">Menu</button>
  </div>
 </section>
 
@@ -484,7 +522,7 @@ signout:'Sign out',replay:'Replay intro',back:'Back',paused:'Paused',resume:'Res
 eat:'Eat',again:'Try again',mabrook:'Mabrook!',winT:'You crossed all of Jordan!',newBest:'New best score!',go:'Yalla!',
 hint:'Up: jump · Down: duck · Left/Right: move',local:'Your account is saved on this device only.',
 mama:['Eat, yamma, eat!','Who loses on an empty stomach? Eat!','You are too thin! One more bite!','I cooked since sunrise, finish it!','More jameed? Eat!'],
-mamaEnd:'Bravo, yamma! Now go and win!',nom:'Nom!',eTaken:'That name is already taken. Pick another one, or sign in.',eNet:'No internet connection. Please try again.',eMany:'Too many tries. Please wait a minute.',wait:'Please wait...',top:'Jordan Top 10',noScores:'No scores yet. Be the first!',online:'Online account: sign in from any phone.',code:'Secret code',redeem:'Redeem',vipOn:'Infinite dinars unlocked for this account!',vipBad:'That code is not valid.',used:'You already used this code.',gotGift:'Code accepted! You got: ',vipOff:'Turn off infinite dinars',char:'Character',camelName:'Name your camel',random:'Surprise me',camelIs:'Your camel: ',mgStart:'Start',skipStop:'Skip this stop',shop:'Shop',camels:'Camels',saddles:'Saddles',riders:'Riders',powers:'Power-ups',cities:'Cities',equip:'Use',equipped:'In use',unlocked:'Unlocked',have:'You have',notEnough:'Not enough dinars yet. Collect more coins!',bought:'Bought!',startFrom:'Start from',usePU:'Use power-ups this run',noPU:'Buy power-ups in the shop.',daily:'Mama gave you your daily gift: +50 dinars!',earned:'Dinars earned',tip:"Mama's tip",winBonus:'win bonus',startCity:'Start your run here',rot:'Tip: turn your phone sideways for a bigger view'},
+mamaEnd:'Bravo, yamma! Now go and win!',nom:'Nom!',race:'Online race',quick:'Quick match',party:'Play with friends',pCreate:'Create party',pJoin:'Join',pStart:'Start race',leave:'Leave',eTaken:'That name is already taken. Pick another one, or sign in.',eNet:'No internet connection. Please try again.',eMany:'Too many tries. Please wait a minute.',wait:'Please wait...',top:'Jordan Top 10',noScores:'No scores yet. Be the first!',online:'Online account: sign in from any phone.',code:'Secret code',redeem:'Redeem',vipOn:'Infinite dinars unlocked for this account!',vipBad:'That code is not valid.',used:'You already used this code.',gotGift:'Code accepted! You got: ',vipOff:'Turn off infinite dinars',char:'Character',camelName:'Name your camel',random:'Surprise me',camelIs:'Your camel: ',mgStart:'Start',skipStop:'Skip this stop',shop:'Shop',camels:'Camels',saddles:'Saddles',riders:'Riders',powers:'Power-ups',cities:'Cities',equip:'Use',equipped:'In use',unlocked:'Unlocked',have:'You have',notEnough:'Not enough dinars yet. Collect more coins!',bought:'Bought!',startFrom:'Start from',usePU:'Use power-ups this run',noPU:'Buy power-ups in the shop.',daily:'Mama gave you your daily gift: +50 dinars!',earned:'Dinars earned',tip:"Mama's tip",winBonus:'win bonus',startCity:'Start your run here',rot:'Tip: turn your phone sideways for a bigger view'},
 ar:{cont:'متابعة',skip:'تخطّي',signup:'حساب جديد',signin:'تسجيل الدخول',name:'اسمك',pw:'كلمة السر',create:'إنشاء حساب',enter:'دخول',
 eName:'الاسم من ٢ إلى ١٦ حرفاً',ePw:'كلمة السر ٤ أحرف على الأقل',eExists:'هذا الاسم مستخدم على هذا الجهاز. سجّل الدخول.',eWrong:'كلمة السر غير صحيحة لهذا الاسم',eNoUser:'لا يوجد حساب بهذا الاسم على هذا المتصفح بعد. اضغط حساب جديد لإنشائه.',
 welcome:'أهلاً، ',play:'العب',settings:'الإعدادات',best:'أفضل نتيجة',choose:'اختر الصعوبة',easy:'سهل',medium:'متوسط',hard:'صعب',
@@ -494,7 +532,7 @@ signout:'تسجيل الخروج',replay:'إعادة المقدمة',back:'رج�
 eat:'كُل',again:'حاول مرة ثانية',mabrook:'مبروك!',winT:'قطعت الأردن كله!',newBest:'رقم قياسي جديد!',go:'يلا!',
 hint:'فوق: قفز · تحت: انحناء · يمين/يسار: تحرّك',local:'حسابك محفوظ على هذا الجهاز فقط.',
 mama:['كُل يمّا، كُل!','مين بخسر على معدة فاضية؟ كُل!','ضعفان يمّا! لقمة كمان!','طبخت من الصبح، خلّصه!','بدك جميد زيادة؟ كُل!'],
-mamaEnd:'يا عيني عليك! هلّق روح وافُز!',nom:'نام!',eTaken:'هذا الاسم مأخوذ. اختار اسم ثاني أو سجّل دخول.',eNet:'ما في اتصال بالإنترنت. جرّب مرة ثانية.',eMany:'محاولات كثيرة. استنّى دقيقة.',wait:'لحظة...',top:'أفضل ١٠ بالأردن',noScores:'ما في نتائج لسّا. كن الأول!',online:'حساب أونلاين: ادخل من أي جوال.',code:'الكود السري',redeem:'تفعيل',vipOn:'تم فتح دنانير لا نهائية لهذا الحساب!',vipBad:'الكود غير صحيح.',used:'استخدمت هذا الكود من قبل.',gotGift:'تم قبول الكود! حصلت على: ',vipOff:'إيقاف الدنانير اللانهائية',char:'الشخصية',camelName:'سمِّ جملك',random:'فاجئني',camelIs:'جملك: ',mgStart:'ابدأ',skipStop:'تخطَّ هالمحطة',shop:'المتجر',camels:'الجمال',saddles:'السروج',riders:'الراكب',powers:'القوى',cities:'المدن',equip:'استخدم',equipped:'مستخدم',unlocked:'مفتوحة',have:'عندك',notEnough:'ما معك دنانير كفاية. اجمع أكثر!',bought:'تم الشراء!',startFrom:'ابدأ من',usePU:'استخدم القوى بهالجولة',noPU:'اشترِ قوى من المتجر.',daily:'إمك أعطتك هدية اليوم: +٥٠ دينار!',earned:'الدنانير اللي ربحتها',tip:'عيدية إمك',winBonus:'مكافأة الفوز',startCity:'ابدأ رحلتك من هون',rot:'نصيحة: لفّ الجوال بالعرض لشاشة أكبر'}};
+mamaEnd:'يا عيني عليك! هلّق روح وافُز!',nom:'نام!',race:'سباق أونلاين',quick:'لعب سريع',party:'العب مع أصحابك',pCreate:'اعمل حفلة',pJoin:'انضم',pStart:'ابدأ السباق',leave:'اطلع',eTaken:'هذا الاسم مأخوذ. اختار اسم ثاني أو سجّل دخول.',eNet:'ما في اتصال بالإنترنت. جرّب مرة ثانية.',eMany:'محاولات كثيرة. استنّى دقيقة.',wait:'لحظة...',top:'أفضل ١٠ بالأردن',noScores:'ما في نتائج لسّا. كن الأول!',online:'حساب أونلاين: ادخل من أي جوال.',code:'الكود السري',redeem:'تفعيل',vipOn:'تم فتح دنانير لا نهائية لهذا الحساب!',vipBad:'الكود غير صحيح.',used:'استخدمت هذا الكود من قبل.',gotGift:'تم قبول الكود! حصلت على: ',vipOff:'إيقاف الدنانير اللانهائية',char:'الشخصية',camelName:'سمِّ جملك',random:'فاجئني',camelIs:'جملك: ',mgStart:'ابدأ',skipStop:'تخطَّ هالمحطة',shop:'المتجر',camels:'الجمال',saddles:'السروج',riders:'الراكب',powers:'القوى',cities:'المدن',equip:'استخدم',equipped:'مستخدم',unlocked:'مفتوحة',have:'عندك',notEnough:'ما معك دنانير كفاية. اجمع أكثر!',bought:'تم الشراء!',startFrom:'ابدأ من',usePU:'استخدم القوى بهالجولة',noPU:'اشترِ قوى من المتجر.',daily:'إمك أعطتك هدية اليوم: +٥٠ دينار!',earned:'الدنانير اللي ربحتها',tip:'عيدية إمك',winBonus:'مكافأة الفوز',startCity:'ابدأ رحلتك من هون',rot:'نصيحة: لفّ الجوال بالعرض لشاشة أكبر'}};
 const S={lang:LS.get('jcr_lang',(navigator.language||'').startsWith('ar')?'ar':'en'),sound:LS.get('jcr_snd',true)};
 const t=k=>T[S.lang][k];
 let users=LS.get('jcr_users',{}),cur=LS.get('jcr_cur',null);
@@ -791,11 +829,12 @@ function render(){const c=ctx;c.setTransform(SC,0,0,SC,0,0);c.save();if(G.shake>
 if(G.trans){drawWorld(G.trans.from,1);drawWorld(G.trans.to,ease(clamp(G.trans.t,0,1)))}else drawWorld(G.city,1);
 if(G.mode==='tap'||G.mode==='intro'){const a=G.mode==='tap'?.82:.82*(1-clamp(G.introT/3.6,0,1));if(a>0){c.fillStyle='rgba(14,8,40,'+a+')';c.fillRect(-30,-30,W+60,H+60);c.fillStyle='#fff';stars.forEach(s=>{c.globalAlpha=a*(.5+.5*Math.sin(G.t*.06+s[3]));c.fillRect(s[0]*W,s[1]*GY*.8,s[2],s[2])});c.globalAlpha=1}}
 const C=CITIES[G.cityIdx];
-if(G.mode==='play'||G.mode==='count'||G.mode==='over'||G.mode==='pause'){G.coins.forEach(k=>{if(!k.got)drawCoin(c,k)});G.obs.forEach(o=>drawOb(c,o,CITIES[o.ci]))}
+if(G.mode==='play'||G.mode==='count'||G.mode==='over'||G.mode==='pause'||G.mode==='rcount'||G.mode==='rdone'){G.coins.forEach(k=>{if(!k.got)drawCoin(c,k)});G.obs.forEach(o=>drawOb(c,o,CITIES[o.ci]))}
 if(G.chase&&(G.mode==='play'||G.mode==='count'||G.mode==='pause'))drawChase(c);
+if(G.race)drawGhosts(c);
 let show=G.mode!=='tap',cx=G.cx,pose=G.mode==='over'?'sit':!G.ground?'air':G.duck?'duck':'run';
 if(G.mode==='intro'){cx=lerp(-160,W*.32,ease(clamp(G.introT/3.2,0,1)))}else if(G.mode==='attract'||G.mode==='menuIdle'){cx=W*.3}
-if(show&&!(G.inv>0&&((G.inv/5|0)%2)&&G.mode==='play')){const cyy=G.mode==='play'||G.mode==='pause'||G.mode==='win'?G.cy:0;shadow(c,cx,G.cy);drawCamel(c,cx,GY+cyy,G.ph,pose);if(G.shield&&(G.mode==='play'||G.mode==='pause'||G.mode==='count')){const pr=1+Math.sin(G.t*.12)*.04;c.strokeStyle='rgba(140,210,255,.85)';c.fillStyle='rgba(140,210,255,.15)';c.lineWidth=3;c.beginPath();c.ellipse(cx+8,GY+cyy-62,78*pr,74*pr,0,0,7);c.fill();c.stroke()}}
+if(show&&!(G.inv>0&&((G.inv/5|0)%2)&&G.mode==='play')){const cyy=G.mode==='play'||G.mode==='pause'||G.mode==='win'||G.mode==='rdone'?G.cy:0;shadow(c,cx,G.cy);drawCamel(c,cx,GY+cyy,G.ph,pose);if(G.shield&&(G.mode==='play'||G.mode==='pause'||G.mode==='count')){const pr=1+Math.sin(G.t*.12)*.04;c.strokeStyle='rgba(140,210,255,.85)';c.fillStyle='rgba(140,210,255,.15)';c.lineWidth=3;c.beginPath();c.ellipse(cx+8,GY+cyy-62,78*pr,74*pr,0,0,7);c.fill();c.stroke()}}
 if(show&&G.mode==='attract'&&LOOK&&LOOK.name)nameTag(c,cx+8,GY-150,LOOK.name);
 if(G.chase&&(G.mode==='play'||G.mode==='count'||G.mode==='pause')){G.chase.proj.forEach(p=>{if(!(p.phase===2&&p.wait>0))drawSlipper(c,p.x,GY+p.y+p.h/2,p.rot,p.k)})}
 G.ft.forEach(f=>{c.globalAlpha=clamp(f.l/20,0,1);c.font='900 30px "Reem Kufi",Cairo,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.5)';c.strokeText(f.txt,f.x,f.y);c.fillStyle='#ffe28a';c.fillText(f.txt,f.x,f.y)});c.globalAlpha=1;
@@ -805,26 +844,26 @@ c.restore()}
 /* ---------- game logic ---------- */
 function setCity(i){if(G.trans)G.city=G.trans.to;if(i===G.city)return;tiles(i);G.trans={from:G.city,to:i,t:0};stageBg(i)}
 function burst(x,y,col,n,sp){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-sp,sp),vy:rnd(-sp*1.4,-sp*.2),l:rnd(20,40),m:40,c:col,r:rnd(2,4.5),g:.25})}
-function spawn(){const C=CITIES[G.cityIdx],cf=G.cfg,air=G.dist>700&&Math.random()<cf.air,k=air?pick(C.a):pick(C.g),d=OB[k];const o={k,ci:G.cityIdx,x:W+40,w:d.w,h:d.h,air:!!d.air,t:0,y:d.air?-92-d.h:-d.h};G.obs.push(o);
-const air2=2*cf.jv/cf.gr,minGap=G.speed*(air?44:air2+24)+d.w+40,gap=Math.max(minGap,rnd(cf.gap[0],cf.gap[1])*(G.speed/6));G.nextObs=G.dist+gap;
-if(!air&&Math.random()<.42){for(let i=0;i<5;i++){const k2=i/4;G.coins.push({x:o.x-60+k2*(o.w+120),y:-30-Math.sin(k2*Math.PI)*(o.h+52)})}}
-else if(air&&Math.random()<.5){for(let i=0;i<4;i++)G.coins.push({x:o.x+i*26+6,y:-26})}
-else if(gap>380&&Math.random()<.4){const n=4;for(let i=0;i<n;i++)G.coins.push({x:o.x+o.w+gap*.3+i*34,y:-34})}
-const pos=(G.dist%cf.len)/cf.len;if(G.knC!==G.cityIdx&&pos>.35&&gap>420){G.knC=G.cityIdx;G.coins.push({x:o.x+o.w+gap*.5,y:-70,kn:1})}}
+function spawn(){const Rn=G.race?G.race.rng:Math.random,pk=a=>a[Math.floor(Rn()*a.length)],at=G.nextObs;const C=CITIES[G.cityIdx],cf=G.cfg,air=G.dist>700&&Rn()<cf.air,k=air?pk(C.a):pk(C.g),d=OB[k];const o={k,ci:G.cityIdx,x:G.race?1040-(G.dist-at):W+40,w:d.w,h:d.h,air:!!d.air,t:0,y:d.air?-92-d.h:-d.h};G.obs.push(o);
+const sp=G.race?(RCFG.speed+RCFG.inc*Math.min(2,Math.floor(G.dist/G.race.len)))*1.12:G.speed,air2=2*cf.jv/cf.gr,minGap=sp*(air?44:air2+24)+d.w+40,gap=Math.max(minGap,(cf.gap[0]+Rn()*(cf.gap[1]-cf.gap[0]))*(sp/6));G.nextObs=(G.race?at:G.dist)+gap;
+if(!air&&Rn()<.42){for(let i=0;i<5;i++){const k2=i/4;G.coins.push({x:o.x-60+k2*(o.w+120),y:-30-Math.sin(k2*Math.PI)*(o.h+52)})}}
+else if(air&&Rn()<.5){for(let i=0;i<4;i++)G.coins.push({x:o.x+i*26+6,y:-26})}
+else if(gap>380&&Rn()<.4){const n=4;for(let i=0;i<n;i++)G.coins.push({x:o.x+o.w+gap*.3+i*34,y:-34})}
+const pos=(G.dist%cf.len)/cf.len;if(!G.race&&G.knC!==G.cityIdx&&pos>.35&&gap>420){G.knC=G.cityIdx;G.coins.push({x:o.x+o.w+gap*.5,y:-70,kn:1})}}
 function boxes(){const x=G.cx,y=G.cy,i=G.cfg.inset;const b=G.duck?[[-39,-80,94,80]]:[[-39,-95,78,95],[36,-108,34,24],[-15,-140,22,50]];return b.map(([bx,by,bw,bh])=>({x:x+bx+i/2,y:y+by+i/2,w:bw-i,h:bh-i}))}
 const hitR=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-function play(dt){const cf=G.cfg;const target=(cf.speed+cf.inc*G.cityIdx)*(K.right?1.12:K.left?.88:1);G.speed+=(target-G.speed)*Math.min(1,.06*dt);const v=G.speed*dt;G.dist+=v;G.bg+=v;
+function play(dt){const cf=G.cfg;const target=(cf.speed+cf.inc*(G.race?Math.min(2,Math.floor(G.dist/G.race.len)):G.cityIdx))*(K.right?1.12:K.left?.88:1);G.speed+=(target-G.speed)*Math.min(1,.06*dt);const v=G.speed*dt;G.dist+=v;G.bg+=v;
 if(K.right)G.cx+=3.4*dt;if(K.left)G.cx-=3.4*dt;if(G.chase&&G.cx<210)G.cx+=Math.min(4*dt,210-G.cx);G.cx=clamp(G.cx,G.chase&&G.chase.t>60?210:70,W*.55);
 if(G.jumpBuf>0)G.jumpBuf-=dt;if(G.jumpBuf>0&&G.ground){G.vy=-cf.jv;G.ground=false;G.jumpBuf=0;sfx.jump();burst(G.cx,GY,CITIES[G.cityIdx].gr[1],6,2)}
 if(!G.ground){G.vy+=cf.gr*dt;if(K.down)G.vy+=.9*dt;G.cy+=G.vy*dt;if(G.cy>=0){G.cy=0;G.vy=0;G.ground=true;burst(G.cx,GY,CITIES[G.cityIdx].gr[1],8,2.2)}}
 G.duck=!!K.down&&G.ground;G.ph+=dt*G.speed*.05;
 if(G.ground&&Math.random()<.18*dt)G.parts.push({x:G.cx-30,y:GY-2,vx:-rnd(1,2.5),vy:-rnd(.3,1),l:24,m:24,c:CITIES[G.cityIdx].gr[1],r:rnd(2,4),g:.02});
-if(G.chase){chaseUpdate(dt);if(G.mode!=='play')return}else{const ci=Math.floor(G.dist/cf.len);if(ci!==G.cityIdx){G.nextObs=Math.max(G.nextObs,G.dist+520);startMini(G.cityIdx,ci);return}}
-if(!G.chase){if((G.dist%cf.len)>cf.len*.55)prebuild(G.cityIdx+1);if(G.dist>=G.nextObs)spawn()}
+if(G.race){const seg=Math.floor(G.dist/G.race.len);if(seg>=3){raceFinish();return}const ci=G.race.cities[seg];if(ci!==G.cityIdx){G.cityIdx=ci;setCity(ci);showCard(ci);sfx.city()}if(seg<2&&(G.dist%G.race.len)>G.race.len*.5)prebuild(G.race.cities[seg+1]);if(G.dist>=G.nextObs)spawn()}else if(G.chase){chaseUpdate(dt);if(G.mode!=='play')return}else{const ci=Math.floor(G.dist/cf.len);if(ci!==G.cityIdx){G.nextObs=Math.max(G.nextObs,G.dist+520);startMini(G.cityIdx,ci);return}}
+if(!G.chase&&!G.race){if((G.dist%cf.len)>cf.len*.55)prebuild(G.cityIdx+1);if(G.dist>=G.nextObs)spawn()}
 G.obs.forEach(o=>{o.x-=v;o.t+=dt});G.coins.forEach(k=>k.x-=v);if(G.mag>0){G.mag-=dt;G.coins.forEach(k=>{if(k.got)return;const dx=G.cx+10-k.x,dy=G.cy-60-k.y,d=Math.hypot(dx,dy);if(d<280&&d>1){const sp=Math.min(d,11*dt);k.x+=dx/d*sp;k.y+=dy/d*sp}})}G.obs=G.obs.filter(o=>o.x+o.w>-60);G.coins=G.coins.filter(k=>k.x>-30&&!k.got);
 const bx=boxes();
 G.coins.forEach(k=>{const r={x:k.x-12,y:k.y-12,w:24,h:24};if(bx.some(b=>hitR(b,r))){k.got=1;if(k.kn){G.score+=50;if(G.lives<Math.max(cf.lives,G.maxL||0))G.lives++;sfx.kn();burst(k.x,GY+k.y,'#f6a43c',16,3);popText(S.lang==='ar'?'كنافة! +١':'Knafeh! +1')}else{G.coinN+=G.dbl;sfx.coin();burst(k.x,GY+k.y,'#f5c542',6,2)}}});
-if(G.inv>0)G.inv-=dt;else{for(const o of G.obs){if(o.hit)continue;const r={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6};if(bx.some(b=>hitR(b,r))){o.hit=1;if(G.shield){G.shield=0;G.inv=70;G.shake=6;sfx.kn();burst(G.cx+10,GY+G.cy-60,'#a9dcff',18,3.5);hud();break}G.lives--;G.inv=110;G.shake=13;sfx.hit();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}burst(G.cx+10,GY+G.cy-60,'#fff',14,3.5);if(G.lives<=0){gameOver();return}break}}}
+if(G.inv>0)G.inv-=dt;else{for(const o of G.obs){if(o.hit)continue;const r={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6};if(bx.some(b=>hitR(b,r))){o.hit=1;if(G.shield){G.shield=0;G.inv=70;G.shake=6;sfx.kn();burst(G.cx+10,GY+G.cy-60,'#a9dcff',18,3.5);hud();break}G.lives--;G.inv=110;G.shake=13;sfx.hit();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}burst(G.cx+10,GY+G.cy-60,'#fff',14,3.5);if(G.lives<=0){if(G.race)raceOut();else gameOver();return}break}}}
 G.score=Math.floor((G.dist-G.d0)/10)+G.coinN*10;
 G.hudT+=dt;if(G.hudT>5){G.hudT=0;hud()}}
 function update(dt){G.t+=dt;if(G.shake>0)G.shake=Math.max(0,G.shake-dt*.9);
@@ -834,7 +873,9 @@ case'intro':G.introT+=dt/60;G.ph+=dt*.16;if(G.introT>3.2)G.bg+=1.3*dt;introBeats
 case'attract':G.ph+=dt*.2;G.bg+=2.2*dt;G.attractT+=dt;if(G.attractT>300)prebuild((G.city+1)%NC);if(G.attractT>440){G.attractT=0;setCity(((G.trans?G.trans.to:G.city)+1)%NC)}break;
 case'count':G.ph+=dt*.05;break;
 case'mini':miniUpdate(dt);break;
-case'play':play(dt);break;
+case'play':play(dt);if(G.race&&G.mode==='play')raceSend();break;
+case'rcount':G.ph+=dt*.05;raceCount();break;
+case'rdone':G.ph+=dt*.05;raceWait();break;
 case'win':G.bg+=1.6*dt;G.ph+=dt*.15;if(Math.random()<.5*dt){const cols=['#ce1126','#111','#fff','#007a3d','#f5c542'];G.parts.push({x:rnd(0,W),y:-10,vx:rnd(-1,1),vy:rnd(1,3),l:200,m:200,c:pick(cols),r:0,a:rnd(0,6),g:.01})}break}
 G.ft.forEach(f=>{f.y-=.7*dt;f.l-=dt});G.ft=G.ft.filter(f=>f.l>0);
 G.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt;p.l-=dt;if(p.a!==undefined)p.a+=.1*dt});if(G.parts.length>260)G.parts.splice(0,G.parts.length-260);G.parts=G.parts.filter(p=>p.l>0&&p.y<H+20)}
@@ -847,20 +888,20 @@ function showCard(i,extra){const C=CITIES[i];$('#cardT').textContent=S.lang==='a
 function popText(s){$('#cardT').textContent=s;$('#cardF').textContent='';$('#card').classList.add('show');clearTimeout(cardTO);cardTO=setTimeout(()=>$('#card').classList.remove('show'),1400)}
 const heart=f=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${f?'#ff3b4e':'rgba(255,255,255,.25)'}"/></svg>`;
 let lastHud='';
-function hud(){const cf=G.cfg,mx=Math.max(cf.lives,G.maxL||0),key=G.lives+'|'+mx;if(key!==lastHud){lastHud=key;$('#hearts').innerHTML=Array.from({length:mx},(_,i)=>heart(i<G.lives)).join('')}const pu=(G.shield?PUI.shield:'')+(G.mag>0?PUI.magnet+Math.ceil(G.mag/60):'')+(G.dbl>1?PUI.double:'');const ph=$('#puHud');if(ph._v!==pu){ph._v=pu;ph.innerHTML=pu;ph.classList.toggle('show',!!pu)}const C=CITIES[G.cityIdx];$('#cityChip').textContent=G.chase?T2('Escape Mama! ','اهرب من إمك! ')+Math.max(0,Math.ceil((G.chase.dur-G.chase.t)/60))+T2('s','ث'):(S.lang==='ar'?C.ar:C.en);$('#scChip').textContent=Math.floor(G.score);$('#cnChip').textContent='د '+G.coinN;const p=G.dist/cf.len;$$('#prog b').forEach((b,i)=>b.style.width=clamp((p-i)*100,0,100)+'%')}
+function hud(){const cf=G.cfg,mx=Math.max(cf.lives,G.maxL||0),key=G.lives+'|'+mx;if(key!==lastHud){lastHud=key;$('#hearts').innerHTML=Array.from({length:mx},(_,i)=>heart(i<G.lives)).join('')}const pu=(G.shield?PUI.shield:'')+(G.mag>0?PUI.magnet+Math.ceil(G.mag/60):'')+(G.dbl>1?PUI.double:'');const ph=$('#puHud');if(ph._v!==pu){ph._v=pu;ph.innerHTML=pu;ph.classList.toggle('show',!!pu)}const C=CITIES[G.cityIdx];$('#cityChip').textContent=G.race?'#'+(raceRank().findIndex(x=>x.me)+1)+'/'+(Object.keys(G.race.others).length+1)+' · '+(S.lang==='ar'?C.ar:C.en):G.chase?T2('Escape Mama! ','اهرب من إمك! ')+Math.max(0,Math.ceil((G.chase.dur-G.chase.t)/60))+T2('s','ث'):(S.lang==='ar'?C.ar:C.en);$('#scChip').textContent=Math.floor(G.score);$('#cnChip').textContent='د '+G.coinN;const p=G.dist/cf.len;$$('#prog b').forEach((b,i)=>b.style.width=clamp((p-i)*100,0,100)+'%')}
 $('#prog').innerHTML='<i><b></b></i>'.repeat(NC);
 
 /* ---------- flows ---------- */
 function introBeats(){const T0=G.introT;if(G.iF<1&&T0>.2){G.iF=1;oud([0,1,2,3,4,3,2,1,0,4,5,4],.26)}if(G.iF<2&&T0>1.5){G.iF=2;$('#ana').classList.add('show');setTimeout(()=>say('أنا أردني',.8,.9),350)}if(G.iF<3&&T0>2.7){G.iF=3;$('#by').classList.add('show')}if(G.iF<4&&T0>3.9){G.iF=4;$('#cont').classList.add('show')}}
 function startIntro(){G.mode='intro';G.introT=0;G.iF=0;G.bg=0;G.trans=null;G.city=RUM;$('#stage').style.transition='background 3.2s';setTimeout(()=>{stageBg(RUM);setTimeout(()=>$('#stage').style.transition='',3300)},400);playUI(false);['#ana','#by','#cont'].forEach(s=>$(s).classList.remove('show'));show('sIntro')}
 function afterIntro(){try{speechSynthesis.cancel()}catch(e){}if(curU())goMenu();else{G.mode='attract';G.attractT=0;openAuth('up')}}
-function goMenu(){G.chase=null;const u=curU();if(u){const td=new Date().toDateString();if(u.daily!==td){u.daily=td;u.wallet+=50;saveUsers();$('#gift').textContent=t('daily');$('#gift').classList.add('show');setTimeout(()=>sfx.kn(),300)}else $('#gift').classList.remove('show')}G.mode='attract';G.attractT=0;G.obs=[];G.coins=[];playUI(false);$('#card').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}refresh();show('sMenu')}
+function goMenu(){G.chase=null;raceCleanup();const u=curU();if(u){const td=new Date().toDateString();if(u.daily!==td){u.daily=td;u.wallet+=50;saveUsers();$('#gift').textContent=t('daily');$('#gift').classList.add('show');setTimeout(()=>sfx.kn(),300)}else $('#gift').classList.remove('show')}G.mode='attract';G.attractT=0;G.obs=[];G.coins=[];playUI(false);$('#card').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}refresh();show('sMenu')}
 function bestsHTML(){const u=curU()||{best:{}};return['easy','medium','hard'].map(d=>`<div>${t(d)}<b>${(u.best&&u.best[d])||0}</b></div>`).join('')}
 function refresh(){const u=curU();refreshLook();$('#welcome').textContent=u?t('welcome')+u.name+(u.char.cname?' · '+t('camelIs')+u.char.cname:''):'';$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);
 if(u){if(!u.cities.includes(G.startCity))G.startCity='aqaba';$('#startChips').innerHTML=u.cities.filter(id=>CI(id)>=0).sort((a,b)=>CI(a)-CI(b)).map(id=>`<button data-sc="${id}" class="${id===G.startCity?'on':''}">${S.lang==='ar'?CITIES[CI(id)].ar:CITIES[CI(id)].en}</button>`).join('');const pw=SHOP.power.filter(p=>u.items[p[0]]>0);$('#puChips').innerHTML=pw.length?pw.map(p=>`<button data-pu="${p[0]}" class="${u.use[p[0]]?'on':''}">${S.lang==='ar'?p[3]:p[2]} ×${u.items[p[0]]}</button>`).join(''):`<p>${t('noPU')}</p>`;if(!$('#sShop').classList.contains('hide'))renderShop()}$('#menuBest').innerHTML=bestsHTML();$('#setBest').innerHTML=bestsHTML();
 $('#dlist').innerHTML=[['easy','e',1],['medium','m',2],['hard','h',3]].map(([d,c,n])=>`<button class="dcard ${c}" data-d="${d}"><span class="sp">${[1,2,3].map(i=>`<i class="${i>n?'o':''}"></i>`).join('')}</span><span><b>${t(d)}</b><span>${t(d+'D')}</span></span><em>${t('best')}: ${(u&&u.best[d])||0}</em></button>`).join('')}
-function applyLang(){const L=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!=null)e.textContent=v});$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));$$('[data-snd]').forEach(b=>b.classList.toggle('on',(b.dataset.snd==='1')===!!S.sound));$$('[data-eye]').forEach(b=>{b.textContent=$('#'+b.dataset.eye).type==='password'?L.show:L.hide});$('#aGo').textContent=authMode==='up'?L.create:L.enter;if(ONLINE){$('#aNote').textContent=L.online;$('#topBtn').style.display=''}refresh();if(G.mode==='play'||G.mode==='pause')hud()}
-function startGame(d){const u=curU();let sid=G.startCity||'aqaba';if(!u||!u.cities.includes(sid))sid='aqaba';const sc=Math.max(0,CI(sid));G.diff=d;G.cfg=DIFF[d];const d0=sc*G.cfg.len;Object.assign(G,{chase:null,escBonus:0,ft:[],d0,mag:0,shield:0,dbl:1,maxL:0,banked:0,dist:d0,bg:0,speed:G.cfg.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:G.cfg.lives,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:d0+700,jumpBuf:0,shake:0,cityIdx:sc,knC:-1,trans:null,city:sc});if(u){['magnet','shield','dua','double'].forEach(id=>{if(u.use[id]&&u.items[id]>0){u.items[id]--;if(id==='magnet')G.mag=1800;if(id==='shield')G.shield=1;if(id==='dua'){G.maxL=G.cfg.lives+1;G.lives=G.maxL}if(id==='double')G.dbl=2;if(u.items[id]<=0)u.use[id]=false}});saveUsers()}refreshLook();K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));stageBg(sc);tiles(sc);prebuild(sc+1);lastHud='';$('#puHud')._v=null;hud();show(null);playUI(true);G.mode='count';countdown(['3','2','1',t('go')],0)}
+function applyLang(){const L=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!=null)e.textContent=v});$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));$$('[data-snd]').forEach(b=>b.classList.toggle('on',(b.dataset.snd==='1')===!!S.sound));$$('[data-eye]').forEach(b=>{b.textContent=$('#'+b.dataset.eye).type==='password'?L.show:L.hide});$('#aGo').textContent=authMode==='up'?L.create:L.enter;if(ONLINE){$('#aNote').textContent=L.online;$('#topBtn').style.display='';$('#raceBtn').style.display=''}refresh();if(G.mode==='play'||G.mode==='pause')hud()}
+function startGame(d){raceCleanup();const u=curU();let sid=G.startCity||'aqaba';if(!u||!u.cities.includes(sid))sid='aqaba';const sc=Math.max(0,CI(sid));G.diff=d;G.cfg=DIFF[d];const d0=sc*G.cfg.len;Object.assign(G,{chase:null,escBonus:0,ft:[],d0,mag:0,shield:0,dbl:1,maxL:0,banked:0,dist:d0,bg:0,speed:G.cfg.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:G.cfg.lives,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:d0+700,jumpBuf:0,shake:0,cityIdx:sc,knC:-1,trans:null,city:sc});if(u){['magnet','shield','dua','double'].forEach(id=>{if(u.use[id]&&u.items[id]>0){u.items[id]--;if(id==='magnet')G.mag=1800;if(id==='shield')G.shield=1;if(id==='dua'){G.maxL=G.cfg.lives+1;G.lives=G.maxL}if(id==='double')G.dbl=2;if(u.items[id]<=0)u.use[id]=false}});saveUsers()}refreshLook();K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));stageBg(sc);tiles(sc);prebuild(sc+1);lastHud='';$('#puHud')._v=null;hud();show(null);playUI(true);G.mode='count';countdown(['3','2','1',t('go')],0)}
 function countdown(seq,i){const el=$('#count');if(G.mode!=='count')return;if(i>=seq.length){el.textContent='';G.mode='play';if(G.chase)chaseCard();else showCard(G.cityIdx,(S.lang==='ar'?CITIES[G.cityIdx].fa:CITIES[G.cityIdx].fe)+' — '+t('hint'));return}el.textContent=seq[i];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');i<seq.length-1?tone(520,.12,'triangle',.08):oud([0,4,7],.08);setTimeout(()=>countdown(seq,i+1),i<seq.length-1?750:520)}
 function record(){const u=curU();let nb=false;const sc=Math.floor(G.score);if(u){if(sc>(u.best[G.diff]||0)){u.best[G.diff]=sc;nb=true;saveUsers()}if(ONLINE)cloudBoard()}return{sc,best:u?u.best[G.diff]:sc,nb}}
 let bites=5;
@@ -1131,6 +1172,7 @@ $('#mgCont').onclick=()=>{sfx.click();resumeAfterMini()};
 addEventListener('keydown',e=>{if(G.mode!=='mini'||M.state!=='play'||e.target.tagName==='INPUT')return;if(e.code==='ArrowLeft'||e.code==='KeyA'){M.kx=-1;e.preventDefault()}if(e.code==='ArrowRight'||e.code==='KeyD'){M.kx=1;e.preventDefault()}if((e.code==='Space'||e.code==='ArrowUp'||e.code==='Enter')&&!e.repeat&&!M.down){e.preventDefault();M.down=true;M.px=M.W/2;M.py=M.H/2;if(M.g.down)M.g.down(M,M.px,M.py)}});
 addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='ArrowRight'||e.code==='KeyD')M.kx=0;if(e.code==='Space'||e.code==='ArrowUp'||e.code==='Enter')mUp()});
 
+function drawGhosts(c){const R=G.race;let edge=0;Object.values(R.others).forEach((o,i)=>{if(stale(o))return;const dx=estD(o)-G.dist,x=G.cx+dx;if(x>-70&&x<W+70){c.globalAlpha=o.o?.2:.45;let L2=null;try{L2=o.lk?lookOf(o.lk.e,o.lk.ch):null}catch(e){}drawCamel(c,x,GY+(o.y||0),G.t*.2+i,o.y<-3?'air':'run',L2);c.globalAlpha=1;nameTag(c,x+8,GY+(o.y||0)-165,o.n)}else{const right=x>W;nameTag(c,right?W-90:90,96+edge*30,(right?'':'◀ ')+o.n+' '+Math.round(Math.abs(dx)/10)+'m'+(right?' ▶':''));edge++}})}
 /* ---------- Mama's slipper chase ---------- */
 function drawSlipper(c,x,y,rot,k){c.save();c.translate(x,y);c.rotate(rot);c.scale(k,k);c.fillStyle='#1f4fa0';c.beginPath();c.ellipse(0,0,18,7,0,0,7);c.fill();c.fillStyle='#2f6fd1';c.beginPath();c.ellipse(-1,-1.5,16,5,0,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=3.5;c.beginPath();c.moveTo(-2,-6);c.quadraticCurveTo(6,-10,10,-4);c.stroke();c.restore()}
 function drawMama(c,x,y,ang,run,hold){c.save();c.translate(x,y-Math.abs(Math.sin(run))*4);
@@ -1196,7 +1238,7 @@ $('#vipIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#vipGo').click(
 $('#vipOff').onclick=()=>{const u=curU();if(!u)return;u.vip=false;u.wallet=0;saveUsers();$('#vipMsg').textContent='';refresh();vipUI()};
 
 /* ---------- online (Firebase) ---------- */
-const FB_CFG={apiKey:"AIzaSyCdzny0Dgh7P_JUHeSclatDgwRR2fuMlb4",authDomain:"camel-run-jordan.firebaseapp.com",projectId:"camel-run-jordan",storageBucket:"camel-run-jordan.firebasestorage.app",messagingSenderId:"42755697836",appId:"1:42755697836:web:f161f0034795c4c26c4309"};
+const FB_CFG={apiKey:"AIzaSyCdzny0Dgh7P_JUHeSclatDgwRR2fuMlb4",authDomain:"camel-run-jordan.firebaseapp.com",projectId:"camel-run-jordan",storageBucket:"camel-run-jordan.firebasestorage.app",messagingSenderId:"42755697836",appId:"1:42755697836:web:f161f0034795c4c26c4309",databaseURL:"https://camel-run-jordan-default-rtdb.europe-west1.firebasedatabase.app"};
 const ONLINE=/(^|\.)github\.io$|\.web\.app$|\.firebaseapp\.com$/.test(location.hostname)||/[?&]online=1\b/.test(location.search);
 let FB=null,fbP=null;
 function loadJS(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
@@ -1216,6 +1258,63 @@ cur=key;LS.set('jcr_cur',cur);LS.set('jcr_users',users)}
 async function openBoard(){show('sTop');const ol=$('#board'),msg=$('#boardMsg');ol.innerHTML='';msg.textContent=t('wait');try{const f=await fbInit();const qs=await f.db.collection('leaderboard').orderBy('score','desc').limit(10).get();const me=f.auth.currentUser&&f.auth.currentUser.uid;msg.textContent=qs.docs.length?'':t('noScores');qs.docs.forEach((d,i)=>{const x=d.data()||{},li=document.createElement('li');if(d.id===me)li.className='me';const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=String(x.name||'?');const sm=document.createElement('small');sm.textContent=(x.cname?String(x.cname)+' · ':'')+t(['easy','medium','hard'].includes(x.diff)?x.diff:'easy');nm.append(b,sm);const sc=document.createElement('span');sc.className='sc';sc.textContent=Math.floor(+x.score||0);li.append(rk,nm,sc);ol.appendChild(li)})}catch(e){msg.textContent=fbErr(e)}}
 $('#topBtn').onclick=()=>{sfx.click();openBoard()};$('#topBack').onclick=()=>goMenu();
 if(ONLINE){fbInit().then(f=>{f.auth.onAuthStateChanged(async user=>{if(!user){const u=curU();if(u&&u.uid){cur=null;LS.set('jcr_cur',null);if(!$('#sMenu').classList.contains('hide'))openAuth('in')}return}const u=curU();if(u&&u.uid===user.uid)return;try{const snap=await f.db.collection('players').doc(user.uid).get();if(snap.exists){const d=snap.data();d.uid=user.uid;const key=String(d.name||'').toLowerCase();users[key]=prof(d);cur=key;LS.set('jcr_cur',cur);LS.set('jcr_users',users);refresh();if(!$('#sAuth').classList.contains('hide'))goMenu()}}catch(e){console.warn(e)}})}).catch(e=>console.warn('firebase',e))}
+
+/* ---------- online races ---------- */
+const RCFG={jv:13,gr:.56,lives:3,speed:6.4,inc:.25,gap:[380,640],air:.3,len:16000,inset:7};
+let RT=null,srvOff=0,LOB=null;const srvNow=()=>Date.now()+srvOff;
+async function rtInit(){const f=await fbInit();if(RT)return RT;if(!window.__FB_MOCK&&!f.fb.database)await loadJS('https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-database-compat.js');RT=f.fb.database();RT.ref('.info/serverTimeOffset').on('value',s=>{srvOff=+s.val()||0});return RT}
+const myUid=()=>FB&&FB.auth.currentUser?FB.auth.currentUser.uid:null;
+function meInfo(){const u=curU();return{n:u?u.name:'?',c:(u&&u.char.cname)||'',lk:u?{e:{camel:u.equip.camel,saddle:u.equip.saddle},ch:u.char}:null}}
+const PLACE=[['1st place!','المركز الأول!'],['2nd place!','المركز الثاني!'],['3rd place!','المركز الثالث!'],['4th place!','المركز الرابع!']];
+function olShow(room){$('#olHome').classList.toggle('hide2',room);$('#olRoom').classList.toggle('hide2',!room)}
+function olErr(s){$('#olErr').textContent=s||''}
+function openOnline(){olErr('');olShow(!!LOB);show('sOnline');if(!myUid()&&ONLINE)fbInit().then(()=>{if(!myUid())olErr(T2('Please sign out and sign in again.','سجّل خروج وادخل من جديد.'))}).catch(e=>olErr(fbErr(e)))}
+function renderRoom(players,host){const ul=$('#olList');ul.innerHTML='';Object.entries(players||{}).forEach(([uid,p],i)=>{const li=document.createElement('li');if(uid===myUid())li.className='me';const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=String((p&&p.n)||'?');const sm=document.createElement('small');sm.textContent=(p&&p.c?String(p.c):'')+(uid===host?(p&&p.c?' · ':'')+T2('Host','المضيف'):'');nm.append(b,sm);li.append(rk,nm);ul.appendChild(li)})}
+function olReset(msg){if(LOB){try{LOB.off&&LOB.off()}catch(e){}clearInterval(LOB.tick)}LOB=null;olShow(false);olErr(msg||'');$('#olStart').classList.add('hide2')}
+async function olLeave(msg){const L=LOB,uid=myUid();olReset(msg);if(!L||!uid)return;try{if(L.mode==='q'){await L.ref.transaction(cur=>{if(!cur||cur.id!==L.id||!cur.players)return cur;delete cur.players[uid];const n=Object.keys(cur.players).length;if(!n)return null;if(n<2)cur.go=0;return cur})}else if(L.mode==='p'){if(L.host)await L.ref.remove();else await L.ref.child('players/'+uid).remove()}}catch(e){console.warn(e)}}
+async function quickJoin(){olErr('');let db;try{db=await rtInit()}catch(e){olErr(fbErr(e));return}const uid=myUid();if(!uid){olErr(T2('Please sign out and sign in again.','سجّل خروج وادخل من جديد.'));return}const me=meInfo(),ref=db.ref('lobby');$('#qBtn').disabled=true;let res;
+try{res=await ref.transaction(cur=>{const now=srvNow();if(!cur||!cur.players||(cur.go&&now>cur.go-1500)||Object.keys(cur.players).length>=4||now-(cur.at||0)>120000)cur={id:'r'+now.toString(36)+Math.random().toString(36).slice(2,6),seed:Math.floor(Math.random()*1e9),players:{},at:now,go:0};cur.players[uid]=me;const n=Object.keys(cur.players).length;if(n>=2&&!cur.go)cur.go=now+10000;if(n>=4)cur.go=Math.min(cur.go,now+3000);return cur})}catch(e){$('#qBtn').disabled=false;olErr(fbErr(e));return}
+$('#qBtn').disabled=false;const val=res.snapshot.val();if(!val){olErr(fbErr({code:'network'}));return}
+LOB={mode:'q',ref,id:val.id,t0:Date.now(),cache:val};try{ref.child('players/'+uid).onDisconnect().remove()}catch(e){}
+olShow(true);$('#olCode').textContent='';$('#olStart').classList.add('hide2');renderRoom(val.players);
+const cb=s=>{const L=s.val();if(!LOB||LOB.mode!=='q')return;if(L&&L.id===LOB.id){LOB.cache=L;renderRoom(L.players)}};ref.on('value',cb);LOB.off=()=>ref.off('value',cb);
+LOB.tick=setInterval(()=>{if(!LOB||LOB.mode!=='q')return;const L=LOB.cache,n=Object.keys((L&&L.players)||{}).length;if(L&&L.go){const rem=L.go-srvNow();$('#olStat').textContent=T2('Race starts in ','السباق بيبدأ بعد ')+Math.max(0,Math.ceil(rem/1000))+T2('s','ث')+' ('+n+'/4)';if(rem<=3000&&!LOB.started){LOB.started=1;startRaceFrom({id:L.id,seed:L.seed,go:L.go,players:L.players,src:'q'})}}else{$('#olStat').textContent=T2('Looking for players... ','عم ندوّر على لاعبين... ')+'('+n+'/4)';if(Date.now()-LOB.t0>30000)olLeave(T2('No players right now. Try again, or make a party with friends!','ما في لاعبين هلّق. جرّب كمان شوي، أو اعمل حفلة مع أصحابك!'))}},250)}
+async function partyCreate(){olErr('');let db;try{db=await rtInit()}catch(e){olErr(fbErr(e));return}const uid=myUid();if(!uid){olErr(T2('Please sign out and sign in again.','سجّل خروج وادخل من جديد.'));return}const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code,ref;
+try{for(let i=0;i<6;i++){code=Array.from({length:4},()=>A[Math.random()*A.length|0]).join('');ref=db.ref('parties/'+code);const s=await ref.get();if(!s.exists()||srvNow()-((s.val()||{}).at||0)>6*3600e3)break}
+await ref.set({host:uid,at:srvNow(),players:{[uid]:meInfo()}});try{ref.onDisconnect().remove()}catch(e){}}catch(e){olErr(fbErr(e));return}partyListen(code,ref)}
+async function partyJoin(){olErr('');const code=$('#pCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==4){olErr(T2('Enter the 4-letter code.','اكتب الكود (٤ أحرف).'));return}let db;try{db=await rtInit()}catch(e){olErr(fbErr(e));return}const uid=myUid();if(!uid){olErr(T2('Please sign out and sign in again.','سجّل خروج وادخل من جديد.'));return}const ref=db.ref('parties/'+code);
+try{const s=await ref.get();if(!s.exists()){olErr(T2('Party not found. Check the code.','ما لقينا الحفلة. تأكد من الكود.'));return}const P=s.val()||{};if(Object.keys(P.players||{}).length>=4&&!(P.players||{})[uid]){olErr(T2('This party is full (4 players).','الحفلة مليانة (٤ لاعبين).'));return}await ref.child('players/'+uid).set(meInfo());try{ref.child('players/'+uid).onDisconnect().remove()}catch(e){}}catch(e){olErr(fbErr(e));return}partyListen(code,ref)}
+function partyListen(code,ref){LOB={mode:'p',code,ref,host:false,lastRace:null};olShow(true);$('#olCode').textContent=code;$('#pCode').value='';
+const cb=s=>{const P=s.val();if(!LOB||LOB.mode!=='p'||LOB.code!==code)return;if(!P||!P.players||!P.players[myUid()]){const msg=T2('The party was closed.','الحفلة تسكّرت.');olReset(msg);return}LOB.cache=P;LOB.host=P.host===myUid();renderRoom(P.players,P.host);const n=Object.keys(P.players).length;$('#olStart').classList.toggle('hide2',!LOB.host);$('#olStart').disabled=n<2;$('#olStat').textContent=LOB.host?(n<2?T2('Share this code with your friends','شارك هالكود مع أصحابك'):T2('Everyone ready? Tap Start race!','الكل جاهز؟ اضغط ابدأ السباق!')):T2('Waiting for the host to start...','بنستنّى المضيف يبدأ...');
+if(P.race&&P.race.id&&P.race.id!==LOB.lastRace&&srvNow()<P.race.go+3000){LOB.lastRace=P.race.id;startRaceFrom({id:P.race.id,seed:P.race.seed,go:P.race.go,players:P.players,src:'p'})}};
+ref.on('value',cb);LOB.off=()=>ref.off('value',cb)}
+function partyStart(){if(!LOB||LOB.mode!=='p'||!LOB.host)return;const n=Object.keys((LOB.cache&&LOB.cache.players)||{}).length;if(n<2)return;LOB.ref.child('race').set({id:'r'+srvNow().toString(36)+Math.random().toString(36).slice(2,6),seed:Math.floor(Math.random()*1e9),go:srvNow()+5000}).catch(e=>olErr(fbErr(e)))}
+function startRaceFrom(info){if(G.race&&G.race.id===info.id)return;raceCleanup();const r=RNG(info.seed|0),pool=CITIES.map((c,i)=>i),cities=[];while(cities.length<3)cities.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
+if(LOB&&LOB.mode==='q'){try{LOB.off&&LOB.off()}catch(e){}clearInterval(LOB.tick);LOB=null}
+const len=window.__RACE_LEN||RCFG.len;G.diff='medium';G.cfg=Object.assign({},RCFG,{len});
+Object.assign(G,{chase:null,escBonus:0,ft:[],d0:0,mag:0,shield:0,dbl:1,maxL:0,banked:1,dist:0,bg:0,speed:RCFG.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:3,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:700,jumpBuf:0,shake:0,cityIdx:cities[0],knC:-1,trans:null,city:cities[0]});
+G.race={id:info.id,seed:info.seed,rng:RNG(((info.seed|0)^0x5bd1e995)|0),cities,go:info.go,len,src:info.src,others:{},sent:0,f:0,out:false,ended:false,cn:99,me:meInfo()};
+K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));refreshLook();stageBg(cities[0]);tiles(cities[0]);cities.slice(1).forEach(prebuild);lastHud='';$('#puHud')._v=null;show(null);playUI(true);$('#pauseBtn').style.display='none';$('#prog').style.display='none';
+const uid=myUid();G.race.ref=RT.ref('races/'+info.id+'/p');G.race.myRef=G.race.ref.child(uid);G.race.cb=s=>raceSnap(s);G.race.ref.on('value',G.race.cb);try{G.race.myRef.onDisconnect().update({o:true})}catch(e){}raceSend(true);
+$('#cardT').textContent=T2('Get ready!','استعد!');$('#cardF').textContent=cities.map(i=>S.lang==='ar'?CITIES[i].ar:CITIES[i].en).join(' → ');$('#card').classList.add('show');clearTimeout(cardTO);
+G.mode='rcount';hud()}
+function raceSend(force){const R=G.race,uid=myUid();if(!R||!uid)return;const now=Date.now();if(!force&&now-R.sent<(G.mode==='play'?150:600))return;R.sent=now;R.myRef.set({n:R.me.n,c:R.me.c,lk:R.me.lk,d:Math.round(G.dist),y:Math.round(G.cy),l:G.lives,f:R.f||0,o:!!R.out,t:srvNow()}).catch(()=>{})}
+function raceSnap(s){const R=G.race;if(!R)return;const v=s.val()||{},me=myUid();Object.entries(v).forEach(([uid,p])=>{if(uid===me||!p)return;const o=R.others[uid]||(R.others[uid]={});const t=+p.t||0,d=+p.d||0;if(o.t&&t>o.t)o.v=clamp((d-o.d)/(t-o.t),0,1.2);o.n=String(p.n||'?');o.c=String(p.c||'');o.lk=p.lk||null;o.d=d;o.y=clamp(+p.y||0,-400,0);o.l=+p.l||0;o.f=+p.f||0;o.o=!!p.o;o.t=t})}
+const estD=o=>o.f||o.o?o.d:o.d+(o.v||0)*clamp(srvNow()-o.t,0,1500);
+const stale=o=>!o.f&&!o.o&&srvNow()-o.t>10000;
+function raceRank(){const R=G.race,me=myUid(),all=[{uid:me,n:R.me.n,d:R.f?3*R.len:G.dist,f:R.f,o:R.out,me:1}].concat(Object.entries(R.others).map(([uid,o])=>({uid,n:o.n,d:estD(o),f:o.f,o:o.o||stale(o)})));all.sort((a,b)=>(a.f&&b.f)?a.f-b.f:a.f?-1:b.f?1:b.d-a.d);return all}
+function raceCount(){const R=G.race;if(!R)return;raceSend();const rem=R.go-srvNow(),n=Math.ceil(rem/1000),el=$('#count');if(n!==R.cn){R.cn=n;if(n>=1&&n<=3){el.textContent=n;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');tone(520,.12,'triangle',.08)}}if(rem<=0){el.textContent=t('go');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');oud([0,4,7],.08);G.mode='play';showCard(G.cityIdx);setTimeout(()=>{if(el.textContent===t('go'))el.textContent=''},700)}}
+function raceFinish(){const R=G.race;if(!R||R.f)return;R.f=Math.max(1,srvNow()-R.go);G.dist=3*R.len;raceSend(true);G.mode='rdone';$('#pad').classList.add('off');const pl=raceRank().findIndex(x=>x.me);$('#cardT').textContent=T2('Finished! ','وصلت! ')+(S.lang==='ar'?PLACE[pl]?PLACE[pl][1]:'':PLACE[pl]?PLACE[pl][0]:'');$('#cardF').textContent=T2('Waiting for the others...','بنستنّى الباقيين...');$('#card').classList.add('show');clearTimeout(cardTO);sfx.kn()}
+function raceOut(){const R=G.race;if(!R)return;R.out=true;raceSend(true);G.mode='rdone';$('#pad').classList.add('off');$('#cardT').textContent=T2("You're out!",'خلصت أرواحك!');$('#cardF').textContent=T2('Waiting for the others...','بنستنّى الباقيين...');$('#card').classList.add('show');clearTimeout(cardTO)}
+function raceWait(){const R=G.race;if(!R)return;raceSend();const others=Object.values(R.others);if(others.every(o=>o.f||o.o||stale(o))||srvNow()>R.go+240000)raceEnd()}
+function raceCleanup(){const R=G.race;if(!R)return;try{R.ref.off('value',R.cb)}catch(e){}try{R.myRef.onDisconnect().cancel()}catch(e){}G.race=null;$('#pauseBtn').style.display='';$('#prog').style.display=''}
+function raceEnd(){const R=G.race;if(!R||R.ended)return;R.ended=true;const rank=raceRank(),pl=rank.findIndex(x=>x.me),n=rank.length,prize=n<2?0:pl===0?200:pl===1?100:25,u=curU();if(u){u.wallet+=Math.round(G.coinN)+prize;saveUsers()}
+$('#reTitle').textContent=n<2?T2('Race over','خلص السباق'):(S.lang==='ar'?PLACE[pl][1]:PLACE[pl][0]);const ol=$('#reList');ol.innerHTML='';rank.forEach((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=x.n;const sm=document.createElement('small');sm.textContent=x.f?T2('Finished','وصل')+' · '+(x.f/1000).toFixed(1)+T2('s','ث'):x.o?T2('Out','طلع'):'';nm.append(b,sm);const sc=document.createElement('span');sc.className='sc';sc.textContent=Math.min(100,Math.round(x.d/(3*R.len)*100))+'%';li.append(rk,nm,sc);ol.appendChild(li)});
+$('#reEarn').textContent=t('earned')+': '+coinTxt(Math.round(G.coinN)+prize)+(prize?' ('+T2('prize','جائزة')+' +'+prize+')':'');$('#reAgain').textContent=R.src==='p'&&LOB?T2('Back to party','ارجع للحفلة'):T2('Race again','سباق ثاني');G.lastSrc=R.src;
+raceCleanup();G.mode='attract';G.attractT=0;G.obs=[];G.coins=[];playUI(false);$('#card').classList.remove('show');show('sREnd');if(pl===0&&n>1)oud([0,2,4,7,4,7],.15)}
+$('#raceBtn').onclick=()=>{sfx.click();openOnline()};$('#qBtn').onclick=quickJoin;$('#pCreate').onclick=partyCreate;$('#pJoin').onclick=partyJoin;$('#pCode').addEventListener('keydown',e=>{if(e.key==='Enter')partyJoin()});
+$('#olStart').onclick=partyStart;$('#olLeave').onclick=()=>olLeave('');$('#olBack').onclick=()=>{if(LOB)olLeave('');goMenu()};
+$('#reAgain').onclick=()=>{sfx.click();if(G.lastSrc==='p'&&LOB)openOnline();else{openOnline();quickJoin()}};$('#reMenu').onclick=()=>{if(LOB)olLeave('');goMenu()};
 
 /* ---------- auth ---------- */
 let authMode='up';
@@ -1251,9 +1350,9 @@ function press(k){if(!K[k]&&k==='up')G.jumpBuf=9;K[k]=1;$$('.ar[data-k="'+k+'"]'
 function release(k){K[k]=0;$$('.ar[data-k="'+k+'"]').forEach(b=>b.classList.remove('on'))}
 $$('.ar').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{b.setPointerCapture(e.pointerId)}catch(x){}press(k)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>release(k)));b.addEventListener('contextmenu',e=>e.preventDefault())});
 const KM={ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=KM[e.code];if(k&&(G.mode==='play'||G.mode==='count')){e.preventDefault();if(!e.repeat)press(k)}if((e.code==='Escape'||e.code==='KeyP')&&G.mode==='play')pause()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=KM[e.code];if(k&&(G.mode==='play'||G.mode==='count'||G.mode==='rcount')){e.preventDefault();if(!e.repeat)press(k)}if((e.code==='Escape'||e.code==='KeyP')&&G.mode==='play'&&!G.race)pause()});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)release(k)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play'&&!G.race)pause()});
 addEventListener('blur',()=>{K.up=K.down=K.left=K.right=0});
 
 /* ---------- boot ---------- */
@@ -1263,7 +1362,7 @@ function loop(now){let dt=(now-last)/16.667;last=now;if(!(dt>0))dt=0;if(dt>3)dt=
 requestAnimationFrame(loop);
 const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 20px Cairo'),document.fonts.load('700 20px "Reem Kufi"')]).catch(()=>{}):Promise.resolve();
 fontsReady.then(()=>{cache.clear();tiles(RUM);prebuild(0)});
-window.__G=G;window.__dbg={ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
+window.__G=G;window.__dbg={raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
 }
 </script>
 </body>
