@@ -201,12 +201,14 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <p class="welcome" id="welcome"></p>
   <button class="wal walBtn" id="walBtn" aria-label="My card"><span class="coin">د</span><b id="wallet1">0</b><svg viewBox="0 0 30 20"><rect x="1" y="1" width="28" height="18" rx="3.5" fill="#c9773b" stroke="#fff4dc" stroke-width="1.4"/><rect x="1" y="5" width="28" height="3.4" fill="#3d1608" opacity=".55"/><rect x="4.5" y="11" width="6" height="4.5" rx="1" fill="#f5c542"/></svg></button>
   <p class="gift" id="gift"></p>
+  <div class="annBar hide" id="annBar"><p id="annT"></p><p class="ev" id="evT"></p><button id="annX" aria-label="Hide">✕</button></div>
   <button class="btn" id="playBtn" data-t="play">Play</button>
   <button class="btn" id="raceBtn" data-t="race" style="display:none;background:#7d3c98;box-shadow:0 6px 0 #4a2060">Online race</button>
   <button class="btn ghost" id="friendsBtn" style="display:none"><span data-t="friends">Friends</span><span class="badge" id="fBadge" style="display:none"></span></button>
   <button class="btn y" id="charBtn" data-t="char">Character</button>
   <button class="btn g" id="shopBtn" data-t="shop">Shop</button>
   <button class="btn ghost" id="topBtn" data-t="top" style="display:none">Jordan Top 10</button>
+  <button class="btn ghost" id="admBtn" style="display:none;border-color:#f5c542;color:#ffd75a">♛ Admin</button>
   <button class="btn ghost" id="setBtn" data-t="settings">Settings</button>
   <div class="bests" id="menuBest"></div>
  </div>
@@ -492,11 +494,11 @@ input::placeholder{color:rgba(255,255,255,.55)}
 .cashBal b{font-size:24px;font-weight:900;display:flex;align-items:center;gap:6px;direction:ltr}
 .cashP label{display:block;font-weight:800;font-size:14px;opacity:.85;margin:10px 2px 6px}
 .bcChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{padding:7px 13px;min-height:36px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:14px;color:inherit;cursor:pointer;transition:transform .12s,background .2s}
-.chip:active{transform:scale(.94)}.chip:hover{background:rgba(255,255,255,.18)}
+.bcChip{padding:7px 13px;min-height:36px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:14px;color:inherit;cursor:pointer;transition:transform .12s,background .2s}
+.bcChip:active{transform:scale(.94)}.bcChip:hover{background:rgba(255,255,255,.18)}
 .bcFr{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scrollbar-width:none}
 .bcFr::-webkit-scrollbar{display:none}
-.bcFr .chip{white-space:nowrap;flex:none;border-color:rgba(45,212,191,.5)}
+.bcFr .bcChip{white-space:nowrap;flex:none;border-color:rgba(45,212,191,.5)}
 #bcSend{margin-top:12px;background:linear-gradient(#14b8a6,#0f766e)}
 .cashP h3{margin:16px 0 6px}
 .bcLog{list-style:none;padding:0;margin:0}
@@ -522,7 +524,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <div class="bcFr" id="bcFr"></div>
   <label for="bcAmt" id="bcAmtL">Amount</label>
   <input id="bcAmt" inputmode="numeric" maxlength="9" autocomplete="off">
-  <div class="bcChips" id="bcChips"><button class="chip" data-a="50">50</button><button class="chip" data-a="100">100</button><button class="chip" data-a="500">500</button><button class="chip" data-a="1000">1,000</button></div>
+  <div class="bcChips" id="bcChips"><button class="bcChip" data-a="50">50</button><button class="bcChip" data-a="100">100</button><button class="bcChip" data-a="500">500</button><button class="bcChip" data-a="1000">1,000</button></div>
   <p class="err" id="bcMsg"></p>
   <button class="btn" id="bcSend">Send</button>
   <h3 id="bcRecH">Recent</h3>
@@ -532,6 +534,72 @@ input::placeholder{color:rgba(255,255,255,.55)}
  </div>
 </section>
 <div id="cashPop" role="status"><span class="cashLogo"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h18l-5-5"/><path d="M26 21H8l5 5"/></svg></span><div><b>BADIA CASH · بادية كاش</b><p id="cashPopT"></p></div></div>
+
+<style>
+.admP h2{text-align:center;margin:0 0 4px}
+.admP h3{margin:18px 0 8px;font-size:17px}
+.admP .note{margin:4px 0}
+.admRow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(0,0,0,.28);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:800}
+.tg{width:58px;height:32px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .2s;border:1px solid rgba(255,255,255,.25)}
+.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,1.2,.4,1);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.tg.on{background:#1e8c45}.tg.on::after{transform:translateX(26px)}[dir=rtl] .tg.on::after{transform:translateX(-26px)}
+.seg2{display:flex;gap:6px}.seg2 button{min-width:44px;min-height:36px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:900;font-size:14px;color:#fff}.seg2 button.on{background:#f5c542;color:#2a1209}
+.admCities{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.admCities button{min-height:40px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:800;font-size:13px;color:#fff;padding:4px 6px;line-height:1.15}
+.admCities button.cur{background:#f5c542;color:#2a1209}.admCities button.ch{background:#c0392b;grid-column:span 3}
+.admBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.admBtns .sb{flex:1}.sb.gh{background:rgba(255,255,255,.16)}.sb.rd{background:#c0392b}
+.admTwo{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+#admWin{margin-top:10px}
+#admPl.off{opacity:.45;pointer-events:none}
+#admToast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:66;max-width:min(92%,420px);background:#1f1f24;border:2px solid #f5c542;color:#fff;border-radius:16px;padding:11px 16px;font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+#admToast.show{transform:translate(-50%,0)}#admToast.bad{border-color:#ff8a7a}
+.annBar{position:relative;margin:8px 0 4px;padding:10px 38px 10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(245,197,66,.25),rgba(206,17,38,.18));border:1px solid rgba(245,197,66,.6);text-align:start;font-weight:800;font-size:15px;line-height:1.35;animation:annIn .5s cubic-bezier(.2,1.3,.4,1)}
+[dir=rtl] .annBar{padding:10px 12px 10px 38px}
+.annBar.hide{display:none}.annBar p{margin:0;overflow-wrap:anywhere}.annBar p+p{margin-top:4px}.annBar p:empty{display:none}
+.annBar .ev{color:#ffe08a}
+#annX{position:absolute;top:6px;inset-inline-end:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.3);color:#fff;font-weight:900}
+@keyframes annIn{from{transform:translateY(-8px);opacity:0}}
+#puHud .evx{font-weight:900;color:#2a1209;background:#f5c542;border-radius:8px;padding:0 6px;font-size:13px}
+#banOv{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,4,2,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center}
+#banOv.show{display:flex}
+#banOv .panel{max-width:380px}#banOv .big{font-size:54px;line-height:1}
+</style>
+<section id="sAdm" class="scr hide">
+ <div class="panel admP">
+  <h2>♛ <span id="admH">Admin panel</span></h2>
+  <p class="note" id="admStat"></p>
+  <h3 id="admRunH">My runs</h3>
+  <div class="admRow"><span id="admGodL">God mode</span><button class="tg" id="admGod" aria-label="God mode"></button></div>
+  <div class="admRow"><span id="admFlyL">Flying</span><button class="tg" id="admFly" aria-label="Flying"></button></div>
+  <div class="admRow"><span id="admSpdL">Speed</span><div class="seg2" id="admSpd"><button data-s="0.5">½×</button><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="3">3×</button></div></div>
+  <p class="note" id="admRunNote"></p>
+  <div id="admRunOnly">
+   <h3 id="admCityH">Jump to city</h3>
+   <div class="admCities" id="admCities"></div>
+   <button class="btn y" id="admWin">Instant win</button>
+  </div>
+  <div id="admPl">
+   <h3 id="admAnnH">Announcement</h3>
+   <input id="admAnn" maxlength="120" autocomplete="off">
+   <div class="admBtns"><button class="sb" id="admAnnGo">Send</button><button class="sb gh" id="admAnnClr">Clear</button></div>
+   <p class="note" id="admAnnNow"></p>
+   <h3 id="admGiveH">Give dinars</h3>
+   <div class="admTwo"><input id="admGiveTo" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false"><input id="admGiveAmt" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+   <div class="admBtns"><button class="sb" id="admGiveGo">Give</button></div>
+   <h3 id="admEvH">Double coins event</h3>
+   <p class="note" id="admEvNow"></p>
+   <div class="admBtns" id="admEvBtns"><button class="sb" data-ev="60">1 hour</button><button class="sb" data-ev="1440">24 hours</button><button class="sb gh" id="admEvStop">Stop</button></div>
+   <h3 id="admBanH">Ban players</h3>
+   <div class="pwrow"><input id="admBanName" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false"><button class="eye" id="admBanGo">Ban</button></div>
+   <ul class="board" id="admBans"></ul>
+  </div>
+  <button class="btn" id="admBack" data-t="back">Back</button>
+ </div>
+</section>
+<div id="admToast" role="status"></div>
+<div id="banOv" role="alertdialog"><div class="panel"><div class="big">🚫</div><h2 id="banH">Account banned</h2><p class="note" id="banP"></p><button class="btn ghost" id="banOut">Sign out</button></div></div>
+
 
 <!-- SHOP -->
 <section id="sShop" class="scr hide">
@@ -603,6 +671,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
  <div class="panel">
   <h2 data-t="paused">Paused</h2>
   <button class="btn g" id="resBtn" data-t="resume">Resume</button>
+  <button class="btn ghost" id="pAdm" style="display:none;border-color:#f5c542;color:#ffd75a">♛ Owner tools</button>
   <button class="btn ghost" id="rstBtn" data-t="restart">Restart</button>
   <button class="btn ghost" id="pMenu" data-t="menu">Menu</button>
  </div>
@@ -1051,7 +1120,7 @@ if(G.chase&&(G.mode==='play'||G.mode==='count'||G.mode==='pause'))drawChase(c);
 if(G.race)drawGhosts(c);
 let show=G.mode!=='tap',cx=G.cx,pose=G.mode==='over'?'sit':!G.ground?'air':G.duck?'duck':'run';
 if(G.mode==='intro'){cx=lerp(-160,W*.32,ease(clamp(G.introT/3.2,0,1)))}else if(G.mode==='attract'||G.mode==='menuIdle'){cx=W*.3}
-if(show&&!(G.inv>0&&((G.inv/5|0)%2)&&G.mode==='play')){const cyy=G.mode==='play'||G.mode==='pause'||G.mode==='win'||G.mode==='rdone'?G.cy:0;shadow(c,cx,G.cy);drawCamel(c,cx,GY+cyy,G.ph,pose);if(G.shield&&(G.mode==='play'||G.mode==='pause'||G.mode==='count')){const pr=1+Math.sin(G.t*.12)*.04;c.strokeStyle='rgba(140,210,255,.85)';c.fillStyle='rgba(140,210,255,.15)';c.lineWidth=3;c.beginPath();c.ellipse(cx+8,GY+cyy-62,78*pr,74*pr,0,0,7);c.fill();c.stroke()}}
+if(show&&!(G.inv>0&&((G.inv/5|0)%2)&&G.mode==='play')){const cyy=G.mode==='play'||G.mode==='pause'||G.mode==='win'||G.mode==='rdone'?G.cy:0;shadow(c,cx,G.cy);if(ADM.fly&&cheatsOn()&&G.mode!=='attract'&&cyy<-2)drawWings(c,cx,GY+cyy);drawCamel(c,cx,GY+cyy,G.ph,pose);if(G.shield&&(G.mode==='play'||G.mode==='pause'||G.mode==='count')){const pr=1+Math.sin(G.t*.12)*.04;c.strokeStyle='rgba(140,210,255,.85)';c.fillStyle='rgba(140,210,255,.15)';c.lineWidth=3;c.beginPath();c.ellipse(cx+8,GY+cyy-62,78*pr,74*pr,0,0,7);c.fill();c.stroke()}}
 if(show&&G.mode==='attract'&&LOOK&&LOOK.name)nameTag(c,cx+8,GY-150,LOOK.name);
 if(G.chase&&(G.mode==='play'||G.mode==='count'||G.mode==='pause')){G.chase.proj.forEach(p=>{if(!(p.phase===2&&p.wait>0))drawSlipper(c,p.x,GY+p.y+p.h/2,p.rot,p.k)})}
 G.ft.forEach(f=>{c.globalAlpha=clamp(f.l/20,0,1);c.font='900 30px "Reem Kufi",Cairo,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.5)';c.strokeText(f.txt,f.x,f.y);c.fillStyle='#ffe28a';c.fillText(f.txt,f.x,f.y)});c.globalAlpha=1;
@@ -1069,18 +1138,19 @@ else if(gap>380&&Rn()<.4){const n=4;for(let i=0;i<n;i++)G.coins.push({x:o.x+o.w+
 const pos=(G.dist%cf.len)/cf.len;if(!G.race&&G.knC!==G.cityIdx&&pos>.35&&gap>420){G.knC=G.cityIdx;G.coins.push({x:o.x+o.w+gap*.5,y:-70,kn:1})}}
 function boxes(){const x=G.cx,y=G.cy,i=G.cfg.inset;const b=G.duck?[[-39,-80,94,80]]:[[-39,-95,78,95],[36,-108,34,24],[-15,-140,22,50]];return b.map(([bx,by,bw,bh])=>({x:x+bx+i/2,y:y+by+i/2,w:bw-i,h:bh-i}))}
 const hitR=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-function play(dt){const cf=G.cfg;const target=(cf.speed+cf.inc*(G.race?Math.min(2,Math.floor(G.dist/G.race.len)):G.cityIdx))*(K.right?1.12:K.left?.88:1);G.speed+=(target-G.speed)*Math.min(1,.06*dt);const v=G.speed*dt;G.dist+=v;G.bg+=v;
+function play(dt){const cf=G.cfg;if(cheatsOn()&&(ADM.god||ADM.fly||ADM.spd!==1))G.cheat=1;const target=(cf.speed+cf.inc*(G.race?Math.min(2,Math.floor(G.dist/G.race.len)):G.cityIdx))*(K.right?1.12:K.left?.88:1);G.speed+=(target-G.speed)*Math.min(1,.06*dt);const v=G.speed*dt;G.dist+=v;G.bg+=v;
 if(K.right)G.cx+=3.4*dt;if(K.left)G.cx-=3.4*dt;if(G.chase&&G.cx<210)G.cx+=Math.min(4*dt,210-G.cx);G.cx=clamp(G.cx,G.chase&&G.chase.t>60?210:70,W*.55);
+if(ADM.fly&&cheatsOn()){G.jumpBuf=0;const tv=K.up?-6.5:K.down?6.5:0;G.vy+=(tv-G.vy)*Math.min(1,.18*dt);G.cy=clamp(G.cy+G.vy*dt,-185,0);if(G.cy>=0&&G.vy>=0){G.cy=0;G.vy=0;G.ground=true}else G.ground=false}else{
 if(G.jumpBuf>0)G.jumpBuf-=dt;if(G.jumpBuf>0&&G.ground){G.vy=-cf.jv;G.ground=false;G.jumpBuf=0;sfx.jump();burst(G.cx,GY,CITIES[G.cityIdx].gr[1],6,2)}
-if(!G.ground){G.vy+=cf.gr*dt;if(K.down)G.vy+=.9*dt;G.cy+=G.vy*dt;if(G.cy>=0){G.cy=0;G.vy=0;G.ground=true;burst(G.cx,GY,CITIES[G.cityIdx].gr[1],8,2.2)}}
+if(!G.ground){G.vy+=cf.gr*dt;if(K.down)G.vy+=.9*dt;G.cy+=G.vy*dt;if(G.cy>=0){G.cy=0;G.vy=0;G.ground=true;burst(G.cx,GY,CITIES[G.cityIdx].gr[1],8,2.2)}}}
 G.duck=!!K.down&&G.ground;G.ph+=dt*G.speed*.05;
 if(G.ground&&Math.random()<.18*dt)G.parts.push({x:G.cx-30,y:GY-2,vx:-rnd(1,2.5),vy:-rnd(.3,1),l:24,m:24,c:CITIES[G.cityIdx].gr[1],r:rnd(2,4),g:.02});
 if(G.race){const seg=Math.floor(G.dist/G.race.len);if(seg>=3){raceFinish();return}const ci=G.race.cities[seg];if(ci!==G.cityIdx){G.cityIdx=ci;setCity(ci);showCard(ci);sfx.city()}if(seg<2&&(G.dist%G.race.len)>G.race.len*.5)prebuild(G.race.cities[seg+1]);if(G.dist>=G.nextObs)spawn()}else if(G.chase){chaseUpdate(dt);if(G.mode!=='play')return}else{const ci=Math.floor(G.dist/cf.len);if(ci!==G.cityIdx){G.nextObs=Math.max(G.nextObs,G.dist+520);startMini(G.cityIdx,ci);return}}
 if(!G.chase&&!G.race){if((G.dist%cf.len)>cf.len*.55)prebuild(G.cityIdx+1);if(G.dist>=G.nextObs)spawn()}
 G.obs.forEach(o=>{o.x-=v;o.t+=dt});G.coins.forEach(k=>k.x-=v);if(G.mag>0){G.mag-=dt;G.coins.forEach(k=>{if(k.got)return;const dx=G.cx+10-k.x,dy=G.cy-60-k.y,d=Math.hypot(dx,dy);if(d<280&&d>1){const sp=Math.min(d,11*dt);k.x+=dx/d*sp;k.y+=dy/d*sp}})}G.obs=G.obs.filter(o=>o.x+o.w>-60);G.coins=G.coins.filter(k=>k.x>-30&&!k.got);
 const bx=boxes();
-G.coins.forEach(k=>{const r={x:k.x-12,y:k.y-12,w:24,h:24};if(bx.some(b=>hitR(b,r))){k.got=1;if(k.kn){G.score+=50;if(G.lives<Math.max(cf.lives,G.maxL||0))G.lives++;sfx.kn();burst(k.x,GY+k.y,'#f6a43c',16,3);popText(S.lang==='ar'?'كنافة! +١':'Knafeh! +1')}else{G.coinN+=G.dbl;sfx.coin();burst(k.x,GY+k.y,'#f5c542',6,2)}}});
-if(G.inv>0)G.inv-=dt;else{for(const o of G.obs){if(o.hit)continue;const r={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6};if(bx.some(b=>hitR(b,r))){o.hit=1;if(G.shield){G.shield=0;G.inv=70;G.shake=6;sfx.kn();burst(G.cx+10,GY+G.cy-60,'#a9dcff',18,3.5);hud();break}G.lives--;G.inv=110;G.shake=13;sfx.hit();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}burst(G.cx+10,GY+G.cy-60,'#fff',14,3.5);if(G.lives<=0){if(G.race)raceOut();else gameOver();return}break}}}
+G.coins.forEach(k=>{const r={x:k.x-12,y:k.y-12,w:24,h:24};if(bx.some(b=>hitR(b,r))){k.got=1;if(k.kn){G.score+=50;if(G.lives<Math.max(cf.lives,G.maxL||0))G.lives++;sfx.kn();burst(k.x,GY+k.y,'#f6a43c',16,3);popText(S.lang==='ar'?'كنافة! +١':'Knafeh! +1')}else{G.coinN+=G.dbl*(evOn()?2:1);sfx.coin();burst(k.x,GY+k.y,'#f5c542',6,2)}}});
+if(G.inv>0)G.inv-=dt;else if(!(ADM.god&&cheatsOn())){for(const o of G.obs){if(o.hit)continue;const r={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6};if(bx.some(b=>hitR(b,r))){o.hit=1;if(G.shield){G.shield=0;G.inv=70;G.shake=6;sfx.kn();burst(G.cx+10,GY+G.cy-60,'#a9dcff',18,3.5);hud();break}G.lives--;G.inv=110;G.shake=13;sfx.hit();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}burst(G.cx+10,GY+G.cy-60,'#fff',14,3.5);if(G.lives<=0){if(G.race)raceOut();else gameOver();return}break}}}
 G.score=Math.floor((G.dist-G.d0)/10)+G.coinN*10;
 G.hudT+=dt;if(G.hudT>5){G.hudT=0;hud()}}
 function update(dt){G.t+=dt;if(G.shake>0)G.shake=Math.max(0,G.shake-dt*.9);
@@ -1090,7 +1160,7 @@ case'intro':G.introT+=dt/60;G.ph+=dt*.16;if(G.introT>3.2)G.bg+=1.3*dt;introBeats
 case'attract':G.ph+=dt*.2;G.bg+=2.2*dt;G.attractT+=dt;if(G.attractT>300)prebuild((G.city+1)%NC);if(G.attractT>440){G.attractT=0;setCity(((G.trans?G.trans.to:G.city)+1)%NC)}break;
 case'count':G.ph+=dt*.05;break;
 case'mini':miniUpdate(dt);break;
-case'play':play(dt);if(G.race&&G.mode==='play')raceSend();break;
+case'play':play(dt*(cheatsOn()?ADM.spd:1));if(G.race&&G.mode==='play')raceSend();break;
 case'rcount':G.ph+=dt*.05;raceCount();break;
 case'rdone':G.ph+=dt*.05;raceWait();break;
 case'win':G.bg+=1.6*dt;G.ph+=dt*.15;if(Math.random()<.5*dt){const cols=['#ce1126','#111','#fff','#007a3d','#f5c542'];G.parts.push({x:rnd(0,W),y:-10,vx:rnd(-1,1),vy:rnd(1,3),l:200,m:200,c:pick(cols),r:0,a:rnd(0,6),g:.01})}break}
@@ -1105,7 +1175,7 @@ function showCard(i,extra){const C=CITIES[i];$('#cardT').textContent=S.lang==='a
 function popText(s){$('#cardT').textContent=s;$('#cardF').textContent='';$('#card').classList.add('show');clearTimeout(cardTO);cardTO=setTimeout(()=>$('#card').classList.remove('show'),1400)}
 const heart=f=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${f?'#ff3b4e':'rgba(255,255,255,.25)'}"/></svg>`;
 let lastHud='';
-function hud(){const cf=G.cfg,mx=Math.max(cf.lives,G.maxL||0),key=G.lives+'|'+mx;if(key!==lastHud){lastHud=key;$('#hearts').innerHTML=Array.from({length:mx},(_,i)=>heart(i<G.lives)).join('')}const pu=(G.shield?PUI.shield:'')+(G.mag>0?PUI.magnet+Math.ceil(G.mag/60):'')+(G.dbl>1?PUI.double:'');const ph=$('#puHud');if(ph._v!==pu){ph._v=pu;ph.innerHTML=pu;ph.classList.toggle('show',!!pu)}const C=CITIES[G.cityIdx];$('#cityChip').textContent=G.race?'#'+(raceRank().findIndex(x=>x.me)+1)+'/'+(Object.keys(G.race.others).length+1)+' · '+(S.lang==='ar'?C.ar:C.en):G.chase?T2('Escape Mama! ','اهرب من إمك! ')+Math.max(0,Math.ceil((G.chase.dur-G.chase.t)/60))+T2('s','ث'):(S.lang==='ar'?C.ar:C.en);$('#scChip').textContent=Math.floor(G.score);$('#cnChip').textContent='د '+G.coinN;const p=G.dist/cf.len;$$('#prog b').forEach((b,i)=>b.style.width=clamp((p-i)*100,0,100)+'%')}
+function hud(){const cf=G.cfg,mx=Math.max(cf.lives,G.maxL||0),key=G.lives+'|'+mx;if(key!==lastHud){lastHud=key;$('#hearts').innerHTML=Array.from({length:mx},(_,i)=>heart(i<G.lives)).join('')}const pu=(evOn()?'<b class="evx">2×</b>':'')+(G.shield?PUI.shield:'')+(G.mag>0?PUI.magnet+Math.ceil(G.mag/60):'')+(G.dbl>1?PUI.double:'');const ph=$('#puHud');if(ph._v!==pu){ph._v=pu;ph.innerHTML=pu;ph.classList.toggle('show',!!pu)}const C=CITIES[G.cityIdx];$('#cityChip').textContent=G.race?'#'+(raceRank().findIndex(x=>x.me)+1)+'/'+(Object.keys(G.race.others).length+1)+' · '+(S.lang==='ar'?C.ar:C.en):G.chase?T2('Escape Mama! ','اهرب من إمك! ')+Math.max(0,Math.ceil((G.chase.dur-G.chase.t)/60))+T2('s','ث'):(S.lang==='ar'?C.ar:C.en);$('#scChip').textContent=Math.floor(G.score);$('#cnChip').textContent='د '+G.coinN;const p=G.dist/cf.len;$$('#prog b').forEach((b,i)=>b.style.width=clamp((p-i)*100,0,100)+'%')}
 $('#prog').innerHTML='<i><b></b></i>'.repeat(NC);
 
 /* ---------- flows ---------- */
@@ -1120,22 +1190,22 @@ CH_OPTS.forEach(row=>{if(row.shop)(SHOP[row.k]||[]).forEach(([id,p])=>{if(p>0)ow
 (SHOP.city||[]).forEach(([id])=>{if(!u.cities.includes(id)){u.cities.push(id);ch=true}});
 (SHOP.power||[]).forEach(([id])=>{if((u.items[id]||0)<99){u.items[id]=99;ch=true}});
 if(ch)saveUsers()}
-function refresh(){const u=curU();vipUnlock(u);refreshLook();$('#welcome').textContent=u?t('welcome')+u.name+(u.vip?' ♛':'')+(u.char.cname?' · '+t('camelIs')+u.char.cname:''):'';$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);
+function refresh(){const u=curU();vipUnlock(u);refreshLook();$('#admBtn').style.display=u&&u.vip?'':'none';try{annShow()}catch(e){}$('#welcome').textContent=u?t('welcome')+u.name+(u.vip?' ♛':'')+(u.char.cname?' · '+t('camelIs')+u.char.cname:''):'';$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);
 if(u){if(!u.cities.includes(G.startCity))G.startCity='aqaba';$('#startChips').innerHTML=u.cities.filter(id=>CI(id)>=0).sort((a,b)=>CI(a)-CI(b)).map(id=>`<button data-sc="${id}" class="${id===G.startCity?'on':''}">${S.lang==='ar'?CITIES[CI(id)].ar:CITIES[CI(id)].en}</button>`).join('');const pw=SHOP.power.filter(p=>u.items[p[0]]>0);$('#puChips').innerHTML=pw.length?pw.map(p=>`<button data-pu="${p[0]}" class="${u.use[p[0]]?'on':''}">${S.lang==='ar'?p[3]:p[2]} ×${u.items[p[0]]}</button>`).join(''):`<p>${t('noPU')}</p>`;if(!$('#sShop').classList.contains('hide'))renderShop()}$('#menuBest').innerHTML=bestsHTML();$('#setBest').innerHTML=bestsHTML();
 $('#dlist').innerHTML=[['easy','e',1],['medium','m',2],['hard','h',3]].map(([d,c,n])=>`<button class="dcard ${c}" data-d="${d}"><span class="sp">${[1,2,3].map(i=>`<i class="${i>n?'o':''}"></i>`).join('')}</span><span><b>${t(d)}</b><span>${t(d+'D')}</span></span><em>${t('best')}: ${(u&&u.best[d])||0}</em></button>`).join('')}
 function applyLang(){const L=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!=null)e.textContent=v});$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));$$('[data-snd]').forEach(b=>b.classList.toggle('on',(b.dataset.snd==='1')===!!S.sound));$$('[data-eye]').forEach(b=>{b.textContent=$('#'+b.dataset.eye).type==='password'?L.show:L.hide});$('#aGo').textContent=authMode==='up'?L.create:L.enter;if(ONLINE){$('#aNote').textContent=L.online;$('#topBtn').style.display='';$('#raceBtn').style.display='';$('#friendsBtn').style.display='';$('#fName').placeholder=L.fPh;renderFriends()}refresh();if(G.mode==='play'||G.mode==='pause')hud()}
-function startGame(d){raceCleanup();const u=curU();let sid=G.startCity||'aqaba';if(!u||!u.cities.includes(sid))sid='aqaba';const sc=Math.max(0,CI(sid));G.diff=d;G.cfg=DIFF[d];const d0=sc*G.cfg.len;Object.assign(G,{chase:null,escBonus:0,ft:[],d0,mag:0,shield:0,dbl:1,maxL:0,banked:0,dist:d0,bg:0,speed:G.cfg.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:G.cfg.lives,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:d0+700,jumpBuf:0,shake:0,cityIdx:sc,knC:-1,trans:null,city:sc});if(u){['magnet','shield','dua','double'].forEach(id=>{if(u.use[id]&&u.items[id]>0){u.items[id]--;if(id==='magnet')G.mag=1800;if(id==='shield')G.shield=1;if(id==='dua'){G.maxL=G.cfg.lives+1;G.lives=G.maxL}if(id==='double')G.dbl=2;if(u.items[id]<=0)u.use[id]=false}});saveUsers()}refreshLook();K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));stageBg(sc);tiles(sc);prebuild(sc+1);lastHud='';$('#puHud')._v=null;hud();show(null);playUI(true);G.mode='count';countdown(['3','2','1',t('go')],0)}
+function startGame(d){if(BANNED){banShow();return}raceCleanup();const u=curU();let sid=G.startCity||'aqaba';if(!u||!u.cities.includes(sid))sid='aqaba';const sc=Math.max(0,CI(sid));G.diff=d;G.cfg=DIFF[d];const d0=sc*G.cfg.len;Object.assign(G,{cheat:0,chase:null,escBonus:0,ft:[],d0,mag:0,shield:0,dbl:1,maxL:0,banked:0,dist:d0,bg:0,speed:G.cfg.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:G.cfg.lives,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:d0+700,jumpBuf:0,shake:0,cityIdx:sc,knC:-1,trans:null,city:sc});if(u){['magnet','shield','dua','double'].forEach(id=>{if(u.use[id]&&u.items[id]>0){u.items[id]--;if(id==='magnet')G.mag=1800;if(id==='shield')G.shield=1;if(id==='dua'){G.maxL=G.cfg.lives+1;G.lives=G.maxL}if(id==='double')G.dbl=2;if(u.items[id]<=0)u.use[id]=false}});saveUsers()}refreshLook();K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));stageBg(sc);tiles(sc);prebuild(sc+1);lastHud='';$('#puHud')._v=null;hud();show(null);playUI(true);G.mode='count';countdown(['3','2','1',t('go')],0)}
 function countdown(seq,i){const el=$('#count');if(G.mode!=='count')return;if(i>=seq.length){el.textContent='';G.mode='play';if(G.chase)chaseCard();else showCard(G.cityIdx,(S.lang==='ar'?CITIES[G.cityIdx].fa:CITIES[G.cityIdx].fe)+' — '+t('hint'));return}el.textContent=seq[i];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');i<seq.length-1?tone(520,.12,'triangle',.08):oud([0,4,7],.08);setTimeout(()=>countdown(seq,i+1),i<seq.length-1?750:520)}
-function record(){const u=curU();let nb=false;const sc=Math.floor(G.score);if(u){if(sc>(u.best[G.diff]||0)){u.best[G.diff]=sc;nb=true;saveUsers()}if(ONLINE)cloudBoard()}return{sc,best:u?u.best[G.diff]:sc,nb}}
+function record(){const u=curU();let nb=false;const sc=Math.floor(G.score);if(u&&!G.cheat){if(sc>(u.best[G.diff]||0)){u.best[G.diff]=sc;nb=true;saveUsers()}if(ONLINE)cloudBoard()}return{sc,best:u?u.best[G.diff]:sc,nb}}
 let bites=5;
 function bank(win){if(G.banked)return 0;G.banked=1;const u=curU();const e=Math.round(G.coinN)+(win?100:0);if(u){u.wallet+=e;saveUsers()}return e}
 const coinTxt=n=>(S.lang==='ar'?'+'+n+' دينار':'+'+n+' dinars');
-function gameOver(){G.mode='over';playUI(false);$('#card').classList.remove('show');const r=record();G.lastEarn=bank(false);$('#mEarn').textContent=t('earned')+': '+coinTxt(G.lastEarn);$('#mScore').textContent=r.sc;$('#mBest').textContent=r.best;$('#mNb').classList.toggle('show',r.nb);setTimeout(()=>{if(G.mode!=='over')return;bites=5;$('#food').style.transform='scale(1)';$('#bites').innerHTML='<i></i>'.repeat(5);$('#eatBtn').style.display='';$('#mRes').classList.remove('show');setBub(T[S.lang].mama[0]);show('sMama');say('كُل يمّا، كُل!',.95,1.3)},900)}
+function gameOver(){G.mode='over';playUI(false);$('#card').classList.remove('show');const r=record();G.lastEarn=bank(false);$('#mEarn').textContent=t('earned')+': '+coinTxt(G.lastEarn)+(G.cheat?T2(' · ♛ owner tools on (not counted for Top 10)',' · ♛ أدوات المالك شغالة (ما بتنحسب بالتوب ١٠)'):'');$('#mScore').textContent=r.sc;$('#mBest').textContent=r.best;$('#mNb').classList.toggle('show',r.nb);setTimeout(()=>{if(G.mode!=='over')return;bites=5;$('#food').style.transform='scale(1)';$('#bites').innerHTML='<i></i>'.repeat(5);$('#eatBtn').style.display='';$('#mRes').classList.remove('show');setBub(T[S.lang].mama[0]);show('sMama');say('كُل يمّا، كُل!',.95,1.3)},900)}
 function setBub(s){const b=$('#bub');b.textContent=s;b.style.animation='none';void b.offsetWidth;b.style.animation=''}
 function eat(e){if(bites<=0)return;bites--;sfx.munch();$('#food').style.transform=`scale(${.25+bites*.15})`;$$('#bites i').forEach((el,i)=>el.classList.toggle('x',i>=bites));const n=document.createElement('div');n.className='nom';n.textContent=t('nom');const r=$('#eatBtn').getBoundingClientRect();n.style.left=(r.left+r.width/2-30+rnd(-30,30))+'px';n.style.top=(r.top-20)+'px';$('#sMama').appendChild(n);setTimeout(()=>n.remove(),950);
 if(bites>0)setBub(T[S.lang].mama[5-bites]);else{setBub(T[S.lang].mamaEnd);{const u=curU();if(u){u.wallet+=10;saveUsers()}$('#mEarn').textContent=t('earned')+': '+coinTxt(G.lastEarn)+' · '+t('tip')+' +10';}say('يا عيني عليك!',1,1.3);$('#eatBtn').style.display='none';setTimeout(()=>$('#mRes').classList.add('show'),400)}}
-function win(){G.mode='win';G.cityIdx=NC-1;playUI(false);$('#card').classList.remove('show');const r=record();const e=bank(true);$('#wEarn').textContent=t('earned')+': '+coinTxt(e+(G.escBonus||0))+' ('+t('winBonus')+' +100'+(G.escBonus?' · '+T2('escape','الهروب')+' +'+G.escBonus:'')+')';$('#wScore').textContent=r.sc;$('#wBest').textContent=r.best;$('#wNb').classList.toggle('show',r.nb);oud([0,2,4,7,4,7],.15);setTimeout(()=>{if(G.mode==='win')show('sWin')},700)}
-function pause(){if(G.mode!=='play'&&G.mode!=='count')return;G.prev=G.mode;G.mode='pause';K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));show('sPause')}
+function win(){G.mode='win';G.cityIdx=NC-1;playUI(false);$('#card').classList.remove('show');const r=record();const e=bank(true);$('#wEarn').textContent=t('earned')+': '+coinTxt(e+(G.escBonus||0))+' ('+t('winBonus')+' +100'+(G.escBonus?' · '+T2('escape','الهروب')+' +'+G.escBonus:'')+')'+(G.cheat?T2(' · ♛ owner tools on (not counted for Top 10)',' · ♛ أدوات المالك شغالة (ما بتنحسب بالتوب ١٠)'):'');$('#wScore').textContent=r.sc;$('#wBest').textContent=r.best;$('#wNb').classList.toggle('show',r.nb);oud([0,2,4,7,4,7],.15);setTimeout(()=>{if(G.mode==='win')show('sWin')},700)}
+function pause(){if(G.mode!=='play'&&G.mode!=='count')return;G.prev=G.mode;G.mode='pause';K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));show('sPause');$('#pAdm').style.display=cheatsOn()?'':'none'}
 function resume(){show(null);G.mode='count';countdown(['3','2','1',t('go')],0)}
 
 /* ---------- shop ---------- */
@@ -1423,7 +1493,7 @@ ch.proj.forEach(p=>{p.rot+=(p.type==='boom'?.35:.25)*dt*(p.vx>0?1:-1);
 if(p.type==='boom'&&p.phase===1&&p.x>W+70){p.phase=2;p.wait=50;p.y=-28;p.h=24;p.vx=-((({easy:5.4,medium:6.4,hard:7.4}[G.diff])||6)+1)}
 if(p.phase===2&&p.wait>0){p.wait-=dt;ch.warnR=1-p.wait/50;return}
 p.x+=p.vx*dt;
-if(!p.hit&&G.inv<=0){const r={x:p.x-p.w/2+3,y:p.y+3,w:p.w-6,h:p.h-6};if(bx.some(b=>hitR(b,r))){p.hit=1;G.lives--;G.inv=100;G.shake=12;sfx.hit();G.ft.push({txt:'طاخ!',x:G.cx+10,y:GY+G.cy-150,l:50});burst(G.cx+10,GY+G.cy-70,'#2f6fd1',12,3);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}hud();if(G.lives<=0){G.chase=null;gameOver()}}}});
+if(!p.hit&&G.inv<=0&&!(ADM.god&&cheatsOn())){const r={x:p.x-p.w/2+3,y:p.y+3,w:p.w-6,h:p.h-6};if(bx.some(b=>hitR(b,r))){p.hit=1;G.lives--;G.inv=100;G.shake=12;sfx.hit();G.ft.push({txt:'طاخ!',x:G.cx+10,y:GY+G.cy-150,l:50});burst(G.cx+10,GY+G.cy-70,'#2f6fd1',12,3);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}hud();if(G.lives<=0){G.chase=null;gameOver()}}}});
 if(!G.chase)return;
 ch.proj=ch.proj.filter(p=>p.phase===2&&p.wait>0||(p.vx>0?(p.type==='boom'&&p.phase===1)||p.x<W+80:p.x>-80));
 if(ch.ti>=ch.throws.length&&!ch.proj.length&&ch.t>=Math.min(ch.dur,ch.throws[ch.throws.length-1].at+60)){ch.end=1;const u=curU();if(u){u.wallet+=50;saveUsers()}G.escBonus=50;sfx.kn();G.ft.push({txt:T2('You escaped!','!هربت'),x:G.cx+10,y:GY-170,l:80});say('بطل!',1,1.2)}}
@@ -1521,7 +1591,7 @@ function partyStart(){if(!LOB||LOB.mode!=='p'||!LOB.host)return;const n=Object.k
 function startRaceFrom(info){if(G.race&&G.race.id===info.id)return;raceCleanup();const r=RNG(info.seed|0),pool=CITIES.map((c,i)=>i),cities=[];while(cities.length<3)cities.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
 if(LOB&&LOB.mode==='q'){try{LOB.off&&LOB.off()}catch(e){}clearInterval(LOB.tick);LOB=null}
 const len=window.__RACE_LEN||RCFG.len;G.diff='medium';G.cfg=Object.assign({},RCFG,{len});
-Object.assign(G,{chase:null,escBonus:0,ft:[],d0:0,mag:0,shield:0,dbl:1,maxL:0,banked:1,dist:0,bg:0,speed:RCFG.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:3,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:700,jumpBuf:0,shake:0,cityIdx:cities[0],knC:-1,trans:null,city:cities[0]});
+Object.assign(G,{cheat:0,chase:null,escBonus:0,ft:[],d0:0,mag:0,shield:0,dbl:1,maxL:0,banked:1,dist:0,bg:0,speed:RCFG.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:3,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:700,jumpBuf:0,shake:0,cityIdx:cities[0],knC:-1,trans:null,city:cities[0]});
 G.race={id:info.id,seed:info.seed,rng:RNG(((info.seed|0)^0x5bd1e995)|0),cities,go:info.go,len,src:info.src,others:{},sent:0,f:0,out:false,ended:false,cn:99,me:meInfo()};
 K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));refreshLook();stageBg(cities[0]);tiles(cities[0]);cities.slice(1).forEach(prebuild);lastHud='';$('#puHud')._v=null;show(null);playUI(true);$('#pauseBtn').style.display='none';$('#prog').style.display='none';
 const uid=myUid();G.race.ref=RT.ref('races/'+info.id+'/p');G.race.myRef=G.race.ref.child(uid);G.race.cb=s=>raceSnap(s);G.race.ref.on('value',G.race.cb);try{G.race.myRef.onDisconnect().update({o:true})}catch(e){}raceSend(true);
@@ -1549,12 +1619,13 @@ $('#reAgain').onclick=()=>{sfx.click();if(G.lastSrc==='p'&&LOB)openOnline();else
 const FR={uid:null,offs:[],reqs:{},list:{},pubs:{},pubOffs:{},inv:null,pend:null,rm:null};
 const nameHash=async n=>(await sha256(n.trim().toLowerCase())).slice(0,32);
 function frOn(ref,cb){ref.on('value',cb);FR.offs.push(()=>ref.off('value',cb))}
-function friendsStop(){FR.offs.forEach(f=>{try{f()}catch(e){}});Object.values(FR.pubOffs).forEach(f=>{try{f()}catch(e){}});if(FR.uid&&RT){try{RT.ref('pub/'+FR.uid).update({on:false,at:srvNow()})}catch(e){}}Object.assign(FR,{uid:null,offs:[],reqs:{},list:{},pubs:{},pubOffs:{},inv:null,pend:null});CASH.busy.clear();fBadge();hideInv()}
+function friendsStop(){FR.offs.forEach(f=>{try{f()}catch(e){}});Object.values(FR.pubOffs).forEach(f=>{try{f()}catch(e){}});if(FR.uid&&RT){try{RT.ref('pub/'+FR.uid).update({on:false,at:srvNow()})}catch(e){}}Object.assign(FR,{uid:null,offs:[],reqs:{},list:{},pubs:{},pubOffs:{},inv:null,pend:null});CASH.busy.clear();ANN=null;EVT=null;BANNED=false;banShow();annShow();fBadge();hideInv()}
 async function friendsInit(){const uid=myUid(),u=curU();if(!ONLINE||!uid||!u||FR.uid===uid)return;friendsStop();let db;try{db=await rtInit()}catch(e){return}if(myUid()!==uid)return;FR.uid=uid;
 try{db.ref('names/'+await nameHash(u.name)).set(uid).catch(()=>{})}catch(e){}
 const pub=db.ref('pub/'+uid);const goOn=()=>{try{pub.onDisconnect().update({on:false,at:srvNow()})}catch(e){}pub.set({ow:!!u.vip,n:u.name,c:u.char.cname||'',top:u.top||0,on:true,at:srvNow()}).catch(()=>{})};frOn(db.ref('.info/connected'),s=>{if(s.val()!==false)goOn()});
 frOn(db.ref('freq/'+uid),s=>{FR.reqs=s.val()||{};fBadge();renderFriends()});
 frOn(db.ref('friends/'+uid),s=>{FR.list=s.val()||{};Object.keys(FR.pubOffs).forEach(fid=>{if(!FR.list[fid]){FR.pubOffs[fid]();delete FR.pubOffs[fid];delete FR.pubs[fid]}});Object.keys(FR.list).forEach(fid=>{if(FR.pubOffs[fid])return;const r=db.ref('pub/'+fid),cb=x=>{FR.pubs[fid]=x.val()||{};renderFriends()};r.on('value',cb);FR.pubOffs[fid]=()=>r.off('value',cb)});renderFriends()});
+frOn(db.ref('announce'),s=>{ANN=s.val();annShow()});frOn(db.ref('event'),s=>{EVT=s.val();annShow();try{if(G.mode==='play')hud()}catch(e){}});frOn(db.ref('bans/'+uid),s=>{BANNED=!!s.val();banShow()});
 frOn(db.ref('cash/'+uid),s=>{const v=s.val()||{};Object.keys(v).forEach(id=>cashTake(uid,id))});
 frOn(db.ref('inv/'+uid),s=>{const v=s.val()||{};let best=null;Object.entries(v).forEach(([fid,iv])=>{if(iv&&iv.code&&srvNow()-(+iv.at||0)<180000&&(!best||iv.at>best.at))best=Object.assign({fid},iv)});FR.pend=best;checkInvite()})}
 function ownSync(){const u=curU();if(!ONLINE||!u||!FB||!FB.auth.currentUser||u.uid!==FB.auth.currentUser.uid)return;FB.db.collection('leaderboard').doc(u.uid).get().then(d=>{if(d.exists)FB.db.collection('leaderboard').doc(u.uid).set(Object.assign(d.data()||{},{ow:!!u.vip}))}).catch(()=>{});pubUpdate()}
@@ -1630,6 +1701,69 @@ fontsReady.then(()=>{cache.clear();tiles(RUM);prebuild(0)});
 window.__G=G;
 
 
+
+/* ---------- Admin: owner tools + player powers ---------- */
+const ADMIN_EMAIL='530c4fc0e55038578184991c3f991043@players.camelrun.game';
+const ADM=Object.assign({god:false,fly:false,spd:1},LS.get('jcr_adm',{}));
+const saveAdm=()=>LS.set('jcr_adm',{god:ADM.god,fly:ADM.fly,spd:ADM.spd});
+const isOwner=()=>{const u=curU();return!!(u&&u.vip)};
+const cheatsOn=()=>isOwner()&&!G.race;
+const isAdmin=()=>!!(ONLINE&&FB&&FB.auth.currentUser&&FB.auth.currentUser.email===ADMIN_EMAIL);
+let ANN=null,EVT=null,BANNED=false;const ADMV={from:'menu',bans:{},off:null};
+const evOn=()=>!!(EVT&&+EVT.until>srvNow());
+function drawWings(c,x,y){const f=Math.sin(G.t*.35)*.5+.5;c.save();c.translate(x-4,y-92);[-1,1].forEach(s=>{c.save();c.scale(s,1);c.rotate(-.25-f*.5);c.globalAlpha=s<0?.85:1;c.fillStyle='#fffaf0';c.strokeStyle='rgba(90,60,30,.55)';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-46,-38-f*10,-82,-20);c.quadraticCurveTo(-60,-14,-66,-4);c.quadraticCurveTo(-44,-6,-48,6);c.quadraticCurveTo(-24,0,0,8);c.closePath();c.fill();c.stroke();c.restore()});c.restore()}
+let toastT=0;function admToast(x,bad){const el=$('#admToast');el.textContent=x;el.classList.toggle('bad',!!bad);el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600)}
+function annShow(){const bar=$('#annBar');if(!bar)return;const seen=LS.get('jcr_annSeen',0),a=ANN&&ANN.t&&String(ANN.t).trim()&&ANN.at!==seen?String(ANN.t).slice(0,120):'',ev=evOn();
+$('#annT').textContent=a?'📢 '+a:'';$('#annX').style.display=a?'':'none';
+if(ev){const m=Math.max(1,Math.ceil((+EVT.until-srvNow())/60000)),left=m>=120?T2(Math.round(m/60)+' h',Math.round(m/60)+' ساعة'):T2(m+' min',m+' دقيقة');$('#evT').textContent=T2('🎉 Double coins event! Every coin counts twice · ends in ','🎉 حدث الدنانير المضاعفة! كل دينار بدينارين · بخلص بعد ')+left}else $('#evT').textContent='';
+bar.classList.toggle('hide',!a&&!ev)}
+setInterval(()=>{try{annShow()}catch(e){}},30000);
+$('#annX').onclick=()=>{if(ANN&&ANN.at)LS.set('jcr_annSeen',ANN.at);sfx.click();annShow()};
+function banShow(){const o=$('#banOv');if(!o)return;if(BANNED){$('#banH').textContent=T2('Account banned','الحساب محظور');$('#banP').textContent=T2('This account was banned by the game owner. If you think this is a mistake, ask the owner.','هالحساب انحظر من صاحب اللعبة. إذا بتفكر في غلط، احكي مع صاحب اللعبة.');$('#banOut').textContent=T2('Sign out','تسجيل خروج');if(['play','count','pause','mini','rcount','rdone'].includes(G.mode)){try{bank(false)}catch(e){}try{goMenu()}catch(e){}}o.classList.add('show')}else o.classList.remove('show')}
+$('#banOut').onclick=()=>{BANNED=false;banShow();$('#signout').click()};
+function admTexts(){$('#admH').textContent=T2('Admin panel','لوحة الأدمن');$('#admRunH').textContent=T2('My runs','جولاتي');$('#admGodL').textContent=T2('God mode (nothing can hit you)','وضع الخلود (ما في إشي بضربك)');$('#admFlyL').textContent=T2('Flying (hold ↑ to fly up, ↓ to go down)','الطيران (اضغط ↑ للطلوع و ↓ للنزول)');$('#admSpdL').textContent=T2('Speed','السرعة');
+$('#admRunNote').textContent=T2("Owner tools work in your own runs only (not online races), and those runs don't count for the Top 10.",'أدوات المالك بتشتغل بجولاتك بس (مش بالسباقات الأونلاين)، وهاي الجولات ما بتنحسب بالتوب ١٠.');
+$('#admCityH').textContent=T2('Jump to city','انتقل لمدينة');$('#admWin').textContent=T2('Instant win','فوز فوري');
+$('#admAnnH').textContent=T2('Announcement to all players','إعلان لكل اللاعبين');$('#admAnn').placeholder=T2('Type your message…','اكتب رسالتك…');$('#admAnnGo').textContent=T2('Send','ابعث');$('#admAnnClr').textContent=T2('Clear','امسح');
+$('#admGiveH').textContent=T2('Give dinars','أعطي دنانير');$('#admGiveTo').placeholder=T2('Player name','اسم اللاعب');$('#admGiveAmt').placeholder=T2('Amount','المبلغ');$('#admGiveGo').textContent=T2('Give','أعطي');
+$('#admEvH').textContent=T2('Double coins event','حدث الدنانير المضاعفة');$$('#admEvBtns [data-ev]').forEach(b=>b.textContent=b.dataset.ev==='60'?T2('▶ 1 hour','▶ ساعة'):T2('▶ 24 hours','▶ ٢٤ ساعة'));$('#admEvStop').textContent=T2('Stop','وقّف');
+$('#admBanH').textContent=T2('Ban players','حظر لاعبين');$('#admBanName').placeholder=T2('Player name','اسم اللاعب');$('#admBanGo').textContent=T2('Ban','احظر')}
+function renderAdm(){if($('#sAdm').classList.contains('hide'))return;$('#admGod').classList.toggle('on',!!ADM.god);$('#admFly').classList.toggle('on',!!ADM.fly);$$('#admSpd button').forEach(b=>b.classList.toggle('on',+b.dataset.s===+ADM.spd));
+const run=ADMV.from==='run';$('#admRunOnly').style.display=run?'':'none';$('#admPl').style.display=run?'none':'';
+if(run){const g=$('#admCities');if(!g.children.length||g._lang!==S.lang){g._lang=S.lang;g.innerHTML='';CITIES.forEach((C,i)=>{const b=document.createElement('button');b.dataset.ci=i;b.textContent=S.lang==='ar'?C.ar:C.en;g.appendChild(b)});const b=document.createElement('button');b.className='ch';b.dataset.ci='chase';b.textContent=T2("Mama's slipper chase",'مطاردة شبشب إمك');g.appendChild(b)}$$('#admCities button').forEach(b=>b.classList.toggle('cur',!G.chase&&b.dataset.ci!=='chase'&&+b.dataset.ci===G.cityIdx))}
+const adm=isAdmin();$('#admPl').classList.toggle('off',!adm);
+$('#admStat').textContent=adm?T2('Player powers: ON for Baker.','صلاحيات اللاعبين: شغالة لـ Baker.'):(ONLINE?T2('Player powers only work on the Baker account.','صلاحيات اللاعبين بتشتغل بس على حساب Baker.'):T2('Player powers only work on your website link.','صلاحيات اللاعبين بتشتغل بس على رابط موقعك.'));
+$('#admAnnNow').textContent=ANN&&ANN.t?T2('Showing now: ','معروض هلّق: ')+String(ANN.t):T2('No announcement right now.','ما في إعلان هلّق.');
+$('#admEvNow').textContent=evOn()?T2('ON · ends in ','شغال · بخلص بعد ')+Math.max(1,Math.ceil((+EVT.until-srvNow())/60000))+T2(' min',' دقيقة'):T2('Off right now.','مطفي هلّق.');
+const L=$('#admBans');L.innerHTML='';Object.entries(ADMV.bans||{}).forEach(([uid,b])=>{const li=document.createElement('li'),nm=document.createElement('span');nm.className='nm';const x=document.createElement('b');x.textContent=String((b&&b.n)||'?');const sm=document.createElement('small');sm.textContent=T2('Banned','محظور');nm.append(x,sm);const ub=document.createElement('button');ub.className='sb';ub.textContent=T2('Unban','فك الحظر');ub.dataset.unban=uid;li.append(nm,ub);L.appendChild(li)})}
+function openAdm(from){if(!isOwner())return;sfx.click();ADMV.from=from||'menu';admTexts();show('sAdm');renderAdm();
+if(ADMV.from==='menu'&&isAdmin()&&!ADMV.off){rtInit().then(db=>{if(ADMV.off||$('#sAdm').classList.contains('hide'))return;const r=db.ref('bans'),cb=s=>{ADMV.bans=s.val()||{};renderAdm()};r.on('value',cb,()=>{});ADMV.off=()=>r.off('value',cb)}).catch(()=>{})}}
+function admOff(){if(ADMV.off){try{ADMV.off()}catch(e){}ADMV.off=null}}
+function closeAdm(){admOff();if(ADMV.from==='run'){show('sPause');$('#pAdm').style.display=cheatsOn()?'':'none'}else goMenu()}
+$('#admBtn').onclick=()=>{if(ONLINE&&!FR.uid)friendsInit();openAdm('menu')};$('#pAdm').onclick=()=>openAdm('run');$('#admBack').onclick=closeAdm;
+$('#admGod').onclick=()=>{ADM.god=!ADM.god;saveAdm();sfx.click();renderAdm()};
+$('#admFly').onclick=()=>{ADM.fly=!ADM.fly;saveAdm();sfx.click();renderAdm()};
+$('#admSpd').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;ADM.spd=+b.dataset.s;saveAdm();sfx.click();renderAdm()};
+$('#admCities').onclick=e=>{const b=e.target.closest('[data-ci]');if(!b||!cheatsOn())return;G.cheat=1;admOff();show(null);
+if(b.dataset.ci==='chase'){startChase();return}
+const ci=+b.dataset.ci,cf=G.cfg;G.chase=null;G.dist=ci*cf.len+60;G.cityIdx=ci;setCity(ci);G.obs=[];G.coins=[];G.nextObs=G.dist+520;G.cy=0;G.vy=0;G.ground=true;playUI(true);lastHud='';hud();G.mode='count';countdown(['3','2','1',t('go')],0)};
+$('#admWin').onclick=()=>{if(!cheatsOn())return;G.cheat=1;admOff();show(null);G.chase=null;win()};
+async function admNeed(){if(!isAdmin()){admToast(T2('Player powers only work on the Baker account on your website.','صلاحيات اللاعبين بتشتغل بس على حساب Baker بموقعك.'),1);return null}try{return await rtInit()}catch(e){admToast(fbErr(e),1);return null}}
+const admErr=e=>admToast(/permission/i.test(String((e&&e.code||'')+' '+(e&&e.message||'')))?T2('Firebase blocked it. Paste the new admin rules first.','Firebase منعها. حط قواعد الأدمن الجديدة أول.'):fbErr(e),1);
+$('#admAnnGo').onclick=async()=>{const db=await admNeed();if(!db)return;const x=$('#admAnn').value.trim().replace(/\s+/g,' ').slice(0,120);if(!x){admToast(T2('Type a message first.','اكتب رسالة أول.'),1);return}try{await db.ref('announce').set({t:x,at:srvNow()});$('#admAnn').value='';admToast(T2('Announcement sent to everyone!','انبعث الإعلان للكل!'));sfx.kn();setTimeout(renderAdm,300)}catch(e){admErr(e)}};
+$('#admAnnClr').onclick=async()=>{const db=await admNeed();if(!db)return;try{await db.ref('announce').remove();admToast(T2('Announcement cleared.','انمسح الإعلان.'));setTimeout(renderAdm,300)}catch(e){admErr(e)}};
+$('#admGiveGo').onclick=async()=>{const db=await admNeed();if(!db)return;const u=curU(),name=$('#admGiveTo').value.trim().replace(/\s+/g,' '),amt=Math.floor(+String($('#admGiveAmt').value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,''));
+if(name.length<2){admToast(T2('Type the player name.','اكتب اسم اللاعب.'),1);return}if(!(amt>=1&&amt<=1e9)){admToast(T2('Type an amount from 1 to 1,000,000,000.','اكتب مبلغ من ١ لمليار.'),1);return}
+try{const fid=await findUid(name);if(!fid){admToast(T2('No player with that name yet.','ما في لاعب بهالاسم لسا.'),1);return}if(fid===myUid()){admToast(T2('Your card is already ∞!','بطاقتك أصلاً ∞!'),1);return}
+await db.ref('cash/'+fid+'/'+cashId()).set({f:myUid(),n:u.name,ow:true,adm:true,a:amt,at:srvNow()});$('#admGiveAmt').value='';admToast(T2('Gave ','أعطيت ')+fmtN(amt)+T2(' dinars to ',' دينار لـ ')+name);sfx.kn()}catch(e){admErr(e)}};
+$('#admEvBtns').onclick=async e=>{const b=e.target.closest('[data-ev]');if(!b)return;const db=await admNeed();if(!db)return;try{await db.ref('event').set({x2:true,until:srvNow()+(+b.dataset.ev)*60000,at:srvNow()});admToast(T2('Double coins event started!','بدأ حدث الدنانير المضاعفة!'));sfx.kn();setTimeout(renderAdm,300)}catch(err){admErr(err)}};
+$('#admEvStop').onclick=async()=>{const db=await admNeed();if(!db)return;try{await db.ref('event').remove();admToast(T2('Event stopped.','وقف الحدث.'));setTimeout(renderAdm,300)}catch(e){admErr(e)}};
+$('#admBanGo').onclick=async()=>{const db=await admNeed();if(!db)return;const name=$('#admBanName').value.trim().replace(/\s+/g,' ');if(name.length<2){admToast(T2('Type the player name.','اكتب اسم اللاعب.'),1);return}
+try{const fid=await findUid(name);if(!fid){admToast(T2('No player with that name yet.','ما في لاعب بهالاسم لسا.'),1);return}if(fid===myUid()){admToast(T2("You can't ban yourself!",'ما بتقدر تحظر حالك!'),1);return}
+let nm=name;try{const pv=(await db.ref('pub/'+fid).get()).val();if(pv&&typeof pv.n==='string')nm=pv.n}catch(e){}
+await db.ref('bans/'+fid).set({n:nm,at:srvNow()});$('#admBanName').value='';admToast(T2('Banned ','انحظر ')+nm);sfx.hit()}catch(e){admErr(e)}};
+$('#admBans').onclick=async e=>{const b=e.target.closest('[data-unban]');if(!b)return;const db=await admNeed();if(!db)return;try{await db.ref('bans/'+b.dataset.unban).remove();admToast(T2('Unbanned.','انفك الحظر.'));sfx.kn()}catch(err){admErr(err)}};
+
 /* ---------- Badia Cash: send dinars to any player by name ---------- */
 const CASH={busy:new Set(),q:[],from:'menu',showing:false},CASH_MAX=1000000;
 const cashId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
@@ -1640,7 +1774,7 @@ function agoTxt(at){const sec=Math.max(0,(Date.now()-(+at||0))/1000);if(sec<60)r
 function renderCash(){if($('#sCash').classList.contains('hide'))return;const u=curU();if(!u)return;
 $('#bcBal').textContent=u.vip?'∞':fmtN(u.wallet);
 const fc=$('#bcFr');fc.innerHTML='';const fr=Object.entries(FR.list||{}).map(([fid,f])=>{const p=FR.pubs[fid]||{};return{n:String(p.n||(f&&f.n)||''),ow:!!p.ow}}).filter(f=>f.n).sort((a,b)=>a.n.localeCompare(b.n)).slice(0,20);
-fc.style.display=fr.length?'':'none';fr.forEach(f=>{const b=document.createElement('button');b.className='chip';b.dataset.n=f.n;b.textContent=f.n+(f.ow?' ♛':'');fc.appendChild(b)});
+fc.style.display=fr.length?'':'none';fr.forEach(f=>{const b=document.createElement('button');b.className='bcChip';b.dataset.n=f.n;b.textContent=f.n+(f.ow?' ♛':'');fc.appendChild(b)});
 const L=$('#bcLog');L.innerHTML='';const log=Array.isArray(u.cash)?u.cash:[];$('#bcEmpty').style.display=log.length?'none':'';
 log.forEach(e=>{const li=document.createElement('li');li.className=e.t==='in'?'in':'out';const ic=document.createElement('span');ic.className='ic';ic.textContent=e.t==='in'?'↓':'↑';const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=String(e.n||'?');if(e.ow)b.append(crownEl());const sm=document.createElement('small');sm.textContent=(e.t==='in'?T2('Received','وصلك'):T2('Sent','بعثت'))+' · '+agoTxt(e.at);nm.append(b,sm);const am=document.createElement('span');am.className='am';am.textContent=(e.t==='in'?'+':'−')+fmtN(e.a)+' د';li.append(ic,nm,am);L.appendChild(li)})}
 function openCash(name,from){const u=curU();if(!u)return;sfx.click();CASH.from=from||'menu';
@@ -1678,10 +1812,10 @@ if(ok){$('#bcAmt').value='';bcMsg('✓ '+T2('Sent ','انبعث ')+fmtN(amt)+T2(
 refresh();renderCash()}
 async function cashTake(uid,id){if(CASH.busy.has(id))return;CASH.busy.add(id);let got=null;
 try{const r=await RT.ref('cash/'+uid+'/'+id).transaction(cur=>{got=null;if(cur===null||cur===undefined)return null;got=cur;return null});if(r&&r.committed===false)got=null}catch(e){CASH.busy.delete(id);return}
-const u=curU();if(!got||!u||myUid()!==uid)return;const a=Math.floor(+got.a);if(!(a>0&&a<=CASH_MAX))return;
-const n=String(got.n||'?').slice(0,16);u.wallet+=a;cashLog(u,{t:'in',n,a,at:Date.now(),ow:!!got.ow});saveUsers();refresh();renderCash();CASH.q.push({n,a,ow:!!got.ow});cashFlush()}
+const u=curU();if(!got||!u||myUid()!==uid)return;const a=Math.floor(+got.a);if(!(a>0&&a<=(got.adm?1e9:CASH_MAX)))return;
+const n=String(got.n||'?').slice(0,16);u.wallet+=a;cashLog(u,{t:'in',n,a,at:Date.now(),ow:!!got.ow});saveUsers();refresh();renderCash();CASH.q.push({n,a,ow:!!got.ow,adm:!!got.adm});cashFlush()}
 function cashFlush(){if(!CASH.q.length||CASH.showing)return;if(G.mode!=='attract'||G.race)return;const x=CASH.q.shift();CASH.showing=true;
-$('#cashPopT').textContent=x.n+(x.ow?' ♛':'')+T2(' sent you ',' بعتلك ')+fmtN(x.a)+T2(' dinars!',' دينار!');const p=$('#cashPop');p.classList.add('show');
+$('#cashPopT').textContent=(x.adm?T2('Admin ','الأدمن '):'')+x.n+(x.ow?' ♛':'')+T2(' sent you ',' بعتلك ')+fmtN(x.a)+T2(' dinars!',' دينار!');const p=$('#cashPop');p.classList.add('show');
 tone(1046,.1,'triangle',.06);tone(1318,.1,'triangle',.06,0,.1);tone(1568,.18,'triangle',.06,0,.2);
 clearTimeout(CASH.tm);CASH.tm=setTimeout(cashHide,4200)}
 function cashHide(){$('#cashPop').classList.remove('show');clearTimeout(CASH.tm);if(CASH.showing){CASH.showing=false;setTimeout(cashFlush,600)}}
@@ -1744,7 +1878,7 @@ show('sBank');if(u.vip){cancelAnimationFrame(ccRaf);$('#ccBal').textContent='∞
 $('#walBtn').onclick=openBank;
 $('#cc').onclick=()=>{$('#cc').classList.toggle('flip');tone(520,.08,'triangle',.04);tone(780,.1,'triangle',.04,0,.07)};
 $('#bankBack').onclick=()=>{cancelAnimationFrame(ccRaf);goMenu()};
-window.__dbg={fbErr,openCash,CASH,posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
+window.__dbg={ADM,ADMV,openAdm,isAdmin,evOn,annShow,setEvt:v=>{EVT=v;annShow()},setAnn:v=>{ANN=v;annShow()},banned:()=>BANNED,setBan:v=>{BANNED=v;banShow()},fbErr,openCash,CASH,posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
 }
 </script>
 </body>
