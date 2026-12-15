@@ -199,7 +199,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
  <div class="panel">
   <div class="logo">جمل الأردن<small>Camel Run Jordan</small></div>
   <p class="welcome" id="welcome"></p>
-  <div class="wal"><span class="coin">د</span><b id="wallet1">0</b></div>
+  <button class="wal walBtn" id="walBtn" aria-label="My card"><span class="coin">د</span><b id="wallet1">0</b><svg viewBox="0 0 30 20"><rect x="1" y="1" width="28" height="18" rx="3.5" fill="#c9773b" stroke="#fff4dc" stroke-width="1.4"/><rect x="1" y="5" width="28" height="3.4" fill="#3d1608" opacity=".55"/><rect x="4.5" y="11" width="6" height="4.5" rx="1" fill="#f5c542"/></svg></button>
   <p class="gift" id="gift"></p>
   <button class="btn" id="playBtn" data-t="play">Play</button>
   <button class="btn" id="raceBtn" data-t="race" style="display:none;background:#7d3c98;box-shadow:0 6px 0 #4a2060">Online race</button>
@@ -340,6 +340,74 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <p class="note" id="fEmpty" data-t="fEmpty">No friends yet. Add someone by their game name!</p>
   <ul class="board" id="fList"></ul>
   <button class="btn" id="fBack" data-t="back">Back</button>
+ </div>
+</section>
+
+
+<style>
+.walBtn{display:flex;margin:6px auto 0;padding:7px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:transform .15s,background .2s}
+.walBtn:active{transform:scale(.96)}.walBtn:hover{background:rgba(255,255,255,.14)}
+.walBtn svg{width:30px;height:20px;flex:none}
+.bankP h2{text-align:center;margin:0 0 12px}
+.cc{width:min(360px,100%);aspect-ratio:1.586;margin:0 auto;perspective:1200px;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.cc .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.85,.25,1)}
+.cc.flip .in{transform:rotateY(180deg)}
+.cc.pop .in{animation:ccPop .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes ccPop{0%{transform:translateY(30px) rotateX(25deg) scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.cc .f,.cc .b{position:absolute;inset:0;border-radius:5.5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.18);color:#fff8ec}
+.cc .f{background:radial-gradient(circle at 82% 18%,rgba(255,228,160,.55) 0 9%,transparent 9.5%),radial-gradient(circle at 82% 18%,rgba(255,210,120,.25) 0 18%,transparent 30%),linear-gradient(140deg,#5e1f0c 0%,#9c4220 38%,#c9773b 72%,#e6b06a 100%)}
+[dir=rtl] .cc .f{background:radial-gradient(circle at 18% 18%,rgba(255,228,160,.55) 0 9%,transparent 9.5%),radial-gradient(circle at 18% 18%,rgba(255,210,120,.25) 0 18%,transparent 30%),linear-gradient(220deg,#5e1f0c 0%,#9c4220 38%,#c9773b 72%,#e6b06a 100%)}
+.cc .b{transform:rotateY(180deg);background:linear-gradient(140deg,#4a1a0b,#8a3a1c 60%,#b8682f)}
+.cc .dunes{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;opacity:.55}
+.cc .f::after{content:"";position:absolute;inset:-50% -80%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);animation:ccShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes ccShine{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.cc .x{position:absolute;line-height:1.15}
+.cc small{display:block;font-size:12px;font-size:2.9cqw;letter-spacing:.06em;opacity:.8;font-weight:700}
+.cc .bk{top:7%;inset-inline-start:6%}
+.cc .bk b{display:block;font-family:'Reem Kufi',Cairo,sans-serif;font-size:24px;font-size:6.6cqw;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.cc .nfc{top:8%;inset-inline-end:6%;width:7%}
+.cc .chip{top:36%;inset-inline-start:6%;width:13.5%}
+.cc .bal{top:33%;inset-inline-end:6%;text-align:end}
+.cc .bal b{display:flex;align-items:center;gap:1.6cqw;justify-content:flex-end;font-size:26px;font-size:7.4cqw;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.35);direction:ltr}
+.cc .bal .coin{width:6.4cqw;height:6.4cqw;font-size:3.6cqw}
+.cc .num{top:54%;left:6%;right:6%;direction:ltr;text-align:left;font-family:'Courier New',ui-monospace,monospace;font-weight:900;font-size:21px;font-size:6.3cqw;letter-spacing:.06em;white-space:nowrap;color:#fff4dc;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
+.cc .hold{bottom:7%;inset-inline-start:6%;max-width:44%}
+.cc .hold b{unicode-bidi:plaintext}.cc .hold b,.cc .val b{display:block;font-size:15px;font-size:4.4cqw;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .val{bottom:7%;inset-inline-start:52%}
+.cc .val b{font-size:5.4cqw}
+.cc .logo{bottom:5%;inset-inline-end:5.5%;width:11%;text-align:center}.cc .logo svg{display:block}
+.cc .logo small{font-size:2.4cqw;margin-top:.6cqw}
+.cc .stripe{position:absolute;left:0;right:0;top:11%;height:19%;background:linear-gradient(#1b1310,#2b211c)}
+.cc .sig{position:absolute;top:39%;left:7%;width:62%;height:16%;border-radius:1.2cqw;background:repeating-linear-gradient(-45deg,#fbf3e2 0 2cqw,#efe2c6 2cqw 4cqw);color:#3a2206;display:flex;align-items:center;padding:0 3cqw;font:italic 700 5cqw 'Brush Script MT','Segoe Script',cursive;white-space:nowrap;overflow:hidden}
+.cc .bt{position:absolute;left:7%;right:7%;top:62%;font-size:3.3cqw;line-height:1.35;font-weight:700;opacity:.92}
+.cc .bf{position:absolute;left:7%;right:7%;bottom:6%;font-size:2.8cqw;opacity:.7;font-weight:700;display:flex;justify-content:space-between;gap:2cqw}
+.bankP .note{margin-top:12px}
+@media (max-height:520px){.bankP{padding:14px 18px}.bankP h2{font-size:22px;margin-bottom:8px}#bankTip{display:none}.cc{width:min(360px,100%,calc((100vh - 170px)*1.586))}#bankBack{margin-top:12px;min-height:48px}}
+</style>
+<section id="sBank" class="scr hide">
+ <div class="panel bankP">
+  <h2 id="bankH">My card</h2>
+  <div class="cc" id="cc" role="button" aria-label="Flip card"><div class="in">
+   <div class="f">
+    <svg class="dunes" viewBox="0 0 400 140" preserveAspectRatio="none"><path d="M0 70C60 40 120 40 190 72S320 110 400 60V140H0Z" fill="#f3c98a" opacity=".45"/><path d="M0 105C80 78 150 82 230 104S350 126 400 100V140H0Z" fill="#7a2d12" opacity=".6"/></svg>
+    <div class="x bk"><b id="ccBank">بنك البادية</b><small id="ccSub">BADIA BANK · GAME CARD</small></div>
+    <svg class="x nfc" viewBox="0 0 24 28" fill="none" stroke="#fff8ec" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M5 9c2 3 2 7 0 10"/><path d="M10 6c3.5 4.5 3.5 11.5 0 16"/><path d="M15 3c5 6 5 16 0 22"/></svg>
+    <svg class="x chip" viewBox="0 0 54 42"><defs><linearGradient id="chG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e2b545"/><stop offset="1" stop-color="#a77818"/></linearGradient></defs><rect x="1" y="1" width="52" height="40" rx="8" fill="url(#chG)" stroke="#8a6212" stroke-width="1.2"/><path d="M1 15h16m20 0h16M1 27h16m20 0h16M17 1v40M37 1v40M17 15c4 3 16 3 20 0M17 27c4-3 16-3 20 0" stroke="#8a6212" stroke-width="1.4" fill="none"/></svg>
+    <div class="x bal"><small id="ccBalL">BALANCE</small><b><span class="coin">د</span><span id="ccBal">0</span></b></div>
+    <div class="x num" id="ccNum">0000 0000 0000 0000</div>
+    <div class="x hold"><small id="ccHoldL">CARD HOLDER</small><b id="ccName">-</b></div>
+    <div class="x val"><small id="ccValL">VALID</small><b>∞</b></div>
+    <div class="x logo"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff4dc" opacity=".92"/><path fill="#9c4220" d="M8 33c2-7 5-11 9-12 2-6 6-9 10-7 3 1.5 4 5 7 5 4 0 5-6 10-6 2 0 3 1 3 3l-2 1c-1 6-3 9-6 10v7h-3v-7c-4 1-8 1-12 0v7h-3v-8c-4 0-6-1-8-3l-2 10h-3Z"/></svg><small>BADIA</small></div>
+   </div>
+   <div class="b">
+    <div class="stripe"></div>
+    <div class="sig" id="ccSig">-</div>
+    <div class="bt" id="ccBackT"></div>
+    <div class="bf"><span>بنك البادية · Badia Bank</span><span>Camel Run Jordan</span></div>
+   </div>
+  </div></div>
+  <p class="note" id="bankTip"></p>
+  <button class="btn" id="bankBack" data-t="back">Back</button>
  </div>
 </section>
 
@@ -1423,7 +1491,24 @@ function loop(now){let dt=(now-last)/16.667;last=now;if(!(dt>0))dt=0;if(dt>3)dt=
 requestAnimationFrame(loop);
 const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 20px Cairo'),document.fonts.load('700 20px "Reem Kufi"')]).catch(()=>{}):Promise.resolve();
 fontsReady.then(()=>{cache.clear();tiles(RUM);prebuild(0)});
-window.__G=G;window.__dbg={FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
+window.__G=G;
+/* ---------- Badia Bank game card ---------- */
+function cardNo(u){let h=2166136261>>>0;const src=String((u&&(u.uid||u.name))||'x')+'#badia';for(let i=0;i<src.length;i++){h^=src.charCodeAt(i);h=Math.imul(h,16777619)>>>0}let d='';for(let i=0;i<12;i++){h=Math.imul(h^(h>>>13),1597334677)>>>0;d+=String(h%10)}return '0000 '+d.slice(0,4)+' '+d.slice(4,8)+' '+d.slice(8)}
+let ccRaf=0;
+function ccCount(n){cancelAnimationFrame(ccRaf);const el=$('#ccBal'),t0=performance.now(),D=900;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString('en-US');if(k<1)ccRaf=requestAnimationFrame(step);else tone(1318,.12,'triangle',.05)};ccRaf=requestAnimationFrame(step)}
+function openBank(){const u=curU();if(!u)return;sfx.click();
+$('#bankH').textContent=T2('My Badia card','بطاقتي من بنك البادية');
+$('#ccSub').textContent=T2('BADIA BANK · GAME CARD','BADIA BANK · بطاقة لعبة');
+$('#ccBalL').textContent=T2('BALANCE','الرصيد');$('#ccHoldL').textContent=T2('CARD HOLDER','حامل البطاقة');$('#ccValL').textContent=T2('VALID','صالحة');
+$('#ccNum').textContent=cardNo(u);$('#ccName').textContent=String(u.name).toUpperCase()+(u.vip?' ♛':'');$('#ccSig').textContent=String(u.name);
+$('#ccBackT').textContent=T2('This is a game card. It has no real money and can\'t pay for anything outside Camel Run. If found, return it to Mama!','هاي بطاقة لعبة، ما فيها مصاري حقيقية وما بتدفع فيها إشي برّا جمل الأردن. إذا لقيتها رجّعها لماما!');
+$('#bankTip').textContent=T2('Tap the card to flip it. Your dinars from runs, races and gifts all go here.','اضغط على البطاقة لتقلبها. كل دنانيرك من الجري والسباقات والهدايا بتنزل هون.');
+const cc=$('#cc');cc.classList.remove('flip','pop');void cc.offsetWidth;cc.classList.add('pop');
+show('sBank');if(u.vip){cancelAnimationFrame(ccRaf);$('#ccBal').textContent='∞'}else{$('#ccBal').textContent='0';setTimeout(()=>ccCount(u.wallet),250)}}
+$('#walBtn').onclick=openBank;
+$('#cc').onclick=()=>{$('#cc').classList.toggle('flip');tone(520,.08,'triangle',.04);tone(780,.1,'triangle',.04,0,.07)};
+$('#bankBack').onclick=()=>{cancelAnimationFrame(ccRaf);goMenu()};
+window.__dbg={openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
 }
 </script>
 </body>
