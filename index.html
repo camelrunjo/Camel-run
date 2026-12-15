@@ -320,7 +320,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
 
 <!-- FRIENDS -->
 <style>
-.sb{flex:none;min-height:40px;padding:0 12px;border-radius:10px;font-weight:800;font-size:14px;background:var(--grn);color:#fff}
+.sb.cashB{background:linear-gradient(#14b8a6,#0f766e);padding:0 10px;font-size:17px}.sb{flex:none;min-height:40px;padding:0 12px;border-radius:10px;font-weight:800;font-size:14px;background:var(--grn);color:#fff}
 .sb.gh{background:rgba(255,255,255,.12)}.sb.rd{background:var(--red)}
 .dot{width:12px;height:12px;border-radius:50%;background:#777;flex:none}.dot.on{background:#2ecc71;box-shadow:0 0 8px #2ecc71}
 .badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;font-weight:900}
@@ -407,6 +407,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
    </div>
   </div></div>
   <p class="note" id="bankTip"></p>
+  <button class="btn" id="bankCash">Badia Cash</button>
   <button class="btn" id="bankBack" data-t="back">Back</button>
  </div>
 </section>
@@ -480,6 +481,57 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <button class="btn g" id="posDone">Done</button>
  </div>
 </div>
+
+<style>
+.cashP .cashHead{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:8px}
+.cashLogo{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#2dd4bf,#0f5f58);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);flex:none}
+.cashLogo svg{width:32px;height:32px}
+.cashHead h2{margin:0;line-height:1.1}.cashHead small{display:block;opacity:.8;font-weight:700;font-size:13px}
+.cashBal{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(45,212,191,.2),rgba(245,197,66,.1));border:1px solid rgba(45,212,191,.45);border-radius:16px;padding:10px 14px;margin:4px 0 10px}
+.cashBal small{font-weight:800;opacity:.85}
+.cashBal b{font-size:24px;font-weight:900;display:flex;align-items:center;gap:6px;direction:ltr}
+.cashP label{display:block;font-weight:800;font-size:14px;opacity:.85;margin:10px 2px 6px}
+.bcChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:7px 13px;min-height:36px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:14px;color:inherit;cursor:pointer;transition:transform .12s,background .2s}
+.chip:active{transform:scale(.94)}.chip:hover{background:rgba(255,255,255,.18)}
+.bcFr{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scrollbar-width:none}
+.bcFr::-webkit-scrollbar{display:none}
+.bcFr .chip{white-space:nowrap;flex:none;border-color:rgba(45,212,191,.5)}
+#bcSend{margin-top:12px;background:linear-gradient(#14b8a6,#0f766e)}
+.cashP h3{margin:16px 0 6px}
+.bcLog{list-style:none;padding:0;margin:0}
+.bcLog li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(0,0,0,.28);margin-bottom:6px}
+.bcLog .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+.bcLog li.in .ic{background:rgba(52,211,153,.2);color:#6ee7b7}.bcLog li.out .ic{background:rgba(251,146,60,.2);color:#fdba74}
+.bcLog .nm{flex:1;min-width:0}.bcLog .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bcLog .nm small{opacity:.7;font-size:12px}
+.bcLog .am{font-weight:900;direction:ltr;white-space:nowrap}.bcLog li.in .am{color:#6ee7b7}.bcLog li.out .am{color:#fdba74}
+#bankCash{margin-top:14px;background:linear-gradient(#14b8a6,#0f766e)}
+#cashPop{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-170%);z-index:65;width:min(92%,400px);display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#0f5f58,#134e4a);border:2px solid #5eead4;border-radius:18px;padding:12px 16px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.3,.4,1);cursor:pointer;color:#fff}
+#cashPop.show{transform:translate(-50%,0)}
+#cashPop .cashLogo{width:42px;height:42px;border-radius:13px}#cashPop .cashLogo svg{width:26px;height:26px}
+#cashPop b{display:block;font-size:13px;letter-spacing:.06em;color:#99f6e4}#cashPop p{margin:2px 0 0;font-weight:900;font-size:17px}
+@media (max-height:520px){#bankCash{margin-top:10px;min-height:48px}.cc{width:min(360px,100%,calc((100vh - 232px)*1.586))}}
+</style>
+<section id="sCash" class="scr hide">
+ <div class="panel cashP">
+  <div class="cashHead"><span class="cashLogo"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h18l-5-5"/><path d="M26 21H8l5 5"/></svg></span><div><h2>Badia Cash</h2><small>بادية كاش</small></div></div>
+  <p class="note" id="bcSub"></p>
+  <div class="cashBal"><small id="bcBalL">Balance</small><b><span class="coin">د</span><span id="bcBal">0</span></b></div>
+  <label for="bcTo" id="bcToL">Send to</label>
+  <input id="bcTo" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false">
+  <div class="bcFr" id="bcFr"></div>
+  <label for="bcAmt" id="bcAmtL">Amount</label>
+  <input id="bcAmt" inputmode="numeric" maxlength="9" autocomplete="off">
+  <div class="bcChips" id="bcChips"><button class="chip" data-a="50">50</button><button class="chip" data-a="100">100</button><button class="chip" data-a="500">500</button><button class="chip" data-a="1000">1,000</button></div>
+  <p class="err" id="bcMsg"></p>
+  <button class="btn" id="bcSend">Send</button>
+  <h3 id="bcRecH">Recent</h3>
+  <p class="note" id="bcEmpty"></p>
+  <ul class="bcLog" id="bcLog"></ul>
+  <button class="btn" id="bcBack" data-t="back">Back</button>
+ </div>
+</section>
+<div id="cashPop" role="status"><span class="cashLogo"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h18l-5-5"/><path d="M26 21H8l5 5"/></svg></span><div><b>BADIA CASH · بادية كاش</b><p id="cashPopT"></p></div></div>
 
 <!-- SHOP -->
 <section id="sShop" class="scr hide">
@@ -1060,7 +1112,7 @@ $('#prog').innerHTML='<i><b></b></i>'.repeat(NC);
 function introBeats(){const T0=G.introT;if(G.iF<1&&T0>.2){G.iF=1;oud([0,1,2,3,4,3,2,1,0,4,5,4],.26)}if(G.iF<2&&T0>1.5){G.iF=2;$('#ana').classList.add('show');setTimeout(()=>say('أنا أردني',.8,.9),350)}if(G.iF<3&&T0>2.7){G.iF=3;$('#by').classList.add('show')}if(G.iF<4&&T0>3.9){G.iF=4;$('#cont').classList.add('show')}}
 function startIntro(){G.mode='intro';G.introT=0;G.iF=0;G.bg=0;G.trans=null;G.city=RUM;$('#stage').style.transition='background 3.2s';setTimeout(()=>{stageBg(RUM);setTimeout(()=>$('#stage').style.transition='',3300)},400);playUI(false);['#ana','#by','#cont'].forEach(s=>$(s).classList.remove('show'));show('sIntro')}
 function afterIntro(){try{speechSynthesis.cancel()}catch(e){}if(curU())goMenu();else{G.mode='attract';G.attractT=0;openAuth('up')}}
-function goMenu(){G.chase=null;raceCleanup();const u=curU();if(u){const td=new Date().toDateString();if(u.daily!==td){u.daily=td;u.wallet+=50;saveUsers();$('#gift').textContent=t('daily');$('#gift').classList.add('show');setTimeout(()=>sfx.kn(),300)}else $('#gift').classList.remove('show')}G.mode='attract';G.attractT=0;G.obs=[];G.coins=[];playUI(false);$('#card').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}refresh();show('sMenu');if(ONLINE)setTimeout(()=>{try{checkInvite()}catch(e){}},300)}
+function goMenu(){setTimeout(()=>{try{cashFlush()}catch(e){}},700);G.chase=null;raceCleanup();const u=curU();if(u){const td=new Date().toDateString();if(u.daily!==td){u.daily=td;u.wallet+=50;saveUsers();$('#gift').textContent=t('daily');$('#gift').classList.add('show');setTimeout(()=>sfx.kn(),300)}else $('#gift').classList.remove('show')}G.mode='attract';G.attractT=0;G.obs=[];G.coins=[];playUI(false);$('#card').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}refresh();show('sMenu');if(ONLINE)setTimeout(()=>{try{checkInvite()}catch(e){}},300)}
 function bestsHTML(){const u=curU()||{best:{}};return['easy','medium','hard'].map(d=>`<div>${t(d)}<b>${(u.best&&u.best[d])||0}</b></div>`).join('')}
 function vipUnlock(u){if(!u||!u.vip)return;let ch=false;const own=(k)=>{if(!u.owned[k]){u.owned[k]=true;ch=true}};
 ['camel','saddle','rider'].forEach(tab=>(SHOP[tab]||[]).forEach(([id,p])=>{if(p>0)own(tab+':'+id)}));
@@ -1497,12 +1549,13 @@ $('#reAgain').onclick=()=>{sfx.click();if(G.lastSrc==='p'&&LOB)openOnline();else
 const FR={uid:null,offs:[],reqs:{},list:{},pubs:{},pubOffs:{},inv:null,pend:null,rm:null};
 const nameHash=async n=>(await sha256(n.trim().toLowerCase())).slice(0,32);
 function frOn(ref,cb){ref.on('value',cb);FR.offs.push(()=>ref.off('value',cb))}
-function friendsStop(){FR.offs.forEach(f=>{try{f()}catch(e){}});Object.values(FR.pubOffs).forEach(f=>{try{f()}catch(e){}});if(FR.uid&&RT){try{RT.ref('pub/'+FR.uid).update({on:false,at:srvNow()})}catch(e){}}Object.assign(FR,{uid:null,offs:[],reqs:{},list:{},pubs:{},pubOffs:{},inv:null,pend:null});fBadge();hideInv()}
+function friendsStop(){FR.offs.forEach(f=>{try{f()}catch(e){}});Object.values(FR.pubOffs).forEach(f=>{try{f()}catch(e){}});if(FR.uid&&RT){try{RT.ref('pub/'+FR.uid).update({on:false,at:srvNow()})}catch(e){}}Object.assign(FR,{uid:null,offs:[],reqs:{},list:{},pubs:{},pubOffs:{},inv:null,pend:null});CASH.busy.clear();fBadge();hideInv()}
 async function friendsInit(){const uid=myUid(),u=curU();if(!ONLINE||!uid||!u||FR.uid===uid)return;friendsStop();let db;try{db=await rtInit()}catch(e){return}if(myUid()!==uid)return;FR.uid=uid;
 try{db.ref('names/'+await nameHash(u.name)).set(uid).catch(()=>{})}catch(e){}
 const pub=db.ref('pub/'+uid);const goOn=()=>{try{pub.onDisconnect().update({on:false,at:srvNow()})}catch(e){}pub.set({ow:!!u.vip,n:u.name,c:u.char.cname||'',top:u.top||0,on:true,at:srvNow()}).catch(()=>{})};frOn(db.ref('.info/connected'),s=>{if(s.val()!==false)goOn()});
 frOn(db.ref('freq/'+uid),s=>{FR.reqs=s.val()||{};fBadge();renderFriends()});
 frOn(db.ref('friends/'+uid),s=>{FR.list=s.val()||{};Object.keys(FR.pubOffs).forEach(fid=>{if(!FR.list[fid]){FR.pubOffs[fid]();delete FR.pubOffs[fid];delete FR.pubs[fid]}});Object.keys(FR.list).forEach(fid=>{if(FR.pubOffs[fid])return;const r=db.ref('pub/'+fid),cb=x=>{FR.pubs[fid]=x.val()||{};renderFriends()};r.on('value',cb);FR.pubOffs[fid]=()=>r.off('value',cb)});renderFriends()});
+frOn(db.ref('cash/'+uid),s=>{const v=s.val()||{};Object.keys(v).forEach(id=>cashTake(uid,id))});
 frOn(db.ref('inv/'+uid),s=>{const v=s.val()||{};let best=null;Object.entries(v).forEach(([fid,iv])=>{if(iv&&iv.code&&srvNow()-(+iv.at||0)<180000&&(!best||iv.at>best.at))best=Object.assign({fid},iv)});FR.pend=best;checkInvite()})}
 function ownSync(){const u=curU();if(!ONLINE||!u||!FB||!FB.auth.currentUser||u.uid!==FB.auth.currentUser.uid)return;FB.db.collection('leaderboard').doc(u.uid).get().then(d=>{if(d.exists)FB.db.collection('leaderboard').doc(u.uid).set(Object.assign(d.data()||{},{ow:!!u.vip}))}).catch(()=>{});pubUpdate()}
 function pubUpdate(){const u=curU();if(!FR.uid||!RT||!u)return;RT.ref('pub/'+FR.uid).update({ow:!!u.vip,n:u.name,c:u.char.cname||'',top:u.top||0}).catch(()=>{})}
@@ -1512,13 +1565,13 @@ function mkBtn(txt,cls,act,fid){const b=document.createElement('button');b.class
 function renderFriends(force){if($('#sFriends').classList.contains('hide'))return;const sig=JSON.stringify([FR.reqs,FR.list,Object.entries(FR.pubs).map(([k,p])=>[k,p.n,p.c,p.top,p.on,p.ow]),FR.rm,S.lang]);if(!force&&sig===FR.sig)return;FR.sig=sig;const rq=$('#fReqs'),fl=$('#fList');rq.innerHTML='';fl.innerHTML='';
 const reqs=Object.entries(FR.reqs||{});$('#fReqH').style.display=reqs.length?'':'none';reqs.forEach(([fid,r])=>{const li=document.createElement('li'),nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=String((r&&r.n)||'?');if(r&&r.ow)b.append(crownEl());const sm=document.createElement('small');sm.textContent=T2('wants to be your friend','بدّه يصير صاحبك');nm.append(b,sm);li.append(nm,mkBtn(T2('Accept','قبول'),'','acc',fid),mkBtn('✕','gh','dec',fid));rq.appendChild(li)});
 const fr=Object.entries(FR.list||{}).map(([fid,f])=>{const p=FR.pubs[fid]||{};return{fid,ow:!!p.ow,n:String(p.n||(f&&f.n)||'?'),c:String(p.c||''),top:Math.floor(+p.top||0),on:!!p.on}}).sort((a,b)=>(b.on-a.on)||a.n.localeCompare(b.n));
-$('#fEmpty').style.display=fr.length?'none':'';fr.forEach(f=>{const li=document.createElement('li'),dot=document.createElement('span');dot.className='dot'+(f.on?' on':'');const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=f.n;if(f.ow){b.append(crownEl());li.classList.add('ow')}const sm=document.createElement('small');sm.textContent=(f.on?T2('Online','أونلاين'):T2('Offline','مش متصل'))+(f.c?' · '+f.c:'')+(f.top?' · '+T2('Best ','أفضل ')+f.top:'');nm.append(b,sm);li.append(dot,nm,mkBtn(T2('Invite','اعزمه'),'','inv',f.fid),mkBtn(FR.rm===f.fid?T2('Sure?','متأكد؟'):'✕',FR.rm===f.fid?'rd':'gh','rem',f.fid));fl.appendChild(li)})}
+$('#fEmpty').style.display=fr.length?'none':'';fr.forEach(f=>{const li=document.createElement('li'),dot=document.createElement('span');dot.className='dot'+(f.on?' on':'');const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=f.n;if(f.ow){b.append(crownEl());li.classList.add('ow')}const sm=document.createElement('small');sm.textContent=(f.on?T2('Online','أونلاين'):T2('Offline','مش متصل'))+(f.c?' · '+f.c:'')+(f.top?' · '+T2('Best ','أفضل ')+f.top:'');nm.append(b,sm);li.append(dot,nm,mkBtn('💸','cashB','pay',f.fid),mkBtn(T2('Invite','اعزمه'),'','inv',f.fid),mkBtn(FR.rm===f.fid?T2('Sure?','متأكد؟'):'✕',FR.rm===f.fid?'rd':'gh','rem',f.fid));fl.appendChild(li)})}
 async function addFriend(){const name=$('#fName').value.trim().replace(/\s+/g,' '),u=curU();if(!u)return;if(name.length<2){fMsg(t('eName'));return}if(name.toLowerCase()===u.name.toLowerCase()){fMsg(T2("That's you!",'هذا إنت!'));return}let db;try{db=await rtInit()}catch(e){fMsg(fbErr(e));return}const uid=myUid();if(!uid){fMsg(T2('Please sign out and sign in again.','سجّل خروج وادخل من جديد.'));return}
 try{const s=await db.ref('names/'+await nameHash(name)).get(),fid=s.val();if(!fid||typeof fid!=='string'){fMsg(T2('No player with that name. Check the spelling.','ما في لاعب بهالاسم. تأكد من الكتابة.'));return}if(FR.list[fid]){fMsg(T2('You are already friends.','إنتو أصحاب أصلاً.'));return}if(FR.reqs[fid]){await acceptReq(fid);return}await db.ref('freq/'+fid+'/'+uid).set({ow:!!u.vip,n:u.name,at:srvNow()});$('#fName').value='';fMsg(T2('Friend request sent to ','انبعث طلب صداقة لـ ')+name,1);sfx.click()}catch(e){fMsg(fbErr(e))}}
 async function acceptReq(fid){const u=curU(),uid=myUid(),r=FR.reqs[fid]||{};try{await RT.ref('friends/'+uid+'/'+fid).set({n:String(r.n||'?'),at:srvNow()});await RT.ref('friends/'+fid+'/'+uid).set({n:u.name,at:srvNow()});await RT.ref('freq/'+uid+'/'+fid).remove();fMsg(T2('You are now friends with ','صرتوا أصحاب مع ')+(r.n||''),1);sfx.kn()}catch(e){fMsg(fbErr(e))}}
 async function inviteFriend(fid){const u=curU(),uid=myUid();try{if(!LOB||LOB.mode!=='p'){if(LOB)await olLeave('');await partyCreate()}if(!LOB||LOB.mode!=='p')return;await RT.ref('inv/'+fid+'/'+uid).set({ow:!!u.vip,n:u.name,code:LOB.code,at:srvNow()});const nm=(FR.pubs[fid]&&FR.pubs[fid].n)||(FR.list[fid]&&FR.list[fid].n)||'';openOnline();olErr('');$('#olStat').textContent=T2('Invite sent to ','انبعثت الدعوة لـ ')+nm;sfx.click()}catch(e){fMsg(fbErr(e))}}
 $('#fAdd').onclick=addFriend;$('#fName').addEventListener('keydown',e=>{if(e.key==='Enter')addFriend()});
-const fClick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const fid=b.dataset.fid,a=b.dataset.act;if(a==='acc')acceptReq(fid);else if(a==='dec'){RT.ref('freq/'+FR.uid+'/'+fid).remove().catch(()=>{})}else if(a==='inv')inviteFriend(fid);else if(a==='rem'){if(FR.rm!==fid){FR.rm=fid;renderFriends();setTimeout(()=>{if(FR.rm===fid){FR.rm=null;renderFriends()}},3000);return}FR.rm=null;Promise.all([RT.ref('friends/'+FR.uid+'/'+fid).remove(),RT.ref('friends/'+fid+'/'+FR.uid).remove()]).catch(e=>fMsg(fbErr(e)))}};
+const fClick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const fid=b.dataset.fid,a=b.dataset.act;if(a==='acc')acceptReq(fid);else if(a==='dec'){RT.ref('freq/'+FR.uid+'/'+fid).remove().catch(()=>{})}else if(a==='inv')inviteFriend(fid);else if(a==='pay'){const p=FR.pubs[fid]||{},f=FR.list[fid]||{};openCash(String(p.n||f.n||''),'friends')}else if(a==='rem'){if(FR.rm!==fid){FR.rm=fid;renderFriends();setTimeout(()=>{if(FR.rm===fid){FR.rm=null;renderFriends()}},3000);return}FR.rm=null;Promise.all([RT.ref('friends/'+FR.uid+'/'+fid).remove(),RT.ref('friends/'+fid+'/'+FR.uid).remove()]).catch(e=>fMsg(fbErr(e)))}};
 $('#fReqs').onclick=fClick;$('#fList').onclick=fClick;
 $('#friendsBtn').onclick=()=>{sfx.click();fMsg('');show('sFriends');renderFriends(1);if(!FR.uid)friendsInit()};$('#fBack').onclick=()=>goMenu();
 function hideInv(){$('#invPop').classList.remove('show')}
@@ -1574,6 +1627,69 @@ const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts
 fontsReady.then(()=>{cache.clear();tiles(RUM);prebuild(0)});
 window.__G=G;
 
+
+/* ---------- Badia Cash: send dinars to any player by name ---------- */
+const CASH={busy:new Set(),q:[],from:'menu',showing:false},CASH_MAX=1000000;
+const cashId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const fmtN=n=>Math.floor(+n||0).toLocaleString('en-US');
+function cashLog(u,e){u.cash=Array.isArray(u.cash)?u.cash:[];u.cash.unshift(e);if(u.cash.length>20)u.cash.length=20}
+function bcMsg(x,ok){const m=$('#bcMsg');m.style.color=ok?'#9ff0b8':'';m.textContent=x||''}
+function agoTxt(at){const sec=Math.max(0,(Date.now()-(+at||0))/1000);if(sec<60)return T2('just now','هلّق');if(sec<3600){const m=Math.floor(sec/60);return T2(m+' min ago','قبل '+m+' دقيقة')}if(sec<86400){const h=Math.floor(sec/3600);return T2(h+' h ago','قبل '+h+' ساعة')}const d=new Date(+at);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+function renderCash(){if($('#sCash').classList.contains('hide'))return;const u=curU();if(!u)return;
+$('#bcBal').textContent=u.vip?'∞':fmtN(u.wallet);
+const fc=$('#bcFr');fc.innerHTML='';const fr=Object.entries(FR.list||{}).map(([fid,f])=>{const p=FR.pubs[fid]||{};return{n:String(p.n||(f&&f.n)||''),ow:!!p.ow}}).filter(f=>f.n).sort((a,b)=>a.n.localeCompare(b.n)).slice(0,20);
+fc.style.display=fr.length?'':'none';fr.forEach(f=>{const b=document.createElement('button');b.className='chip';b.dataset.n=f.n;b.textContent=f.n+(f.ow?' ♛':'');fc.appendChild(b)});
+const L=$('#bcLog');L.innerHTML='';const log=Array.isArray(u.cash)?u.cash:[];$('#bcEmpty').style.display=log.length?'none':'';
+log.forEach(e=>{const li=document.createElement('li');li.className=e.t==='in'?'in':'out';const ic=document.createElement('span');ic.className='ic';ic.textContent=e.t==='in'?'↓':'↑';const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=String(e.n||'?');if(e.ow)b.append(crownEl());const sm=document.createElement('small');sm.textContent=(e.t==='in'?T2('Received','وصلك'):T2('Sent','بعثت'))+' · '+agoTxt(e.at);nm.append(b,sm);const am=document.createElement('span');am.className='am';am.textContent=(e.t==='in'?'+':'−')+fmtN(e.a)+' د';li.append(ic,nm,am);L.appendChild(li)})}
+function openCash(name,from){const u=curU();if(!u)return;sfx.click();CASH.from=from||'menu';
+$('#bcSub').textContent=T2('Send dinars to any player instantly, just by their game name.','ابعث دنانير لأي لاعب فوراً، بس باسمه باللعبة.');
+$('#bcBalL').textContent=T2('Your balance','رصيدك');$('#bcToL').textContent=T2('Send to (player name)','ابعث لـ (اسم اللاعب)');$('#bcAmtL').textContent=T2('Amount','المبلغ');
+$('#bcTo').placeholder=T2('e.g. Sami','مثلاً: سامي');$('#bcAmt').placeholder=T2('How many dinars?','كم دينار؟');$('#bcSend').textContent=T2('Send','ابعث');$('#bcRecH').textContent=T2('Recent transfers','آخر الحوالات');$('#bcEmpty').textContent=T2('No transfers yet.','ما في حوالات لسا.');
+if(name!=null)$('#bcTo').value=name;bcMsg('');
+if(!ONLINE){$('#bcSend').disabled=true;bcMsg(T2('Badia Cash works in the online game. Open your website link to use it.','بادية كاش بتشتغل باللعبة الأونلاين. افتح رابط موقعك عشان تستعملها.'))}else $('#bcSend').disabled=false;
+show('sCash');renderCash();if(ONLINE&&!FR.uid)friendsInit()}
+function cashApply(u,uid,fid,name,amt){
+if(curU()!==u||u.wallet<amt)return Promise.reject(Object.assign(new Error('nf'),{posMsg:T2('Not enough dinars','ما معك دنانير كفاية')}));
+u.wallet-=amt;const e={t:'out',n:name,a:amt,at:Date.now()};cashLog(u,e);saveUsers();refresh();
+const w=RT.ref('cash/'+fid+'/'+cashId()).set({f:uid,n:u.name,ow:!!u.vip,a:amt,at:srvNow()}).then(()=>'ok');
+const slow=new Promise(r=>setTimeout(()=>r('slow'),9000));
+return Promise.race([w,slow]).catch(err=>{u.wallet+=amt;if(Array.isArray(u.cash)){const i=u.cash.indexOf(e);if(i>=0)u.cash.splice(i,1)}saveUsers();refresh();console.warn(err);throw Object.assign(new Error('fail'),{posMsg:T2('Transfer failed','الحوالة ما زبطت')})})}
+async function cashSend(){const u=curU();if(!u)return;
+const name=$('#bcTo').value.trim().replace(/\s+/g,' ');
+const amt=Math.floor(+String($('#bcAmt').value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,''));
+if(!ONLINE){bcMsg(T2('Badia Cash works in the online game. Open your website link to use it.','بادية كاش بتشتغل باللعبة الأونلاين. افتح رابط موقعك عشان تستعملها.'));return}
+if(name.length<2){bcMsg(T2('Type the player name.','اكتب اسم اللاعب.'));return}
+if(name.toLowerCase()===u.name.toLowerCase()){bcMsg(T2("You can't send to yourself!",'ما بتقدر تبعث لحالك!'));return}
+if(!(amt>=1)){bcMsg(T2('Type how many dinars.','اكتب كم دينار.'));return}
+if(amt>CASH_MAX){bcMsg(T2('The most you can send at once is 1,000,000.','أكثر إشي بتقدر تبعثه مرة وحدة ١٬٠٠٠٬٠٠٠.'));return}
+if(u.wallet<amt){bcMsg(t('notEnough'));tone(200,.15,'square',.05);return}
+const uid=myUid();if(!uid){bcMsg(T2('Please sign out and sign in again.','سجّل خروج وادخل من جديد.'));return}
+const btn=$('#bcSend');btn.disabled=true;bcMsg(T2('Finding player…','عم ندوّر على اللاعب…'),1);
+let fid=null;try{const db=await rtInit();fid=(await db.ref('names/'+await nameHash(name)).get()).val()}catch(e){btn.disabled=false;bcMsg(fbErr(e));return}
+btn.disabled=false;
+if(!fid||typeof fid!=='string'){bcMsg(T2('No player with that name. Check the spelling.','ما في لاعب بهالاسم. تأكد من الكتابة.'));return}
+if(fid===uid){bcMsg(T2("You can't send to yourself!",'ما بتقدر تبعث لحالك!'));return}
+bcMsg('');
+let toName=name;try{const pv=(await RT.ref('pub/'+fid).get()).val();if(pv&&typeof pv.n==='string'&&pv.n.toLowerCase()===name.toLowerCase())toName=pv.n}catch(e){}
+const ok=await posPay(amt,T2('Badia Cash → ','بادية كاش ← ')+toName,()=>cashApply(u,uid,fid,toName,amt),T2('Badia Cash transfer','حوالة بادية كاش'));
+if(ok){$('#bcAmt').value='';bcMsg('✓ '+T2('Sent ','انبعث ')+fmtN(amt)+T2(' dinars to ',' دينار لـ ')+toName,1);sfx.kn()}else if(curU()===u&&!$('#sCash').classList.contains('hide')&&!bcMsg.keep)bcMsg(T2("Transfer cancelled. No dinars were taken.",'انلغت الحوالة. ما انخصم إشي.'));
+refresh();renderCash()}
+async function cashTake(uid,id){if(CASH.busy.has(id))return;CASH.busy.add(id);let got=null;
+try{const r=await RT.ref('cash/'+uid+'/'+id).transaction(cur=>{got=null;if(cur===null||cur===undefined)return null;got=cur;return null});if(r&&r.committed===false)got=null}catch(e){CASH.busy.delete(id);return}
+const u=curU();if(!got||!u||myUid()!==uid)return;const a=Math.floor(+got.a);if(!(a>0&&a<=CASH_MAX))return;
+const n=String(got.n||'?').slice(0,16);u.wallet+=a;cashLog(u,{t:'in',n,a,at:Date.now(),ow:!!got.ow});saveUsers();refresh();renderCash();CASH.q.push({n,a,ow:!!got.ow});cashFlush()}
+function cashFlush(){if(!CASH.q.length||CASH.showing)return;if(G.mode!=='attract'||G.race)return;const x=CASH.q.shift();CASH.showing=true;
+$('#cashPopT').textContent=x.n+(x.ow?' ♛':'')+T2(' sent you ',' بعتلك ')+fmtN(x.a)+T2(' dinars!',' دينار!');const p=$('#cashPop');p.classList.add('show');
+tone(1046,.1,'triangle',.06);tone(1318,.1,'triangle',.06,0,.1);tone(1568,.18,'triangle',.06,0,.2);
+clearTimeout(CASH.tm);CASH.tm=setTimeout(cashHide,4200)}
+function cashHide(){$('#cashPop').classList.remove('show');clearTimeout(CASH.tm);if(CASH.showing){CASH.showing=false;setTimeout(cashFlush,600)}}
+$('#cashPop').onclick=cashHide;
+$('#bcSend').onclick=cashSend;$('#bcAmt').addEventListener('keydown',e=>{if(e.key==='Enter')cashSend()});
+$('#bcChips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;sfx.click();$('#bcAmt').value=b.dataset.a};
+$('#bcFr').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;sfx.click();$('#bcTo').value=b.dataset.n;$('#bcAmt').focus()};
+$('#bcBack').onclick=()=>{if(CASH.from==='bank')openBank();else if(CASH.from==='friends'){sfx.click();show('sFriends');renderFriends(1)}else goMenu()};
+$('#bankCash').onclick=()=>openCash(null,'bank');
+
 /* ---------- Badia POS machine: swipe your card to pay ---------- */
 const POS={st:'',price:0,label:'',place:'',apply:null,res:null,x:0,drag:null,tm:[]};
 const posEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1593,12 +1709,13 @@ function posSwiped(){if(POS.st!=='ready')return;POS.st='proc';$('#pos').classLis
 let k=0;posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('PROCESSING','جاري الدفع'),'');
 const dots=()=>{if(POS.st!=='proc')return;k=(k+1)%4;$('#posL3').textContent=T2('PROCESSING','جاري الدفع')+'.'.repeat(k);tone(880,.05,'square',.025);posLater(dots,260)};posLater(dots,260);
 posLater(()=>{const u=curU();if(POS.st!=='proc')return;if(!u||u.wallet<POS.price){POS.st='bad';posLines(T2('BADIA BANK','بنك البادية'),'✕ '+T2('DECLINED','مرفوضة'),T2('Not enough dinars','ما معك دنانير كفاية'),'',[0,'bad','bad']);tone(220,.35,'square',.06);posLater(()=>posClose(false),1700);return}
-try{POS.apply&&POS.apply()}catch(e){console.warn(e)}POS.st='ok';const left=wfmt(u),pd=POS.price;
+let pr;try{pr=Promise.resolve(POS.apply&&POS.apply())}catch(e){pr=Promise.reject(e)}
+pr.then(()=>{if(POS.st!=='proc')return;POS.st='ok';const left=wfmt(u),pd=POS.price;
 posLines('✓ '+T2('APPROVED','تمت العملية'),POS.label,T2('PAID  ','دفعت  ')+pd+' د',T2('LEFT  ','ضلّ معك  ')+left+' د',['ok',0,0,'ok']);
 tone(1046,.12,'triangle',.07);tone(1568,.22,'triangle',.07,0,.12);
 const d=new Date(),z=n=>String(n).padStart(2,'0');
 $('#posRin').innerHTML='<div class="rh">بنك البادية · BADIA BANK</div><div class="rs">'+posEsc(POS.place)+'</div><hr><div class="rr"><span>'+posEsc(POS.label)+'</span><span>'+pd+' د</span></div><hr><div class="rr rb"><span>'+T2('PAID','دفعت')+'</span><span>'+pd+' د</span></div><div class="rr rb"><span>'+T2('LEFT','الباقي')+'</span><span>'+left+' د</span></div><div class="rr"><span>'+T2('CARD','البطاقة')+'</span><span>•••• '+cardNo(u).slice(-4)+'</span></div><div class="rr"><span>'+z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+'</span><span>'+z(d.getHours())+':'+z(d.getMinutes())+'</span></div><hr><div class="rh">'+T2('THANK YOU!','شكراً إلك!')+'</div>';
-posLater(()=>{$('#pos').classList.add('done');for(let i=0;i<12;i++)tone(i%2?170:140,.05,'square',.022,0,i*.12)},450)},1300)}
+posLater(()=>{$('#pos').classList.add('done');for(let i=0;i<12;i++)tone(i%2?170:140,.05,'square',.022,0,i*.12)},450)},e=>{if(POS.st!=='proc')return;POS.st='bad';posLines(T2('BADIA BANK','بنك البادية'),'✕ '+T2('DECLINED','مرفوضة'),(e&&e.posMsg)||T2('Please try again','جرّب كمان مرة'),'',[0,'bad','bad']);tone(220,.35,'square',.06);posLater(()=>posClose(false),2000)})},1300)}
 (()=>{const c=$('#posCard');
 c.addEventListener('pointerdown',e=>{if(POS.st!=='ready')return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.remove('wig');POS.drag={x0:e.clientX-POS.x,moved:false,max:posMax()};$('#posTrack').classList.add('drag')});
 c.addEventListener('pointermove',e=>{const d=POS.drag;if(!d)return;const x=Math.max(0,Math.min(d.max,e.clientX-d.x0));if(x>6)d.moved=true;posSet(x)});
@@ -1619,13 +1736,13 @@ $('#ccSub').textContent=T2('BADIA BANK · GAME CARD','BADIA BANK · بطاقة �
 $('#ccBalL').textContent=T2('BALANCE','الرصيد');$('#ccHoldL').textContent=T2('CARD HOLDER','حامل البطاقة');$('#ccValL').textContent=T2('VALID','صالحة');
 $('#ccNum').textContent=cardNo(u);$('#ccName').textContent=String(u.name).toUpperCase()+(u.vip?' ♛':'');$('#ccSig').textContent=String(u.name);
 $('#ccBackT').textContent=T2('This is a game card. It has no real money and can\'t pay for anything outside Camel Run. If found, return it to Mama!','هاي بطاقة لعبة، ما فيها مصاري حقيقية وما بتدفع فيها إشي برّا جمل الأردن. إذا لقيتها رجّعها لماما!');
-$('#bankTip').textContent=T2('Tap the card to flip it. Your dinars from runs, races and gifts all go here.','اضغط على البطاقة لتقلبها. كل دنانيرك من الجري والسباقات والهدايا بتنزل هون.');
+$('#bankCash').textContent=T2('Badia Cash · send dinars','بادية كاش · ابعث دنانير');$('#bankTip').textContent=T2('Tap the card to flip it. Your dinars from runs, races and gifts all go here.','اضغط على البطاقة لتقلبها. كل دنانيرك من الجري والسباقات والهدايا بتنزل هون.');
 const cc=$('#cc');cc.classList.remove('flip','pop');void cc.offsetWidth;cc.classList.add('pop');
 show('sBank');if(u.vip){cancelAnimationFrame(ccRaf);$('#ccBal').textContent='∞'}else{$('#ccBal').textContent='0';setTimeout(()=>ccCount(u.wallet),250)}}
 $('#walBtn').onclick=openBank;
 $('#cc').onclick=()=>{$('#cc').classList.toggle('flip');tone(520,.08,'triangle',.04);tone(780,.1,'triangle',.04,0,.07)};
 $('#bankBack').onclick=()=>{cancelAnimationFrame(ccRaf);goMenu()};
-window.__dbg={posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
+window.__dbg={openCash,CASH,posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
 }
 </script>
 </body>
