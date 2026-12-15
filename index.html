@@ -515,7 +515,8 @@ city:()=>oud([0,1,2,3,4],.12),munch:()=>{tone(220,.07,'square',.07,.6);tone(180,
 let voices=[];
 function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function say(text,rate,pitch){if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(text);const v=voices.find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'ar-SA';u.rate=rate||.85;u.pitch=pitch||1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const VOICE_ON=false;
+function say(text,rate,pitch){if(!VOICE_ON||!S.sound)return;try{const u=new SpeechSynthesisUtterance(text);const v=voices.find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'ar-SA';u.rate=rate||.85;u.pitch=pitch||1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- world constants ---------- */
 const H=450,GY=360,TW=1400,JV=13,GR=.62;
