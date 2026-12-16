@@ -74,11 +74,26 @@ canvas{display:block}
  #pad.off .ar{pointer-events:none}
 }
 </style>
+<style>
+.bst{display:none;gap:8px;pointer-events:auto}
+.bst.on{display:flex}
+.bb{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(20,10,5,.75);border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.45);touch-action:manipulation;transition:transform .1s;padding:0;flex:none}
+.bb i{font-style:normal;font-size:24px}
+.bb:active{transform:scale(.88)}
+.bb em{position:absolute;bottom:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:#f5c542;color:#2a1209;font:900 12px/20px sans-serif;text-align:center;padding:0 4px;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.bb.no{opacity:.38}.bb.no em{background:#777;color:#fff}
+.bb::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(rgba(0,0,0,.62) calc(var(--cd,0)*360deg),transparent 0);pointer-events:none}
+#pad.off .bb{pointer-events:none}
+@media (orientation:portrait){.bst.on{display:grid;grid-template-columns:repeat(2,40px);gap:7px 8px}.bb{width:40px;height:40px}.bb i{font-size:20px}.bst .bb:nth-child(5){grid-column:span 2;justify-self:center}}
+.bIc{font-size:40px;line-height:1.2;text-align:center;height:56px;display:grid;place-items:center}
+.bstNote{grid-column:1/-1;margin:0 0 4px;text-align:center}
+</style>
 <div id="pad" class="off">
  <div class="cl">
   <button class="ar" data-k="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="ar" data-k="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </div>
+ <div class="bst" id="bst"></div>
  <div class="cl v">
   <button class="ar" data-k="up" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="m4 15 8-8 8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="ar" data-k="down" aria-label="Duck"><svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -605,7 +620,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
 <section id="sShop" class="scr hide">
  <div class="panel shopP">
   <div class="shopHead"><h2 data-t="shop">Shop</h2><div class="wal"><span class="coin">د</span><b id="wallet2">0</b></div></div>
-  <div class="tabs" id="shopTabs"><button data-tab="camel" data-t="camels"></button><button data-tab="saddle" data-t="saddles"></button><button data-tab="rider" data-t="riders"></button><button data-tab="power" data-t="powers"></button><button data-tab="city" data-t="cities"></button></div>
+  <div class="tabs" id="shopTabs"><button data-tab="camel" data-t="camels"></button><button data-tab="saddle" data-t="saddles"></button><button data-tab="rider" data-t="riders"></button><button data-tab="power" data-t="powers"></button><button data-tab="city" data-t="cities"></button><button data-tab="boost" data-t="boosts"></button></div>
   <div class="grid" id="shopGrid"></div>
   <p class="err" id="shopMsg"></p>
   <button class="btn" id="shopBack" data-t="back">Back</button>
@@ -808,7 +823,7 @@ signout:'Sign out',replay:'Replay intro',back:'Back',paused:'Paused',resume:'Res
 eat:'Eat',again:'Try again',mabrook:'Mabrook!',winT:'You crossed all of Jordan!',newBest:'New best score!',go:'Yalla!',
 hint:'Up: jump · Down: duck · Left/Right: move',local:'Your account is saved on this device only.',
 mama:['Eat, yamma, eat!','Who loses on an empty stomach? Eat!','You are too thin! One more bite!','I cooked since sunrise, finish it!','More jameed? Eat!'],
-mamaEnd:'Bravo, yamma! Now go and win!',nom:'Nom!',friends:'Friends',fAdd:'Add',fReq:'Friend requests',fList:'My friends',fEmpty:'No friends yet. Add someone by their game name!',invJoin:'Join',invNo:'Not now',fPh:'Friend\'s game name',race:'Online race',quick:'Quick match',party:'Play with friends',pCreate:'Create party',pJoin:'Join',pStart:'Start race',leave:'Leave',eTaken:'That name is already taken. Pick another one, or sign in.',eNet:'No internet connection. Please try again.',eMany:'Too many tries. Please wait a minute.',wait:'Please wait...',top:'Jordan Top 10',noScores:'No scores yet. Be the first!',online:'Online account: sign in from any phone.',code:'Secret code',redeem:'Redeem',vipOn:'Infinite dinars unlocked for this account!',vipBad:'That code is not valid.',used:'You already used this code.',gotGift:'Code accepted! You got: ',vipOff:'Turn off infinite dinars',char:'Character',camelName:'Name your camel',random:'Surprise me',camelIs:'Your camel: ',mgStart:'Start',skipStop:'Skip this stop',shop:'Shop',camels:'Camels',saddles:'Saddles',riders:'Riders',powers:'Power-ups',cities:'Cities',equip:'Use',equipped:'In use',unlocked:'Unlocked',have:'You have',notEnough:'Not enough dinars yet. Collect more coins!',bought:'Bought!',startFrom:'Start from',usePU:'Use power-ups this run',noPU:'Buy power-ups in the shop.',daily:'Mama gave you your daily gift: +50 dinars!',earned:'Dinars earned',tip:"Mama's tip",winBonus:'win bonus',startCity:'Start your run here',rot:'Tip: turn your phone sideways for a bigger view'},
+mamaEnd:'Bravo, yamma! Now go and win!',nom:'Nom!',friends:'Friends',fAdd:'Add',fReq:'Friend requests',fList:'My friends',fEmpty:'No friends yet. Add someone by their game name!',invJoin:'Join',invNo:'Not now',fPh:'Friend\'s game name',race:'Online race',quick:'Quick match',party:'Play with friends',pCreate:'Create party',pJoin:'Join',pStart:'Start race',leave:'Leave',eTaken:'That name is already taken. Pick another one, or sign in.',eNet:'No internet connection. Please try again.',eMany:'Too many tries. Please wait a minute.',wait:'Please wait...',top:'Jordan Top 10',noScores:'No scores yet. Be the first!',online:'Online account: sign in from any phone.',code:'Secret code',redeem:'Redeem',vipOn:'Infinite dinars unlocked for this account!',vipBad:'That code is not valid.',used:'You already used this code.',gotGift:'Code accepted! You got: ',vipOff:'Turn off infinite dinars',char:'Character',camelName:'Name your camel',random:'Surprise me',camelIs:'Your camel: ',mgStart:'Start',skipStop:'Skip this stop',shop:'Shop',camels:'Camels',saddles:'Saddles',riders:'Riders',powers:'Power-ups',boosts:'Online Boosts',cities:'Cities',equip:'Use',equipped:'In use',unlocked:'Unlocked',have:'You have',notEnough:'Not enough dinars yet. Collect more coins!',bought:'Bought!',startFrom:'Start from',usePU:'Use power-ups this run',noPU:'Buy power-ups in the shop.',daily:'Mama gave you your daily gift: +50 dinars!',earned:'Dinars earned',tip:"Mama's tip",winBonus:'win bonus',startCity:'Start your run here',rot:'Tip: turn your phone sideways for a bigger view'},
 ar:{cont:'متابعة',skip:'تخطّي',signup:'حساب جديد',signin:'تسجيل الدخول',name:'اسمك',pw:'كلمة السر',create:'إنشاء حساب',enter:'دخول',
 eName:'الاسم من ٢ إلى ١٦ حرفاً',ePw:'كلمة السر ٤ أحرف على الأقل',eExists:'هذا الاسم مستخدم على هذا الجهاز. سجّل الدخول.',eWrong:'كلمة السر غير صحيحة لهذا الاسم',eNoUser:'لا يوجد حساب بهذا الاسم على هذا المتصفح بعد. اضغط حساب جديد لإنشائه.',
 welcome:'أهلاً، ',play:'العب',settings:'الإعدادات',best:'أفضل نتيجة',choose:'اختر الصعوبة',easy:'سهل',medium:'متوسط',hard:'صعب',
@@ -818,7 +833,7 @@ signout:'تسجيل الخروج',replay:'إعادة المقدمة',back:'رج�
 eat:'كُل',again:'حاول مرة ثانية',mabrook:'مبروك!',winT:'قطعت الأردن كله!',newBest:'رقم قياسي جديد!',go:'يلا!',
 hint:'فوق: قفز · تحت: انحناء · يمين/يسار: تحرّك',local:'حسابك محفوظ على هذا الجهاز فقط.',
 mama:['كُل يمّا، كُل!','مين بخسر على معدة فاضية؟ كُل!','ضعفان يمّا! لقمة كمان!','طبخت من الصبح، خلّصه!','بدك جميد زيادة؟ كُل!'],
-mamaEnd:'يا عيني عليك! هلّق روح وافُز!',nom:'نام!',friends:'الأصحاب',fAdd:'أضف',fReq:'طلبات الصداقة',fList:'أصحابي',fEmpty:'ما عندك أصحاب لسّا. أضف حدا باسمه باللعبة!',invJoin:'انضم',invNo:'مش هلّق',fPh:'اسم صاحبك باللعبة',race:'سباق أونلاين',quick:'لعب سريع',party:'العب مع أصحابك',pCreate:'اعمل حفلة',pJoin:'انضم',pStart:'ابدأ السباق',leave:'اطلع',eTaken:'هذا الاسم مأخوذ. اختار اسم ثاني أو سجّل دخول.',eNet:'ما في اتصال بالإنترنت. جرّب مرة ثانية.',eMany:'محاولات كثيرة. استنّى دقيقة.',wait:'لحظة...',top:'أفضل ١٠ بالأردن',noScores:'ما في نتائج لسّا. كن الأول!',online:'حساب أونلاين: ادخل من أي جوال.',code:'الكود السري',redeem:'تفعيل',vipOn:'تم فتح دنانير لا نهائية لهذا الحساب!',vipBad:'الكود غير صحيح.',used:'استخدمت هذا الكود من قبل.',gotGift:'تم قبول الكود! حصلت على: ',vipOff:'إيقاف الدنانير اللانهائية',char:'الشخصية',camelName:'سمِّ جملك',random:'فاجئني',camelIs:'جملك: ',mgStart:'ابدأ',skipStop:'تخطَّ هالمحطة',shop:'المتجر',camels:'الجمال',saddles:'السروج',riders:'الراكب',powers:'القوى',cities:'المدن',equip:'استخدم',equipped:'مستخدم',unlocked:'مفتوحة',have:'عندك',notEnough:'ما معك دنانير كفاية. اجمع أكثر!',bought:'تم الشراء!',startFrom:'ابدأ من',usePU:'استخدم القوى بهالجولة',noPU:'اشترِ قوى من المتجر.',daily:'إمك أعطتك هدية اليوم: +٥٠ دينار!',earned:'الدنانير اللي ربحتها',tip:'عيدية إمك',winBonus:'مكافأة الفوز',startCity:'ابدأ رحلتك من هون',rot:'نصيحة: لفّ الجوال بالعرض لشاشة أكبر'}};
+mamaEnd:'يا عيني عليك! هلّق روح وافُز!',nom:'نام!',friends:'الأصحاب',fAdd:'أضف',fReq:'طلبات الصداقة',fList:'أصحابي',fEmpty:'ما عندك أصحاب لسّا. أضف حدا باسمه باللعبة!',invJoin:'انضم',invNo:'مش هلّق',fPh:'اسم صاحبك باللعبة',race:'سباق أونلاين',quick:'لعب سريع',party:'العب مع أصحابك',pCreate:'اعمل حفلة',pJoin:'انضم',pStart:'ابدأ السباق',leave:'اطلع',eTaken:'هذا الاسم مأخوذ. اختار اسم ثاني أو سجّل دخول.',eNet:'ما في اتصال بالإنترنت. جرّب مرة ثانية.',eMany:'محاولات كثيرة. استنّى دقيقة.',wait:'لحظة...',top:'أفضل ١٠ بالأردن',noScores:'ما في نتائج لسّا. كن الأول!',online:'حساب أونلاين: ادخل من أي جوال.',code:'الكود السري',redeem:'تفعيل',vipOn:'تم فتح دنانير لا نهائية لهذا الحساب!',vipBad:'الكود غير صحيح.',used:'استخدمت هذا الكود من قبل.',gotGift:'تم قبول الكود! حصلت على: ',vipOff:'إيقاف الدنانير اللانهائية',char:'الشخصية',camelName:'سمِّ جملك',random:'فاجئني',camelIs:'جملك: ',mgStart:'ابدأ',skipStop:'تخطَّ هالمحطة',shop:'المتجر',camels:'الجمال',saddles:'السروج',riders:'الراكب',powers:'القوى',boosts:'تعزيزات أونلاين',cities:'المدن',equip:'استخدم',equipped:'مستخدم',unlocked:'مفتوحة',have:'عندك',notEnough:'ما معك دنانير كفاية. اجمع أكثر!',bought:'تم الشراء!',startFrom:'ابدأ من',usePU:'استخدم القوى بهالجولة',noPU:'اشترِ قوى من المتجر.',daily:'إمك أعطتك هدية اليوم: +٥٠ دينار!',earned:'الدنانير اللي ربحتها',tip:'عيدية إمك',winBonus:'مكافأة الفوز',startCity:'ابدأ رحلتك من هون',rot:'نصيحة: لفّ الجوال بالعرض لشاشة أكبر'}};
 const S={lang:LS.get('jcr_lang',(navigator.language||'').startsWith('ar')?'ar':'en'),sound:LS.get('jcr_snd',true)};
 const t=k=>T[S.lang][k];
 let users=LS.get('jcr_users',{}),cur=LS.get('jcr_cur',null);
@@ -1120,11 +1135,12 @@ if(G.chase&&(G.mode==='play'||G.mode==='count'||G.mode==='pause'))drawChase(c);
 if(G.race)drawGhosts(c);
 let show=G.mode!=='tap',cx=G.cx,pose=G.mode==='over'?'sit':!G.ground?'air':G.duck?'duck':'run';
 if(G.mode==='intro'){cx=lerp(-160,W*.32,ease(clamp(G.introT/3.2,0,1)))}else if(G.mode==='attract'||G.mode==='menuIdle'){cx=W*.3}
-if(show&&!(G.inv>0&&((G.inv/5|0)%2)&&G.mode==='play')){const cyy=G.mode==='play'||G.mode==='pause'||G.mode==='win'||G.mode==='rdone'?G.cy:0;shadow(c,cx,G.cy);if(ADM.fly&&cheatsOn()&&G.mode!=='attract'&&cyy<-2)drawWings(c,cx,GY+cyy);drawCamel(c,cx,GY+cyy,G.ph,pose);if(G.shield&&(G.mode==='play'||G.mode==='pause'||G.mode==='count')){const pr=1+Math.sin(G.t*.12)*.04;c.strokeStyle='rgba(140,210,255,.85)';c.fillStyle='rgba(140,210,255,.15)';c.lineWidth=3;c.beginPath();c.ellipse(cx+8,GY+cyy-62,78*pr,74*pr,0,0,7);c.fill();c.stroke()}}
+if(show&&!(G.inv>0&&((G.inv/5|0)%2)&&G.mode==='play'&&!(G.frozen>0))){const cyy=G.mode==='play'||G.mode==='pause'||G.mode==='win'||G.mode==='rdone'?G.cy:0;shadow(c,cx,G.cy);if(ADM.fly&&cheatsOn()&&G.mode!=='attract'&&cyy<-2)drawWings(c,cx,GY+cyy);drawCamel(c,cx,GY+cyy,G.ph,pose);if(G.shield&&(G.mode==='play'||G.mode==='pause'||G.mode==='count')){const pr=1+Math.sin(G.t*.12)*.04;c.strokeStyle='rgba(140,210,255,.85)';c.fillStyle='rgba(140,210,255,.15)';c.lineWidth=3;c.beginPath();c.ellipse(cx+8,GY+cyy-62,78*pr,74*pr,0,0,7);c.fill();c.stroke()}}
 if(show&&G.mode==='attract'&&LOOK&&LOOK.name)nameTag(c,cx+8,GY-150,LOOK.name);
 if(G.chase&&(G.mode==='play'||G.mode==='count'||G.mode==='pause')){G.chase.proj.forEach(p=>{if(!(p.phase===2&&p.wait>0))drawSlipper(c,p.x,GY+p.y+p.h/2,p.rot,p.k)})}
 G.ft.forEach(f=>{c.globalAlpha=clamp(f.l/20,0,1);c.font='900 30px "Reem Kufi",Cairo,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.5)';c.strokeText(f.txt,f.x,f.y);c.fillStyle='#ffe28a';c.fillText(f.txt,f.x,f.y)});c.globalAlpha=1;
 G.parts.forEach(p=>{c.globalAlpha=clamp(p.l/p.m,0,1);c.fillStyle=p.c;if(p.r>0){c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}else{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillRect(-5,-3,10,6);c.restore()}});c.globalAlpha=1;
+if(G.race)try{drawBst(c)}catch(e){}
 c.restore()}
 
 /* ---------- game logic ---------- */
@@ -1138,7 +1154,7 @@ else if(gap>380&&Rn()<.4){const n=4;for(let i=0;i<n;i++)G.coins.push({x:o.x+o.w+
 const pos=(G.dist%cf.len)/cf.len;if(!G.race&&G.knC!==G.cityIdx&&pos>.35&&gap>420){G.knC=G.cityIdx;G.coins.push({x:o.x+o.w+gap*.5,y:-70,kn:1})}}
 function boxes(){const x=G.cx,y=G.cy,i=G.cfg.inset;const b=G.duck?[[-39,-80,94,80]]:[[-39,-95,78,95],[36,-108,34,24],[-15,-140,22,50]];return b.map(([bx,by,bw,bh])=>({x:x+bx+i/2,y:y+by+i/2,w:bw-i,h:bh-i}))}
 const hitR=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-function play(dt){const cf=G.cfg;if(cheatsOn()&&(ADM.god||ADM.fly||ADM.spd!==1))G.cheat=1;const target=(cf.speed+cf.inc*(G.race?Math.min(2,Math.floor(G.dist/G.race.len)):G.cityIdx))*(K.right?1.12:K.left?.88:1);G.speed+=(target-G.speed)*Math.min(1,.06*dt);const v=G.speed*dt;G.dist+=v;G.bg+=v;
+function play(dt){const cf=G.cfg;if(cheatsOn()&&(ADM.god||ADM.fly||ADM.spd!==1))G.cheat=1;if(G.frozen>0){G.frozen-=dt;return}if(G.turbo>0)G.turbo-=dt;if(G.mirror>0)G.mirror-=dt;const target=(cf.speed+cf.inc*(G.race?Math.min(2,Math.floor(G.dist/G.race.len)):G.cityIdx))*(K.right?1.12:K.left?.88:1)*(G.turbo>0?1.75:1);G.speed+=(target-G.speed)*Math.min(1,.06*dt);const v=G.speed*dt;G.dist+=v;G.bg+=v;
 if(K.right)G.cx+=3.4*dt;if(K.left)G.cx-=3.4*dt;if(G.chase&&G.cx<210)G.cx+=Math.min(4*dt,210-G.cx);G.cx=clamp(G.cx,G.chase&&G.chase.t>60?210:70,W*.55);
 if(ADM.fly&&cheatsOn()){G.jumpBuf=0;const tv=K.up?-6.5:K.down?6.5:0;G.vy+=(tv-G.vy)*Math.min(1,.18*dt);G.cy=clamp(G.cy+G.vy*dt,-185,0);if(G.cy>=0&&G.vy>=0){G.cy=0;G.vy=0;G.ground=true}else G.ground=false}else{
 if(G.jumpBuf>0)G.jumpBuf-=dt;if(G.jumpBuf>0&&G.ground){G.vy=-cf.jv;G.ground=false;G.jumpBuf=0;sfx.jump();burst(G.cx,GY,CITIES[G.cityIdx].gr[1],6,2)}
@@ -1150,10 +1166,10 @@ if(!G.chase&&!G.race){if((G.dist%cf.len)>cf.len*.55)prebuild(G.cityIdx+1);if(G.d
 G.obs.forEach(o=>{o.x-=v;o.t+=dt});G.coins.forEach(k=>k.x-=v);if(G.mag>0){G.mag-=dt;G.coins.forEach(k=>{if(k.got)return;const dx=G.cx+10-k.x,dy=G.cy-60-k.y,d=Math.hypot(dx,dy);if(d<280&&d>1){const sp=Math.min(d,11*dt);k.x+=dx/d*sp;k.y+=dy/d*sp}})}G.obs=G.obs.filter(o=>o.x+o.w>-60);G.coins=G.coins.filter(k=>k.x>-30&&!k.got);
 const bx=boxes();
 G.coins.forEach(k=>{const r={x:k.x-12,y:k.y-12,w:24,h:24};if(bx.some(b=>hitR(b,r))){k.got=1;if(k.kn){G.score+=50;if(G.lives<Math.max(cf.lives,G.maxL||0))G.lives++;sfx.kn();burst(k.x,GY+k.y,'#f6a43c',16,3);popText(S.lang==='ar'?'كنافة! +١':'Knafeh! +1')}else{G.coinN+=G.dbl*(evOn()?2:1);sfx.coin();burst(k.x,GY+k.y,'#f5c542',6,2)}}});
-if(G.inv>0)G.inv-=dt;else if(!(ADM.god&&cheatsOn())){for(const o of G.obs){if(o.hit)continue;const r={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6};if(bx.some(b=>hitR(b,r))){o.hit=1;if(G.shield){G.shield=0;G.inv=70;G.shake=6;sfx.kn();burst(G.cx+10,GY+G.cy-60,'#a9dcff',18,3.5);hud();break}G.lives--;G.inv=110;G.shake=13;sfx.hit();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}burst(G.cx+10,GY+G.cy-60,'#fff',14,3.5);if(G.lives<=0){if(G.race)raceOut();else gameOver();return}break}}}
+if(G.inv>0)G.inv-=dt;else if(!(ADM.god&&cheatsOn())&&!(G.turbo>0)){for(const o of G.obs){if(o.hit)continue;const r={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6};if(bx.some(b=>hitR(b,r))){o.hit=1;if(G.shield){G.shield=0;G.inv=70;G.shake=6;sfx.kn();burst(G.cx+10,GY+G.cy-60,'#a9dcff',18,3.5);hud();break}G.lives--;G.inv=110;G.shake=13;sfx.hit();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}burst(G.cx+10,GY+G.cy-60,'#fff',14,3.5);if(G.lives<=0){if(G.race)raceOut();else gameOver();return}break}}}
 G.score=Math.floor((G.dist-G.d0)/10)+G.coinN*10;
 G.hudT+=dt;if(G.hudT>5){G.hudT=0;hud()}}
-function update(dt){G.t+=dt;if(G.shake>0)G.shake=Math.max(0,G.shake-dt*.9);
+function update(dt){G.t+=dt;if(G.race){if(G.scare>0)G.scare-=dt;if(G.sand>0)G.sand-=dt}try{bstBar()}catch(e){}if(G.shake>0)G.shake=Math.max(0,G.shake-dt*.9);
 if(G.trans){G.trans.t+=dt/80;if(G.trans.t>=1){G.city=G.trans.to;G.trans=null}}
 switch(G.mode){
 case'intro':G.introT+=dt/60;G.ph+=dt*.16;if(G.introT>3.2)G.bg+=1.3*dt;introBeats();break;
@@ -1189,12 +1205,12 @@ function vipUnlock(u){if(!u||!u.vip)return;let ch=false;const own=(k)=>{if(!u.ow
 CH_OPTS.forEach(row=>{if(row.shop)(SHOP[row.k]||[]).forEach(([id,p])=>{if(p>0)own(row.k+':'+id)});else(row.opts||[]).forEach(o=>{if(o[3]&&o[4])own(o[4])})});
 (SHOP.city||[]).forEach(([id])=>{if(!u.cities.includes(id)){u.cities.push(id);ch=true}});
 (SHOP.power||[]).forEach(([id])=>{if((u.items[id]||0)<99){u.items[id]=99;ch=true}});
-if(ch)saveUsers()}
+try{if(bstVip(u))ch=true}catch(e){}if(ch)saveUsers()}
 function refresh(){const u=curU();vipUnlock(u);refreshLook();$('#admBtn').style.display=u&&u.vip?'':'none';try{annShow()}catch(e){}$('#welcome').textContent=u?t('welcome')+u.name+(u.vip?' ♛':'')+(u.char.cname?' · '+t('camelIs')+u.char.cname:''):'';$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);
 if(u){if(!u.cities.includes(G.startCity))G.startCity='aqaba';$('#startChips').innerHTML=u.cities.filter(id=>CI(id)>=0).sort((a,b)=>CI(a)-CI(b)).map(id=>`<button data-sc="${id}" class="${id===G.startCity?'on':''}">${S.lang==='ar'?CITIES[CI(id)].ar:CITIES[CI(id)].en}</button>`).join('');const pw=SHOP.power.filter(p=>u.items[p[0]]>0);$('#puChips').innerHTML=pw.length?pw.map(p=>`<button data-pu="${p[0]}" class="${u.use[p[0]]?'on':''}">${S.lang==='ar'?p[3]:p[2]} ×${u.items[p[0]]}</button>`).join(''):`<p>${t('noPU')}</p>`;if(!$('#sShop').classList.contains('hide'))renderShop()}$('#menuBest').innerHTML=bestsHTML();$('#setBest').innerHTML=bestsHTML();
 $('#dlist').innerHTML=[['easy','e',1],['medium','m',2],['hard','h',3]].map(([d,c,n])=>`<button class="dcard ${c}" data-d="${d}"><span class="sp">${[1,2,3].map(i=>`<i class="${i>n?'o':''}"></i>`).join('')}</span><span><b>${t(d)}</b><span>${t(d+'D')}</span></span><em>${t('best')}: ${(u&&u.best[d])||0}</em></button>`).join('')}
 function applyLang(){const L=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!=null)e.textContent=v});$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));$$('[data-snd]').forEach(b=>b.classList.toggle('on',(b.dataset.snd==='1')===!!S.sound));$$('[data-eye]').forEach(b=>{b.textContent=$('#'+b.dataset.eye).type==='password'?L.show:L.hide});$('#aGo').textContent=authMode==='up'?L.create:L.enter;if(ONLINE){$('#aNote').textContent=L.online;$('#topBtn').style.display='';$('#raceBtn').style.display='';$('#friendsBtn').style.display='';$('#fName').placeholder=L.fPh;renderFriends()}refresh();if(G.mode==='play'||G.mode==='pause')hud()}
-function startGame(d){if(BANNED){banShow();return}raceCleanup();const u=curU();let sid=G.startCity||'aqaba';if(!u||!u.cities.includes(sid))sid='aqaba';const sc=Math.max(0,CI(sid));G.diff=d;G.cfg=DIFF[d];const d0=sc*G.cfg.len;Object.assign(G,{cheat:0,chase:null,escBonus:0,ft:[],d0,mag:0,shield:0,dbl:1,maxL:0,banked:0,dist:d0,bg:0,speed:G.cfg.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:G.cfg.lives,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:d0+700,jumpBuf:0,shake:0,cityIdx:sc,knC:-1,trans:null,city:sc});if(u){['magnet','shield','dua','double'].forEach(id=>{if(u.use[id]&&u.items[id]>0){u.items[id]--;if(id==='magnet')G.mag=1800;if(id==='shield')G.shield=1;if(id==='dua'){G.maxL=G.cfg.lives+1;G.lives=G.maxL}if(id==='double')G.dbl=2;if(u.items[id]<=0)u.use[id]=false}});saveUsers()}refreshLook();K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));stageBg(sc);tiles(sc);prebuild(sc+1);lastHud='';$('#puHud')._v=null;hud();show(null);playUI(true);G.mode='count';countdown(['3','2','1',t('go')],0)}
+function startGame(d){if(BANNED){banShow();return}raceCleanup();const u=curU();let sid=G.startCity||'aqaba';if(!u||!u.cities.includes(sid))sid='aqaba';const sc=Math.max(0,CI(sid));G.diff=d;G.cfg=DIFF[d];const d0=sc*G.cfg.len;Object.assign(G,{cheat:0,frozen:0,scare:0,sand:0,turbo:0,mirror:0,fxBy:'',chase:null,escBonus:0,ft:[],d0,mag:0,shield:0,dbl:1,maxL:0,banked:0,dist:d0,bg:0,speed:G.cfg.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:G.cfg.lives,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:d0+700,jumpBuf:0,shake:0,cityIdx:sc,knC:-1,trans:null,city:sc});if(u){['magnet','shield','dua','double'].forEach(id=>{if(u.use[id]&&u.items[id]>0){u.items[id]--;if(id==='magnet')G.mag=1800;if(id==='shield')G.shield=1;if(id==='dua'){G.maxL=G.cfg.lives+1;G.lives=G.maxL}if(id==='double')G.dbl=2;if(u.items[id]<=0)u.use[id]=false}});saveUsers()}refreshLook();K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));stageBg(sc);tiles(sc);prebuild(sc+1);lastHud='';$('#puHud')._v=null;hud();show(null);playUI(true);G.mode='count';countdown(['3','2','1',t('go')],0)}
 function countdown(seq,i){const el=$('#count');if(G.mode!=='count')return;if(i>=seq.length){el.textContent='';G.mode='play';if(G.chase)chaseCard();else showCard(G.cityIdx,(S.lang==='ar'?CITIES[G.cityIdx].fa:CITIES[G.cityIdx].fe)+' — '+t('hint'));return}el.textContent=seq[i];el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');i<seq.length-1?tone(520,.12,'triangle',.08):oud([0,4,7],.08);setTimeout(()=>countdown(seq,i+1),i<seq.length-1?750:520)}
 function record(){const u=curU();let nb=false;const sc=Math.floor(G.score);if(u&&!G.cheat){if(sc>(u.best[G.diff]||0)){u.best[G.diff]=sc;nb=true;saveUsers()}if(ONLINE)cloudBoard()}return{sc,best:u?u.best[G.diff]:sc,nb}}
 let bites=5;
@@ -1214,6 +1230,7 @@ const wfmt=u=>!u?0:u.vip?'∞':u.wallet;
 const owns=(u,tab,id,p)=>p===0||!!u.owned[tab+':'+id];
 function renderShop(){const u=curU();if(!u)return;$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);$$('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===shopTab));const ar=S.lang==='ar',cn='<span class="coin">د</span>';let html='';
 if(shopTab==='power')html=SHOP.power.map(([id,p,en,a,de,da])=>`<div class="item"><canvas data-pv="power:${id}"></canvas><b>${ar?a:en}</b><small>${ar?da:de}</small><small>${t('have')}: ${u.items[id]}</small><button class="ib buy" data-buy="power:${id}">${cn}${p}</button></div>`).join('');
+else if(shopTab==='boost'){bstEnsure(u);html='<p class="note bstNote">'+T2('Use these in online races! Each pack has 3 uses. In a race, tap the buttons between your arrows.','استعملها بالسباقات الأونلاين! كل باكيت فيها ٣ مرات. بالسباق اضغط الأزرار اللي بين الأسهم.')+'</p>'+BST.map(([id,p,en,a,ic,de,da])=>`<div class="item"><div class="bIc">${ic}</div><b>${ar?a:en}</b><small>${ar?da:de}</small><small>${t('have')}: ${u.boosts[id]}</small><button class="ib buy" data-buy="boost:${id}">${cn}${p} · ×${BPACK}</button></div>`).join('')}
 else if(shopTab==='city')html=SHOP.city.map(([i,p])=>{const has=u.cities.includes(i),C0=CITIES[CI(i)];return`<div class="item"><canvas data-pv="city:${i}"></canvas><b>${ar?C0.ar:C0.en}</b><small>${t('startCity')}</small><button class="ib ${has?'':'buy'}" data-buy="city:${i}" ${has?'disabled':''}>${has?t('unlocked'):cn+p}</button></div>`}).join('');
 else html=SHOP[shopTab].map(([id,p,en,a])=>{const has=owns(u,shopTab,id,p),on=shopTab==='rider'?riderOn(u,id):u.equip[shopTab]===id;return`<div class="item"><canvas data-pv="${shopTab}:${id}"></canvas><b>${ar?a:en}</b><button class="ib ${has?'':'buy'}" data-buy="${shopTab}:${id}" ${on?'disabled':''}>${on?t('equipped'):has?t('equip'):cn+p}</button></div>`}).join('');
 $('#shopGrid').innerHTML=html;requestAnimationFrame(drawPreviews)}
@@ -1227,6 +1244,7 @@ $('#shopGrid').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.disab
 let price=0,label='',grant=null;
 if(tab==='power'){const it=SHOP.power.find(x=>x[0]===id);price=it[1];label=ar?it[3]:it[2];grant=()=>{u.items[id]++;u.use[id]=true}}
 else if(tab==='city'){const it=SHOP.city.find(x=>x[0]===id);if(u.cities.includes(id))return;const C0=CITIES[CI(id)];price=it[1];label=ar?C0.ar:C0.en;grant=()=>{u.cities.push(id);G.startCity=id}}
+else if(tab==='boost'){const it=BST.find(x=>x[0]===id);if(!it)return;bstEnsure(u);price=it[1];label=(ar?it[3]:it[2])+' ×'+BPACK;grant=()=>{bstEnsure(u);u.boosts[id]+=BPACK}}
 else{const it=SHOP[tab].find(x=>x[0]===id);const eq=()=>{if(tab==='rider')applyRider(u.char,id);else u.equip[tab]=id};if(owns(u,tab,id,it[1])){eq();saveUsers();sfx.click();refresh();renderShop();return}price=it[1];label=ar?it[3]:it[2];grant=()=>{u.owned[tab+':'+id]=true;eq()}}
 if(u.wallet<price){m.style.color='#ffb3a8';m.textContent=t('notEnough');tone(200,.15,'square',.05);return}
 posPay(price,label,()=>{u.wallet-=price;grant();saveUsers();refresh()}).then(ok=>{if(!ok)return;sfx.kn();m.style.color='#9ff0b8';m.textContent=t('bought');setTimeout(()=>{if(m.textContent===t('bought'))m.textContent=''},1500);refresh();renderShop()})};
@@ -1591,14 +1609,14 @@ function partyStart(){if(!LOB||LOB.mode!=='p'||!LOB.host)return;const n=Object.k
 function startRaceFrom(info){if(G.race&&G.race.id===info.id)return;raceCleanup();const r=RNG(info.seed|0),pool=CITIES.map((c,i)=>i),cities=[];while(cities.length<3)cities.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
 if(LOB&&LOB.mode==='q'){try{LOB.off&&LOB.off()}catch(e){}clearInterval(LOB.tick);LOB=null}
 const len=window.__RACE_LEN||RCFG.len;G.diff='medium';G.cfg=Object.assign({},RCFG,{len});
-Object.assign(G,{cheat:0,chase:null,escBonus:0,ft:[],d0:0,mag:0,shield:0,dbl:1,maxL:0,banked:1,dist:0,bg:0,speed:RCFG.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:3,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:700,jumpBuf:0,shake:0,cityIdx:cities[0],knC:-1,trans:null,city:cities[0]});
+Object.assign(G,{cheat:0,frozen:0,scare:0,sand:0,turbo:0,mirror:0,fxBy:'',chase:null,escBonus:0,ft:[],d0:0,mag:0,shield:0,dbl:1,maxL:0,banked:1,dist:0,bg:0,speed:RCFG.speed,cx:150,cy:0,vy:0,ground:true,duck:false,lives:3,inv:0,obs:[],coins:[],parts:[],coinN:0,score:0,nextObs:700,jumpBuf:0,shake:0,cityIdx:cities[0],knC:-1,trans:null,city:cities[0]});
 G.race={id:info.id,seed:info.seed,rng:RNG(((info.seed|0)^0x5bd1e995)|0),cities,go:info.go,len,src:info.src,others:{},sent:0,f:0,out:false,ended:false,cn:99,me:meInfo()};
 K.up=K.down=K.left=K.right=0;$$('.ar').forEach(b=>b.classList.remove('on'));refreshLook();stageBg(cities[0]);tiles(cities[0]);cities.slice(1).forEach(prebuild);lastHud='';$('#puHud')._v=null;show(null);playUI(true);$('#pauseBtn').style.display='none';$('#prog').style.display='none';
 const uid=myUid();G.race.ref=RT.ref('races/'+info.id+'/p');G.race.myRef=G.race.ref.child(uid);G.race.cb=s=>raceSnap(s);G.race.ref.on('value',G.race.cb);try{G.race.myRef.onDisconnect().update({o:true})}catch(e){}raceSend(true);
 $('#cardT').textContent=T2('Get ready!','استعد!');$('#cardF').textContent=cities.map(i=>S.lang==='ar'?CITIES[i].ar:CITIES[i].en).join(' → ');$('#card').classList.add('show');clearTimeout(cardTO);
 G.mode='rcount';hud()}
-function raceSend(force){const R=G.race,uid=myUid();if(!R||!uid)return;const now=Date.now();if(!force&&now-R.sent<(G.mode==='play'?150:600))return;R.sent=now;R.myRef.set({ow:!!R.me.ow,n:R.me.n,c:R.me.c,lk:R.me.lk,d:Math.round(G.dist),y:Math.round(G.cy),l:G.lives,f:R.f||0,o:!!R.out,t:srvNow()}).catch(()=>{})}
-function raceSnap(s){const R=G.race;if(!R)return;const v=s.val()||{},me=myUid();Object.entries(v).forEach(([uid,p])=>{if(uid===me||!p)return;const o=R.others[uid]||(R.others[uid]={});const t=+p.t||0,d=+p.d||0;if(o.t&&t>o.t)o.v=clamp((d-o.d)/(t-o.t),0,1.2);o.n=String(p.n||'?');o.ow=!!p.ow;o.c=String(p.c||'');o.lk=p.lk||null;o.d=d;o.y=clamp(+p.y||0,-400,0);o.l=+p.l||0;o.f=+p.f||0;o.o=!!p.o;o.t=t})}
+function raceSend(force){const R=G.race,uid=myUid();if(!R||!uid)return;const now=Date.now();if(!force&&now-R.sent<(G.mode==='play'?150:600))return;R.sent=now;R.myRef.set({ow:!!R.me.ow,n:R.me.n,c:R.me.c,lk:R.me.lk,d:Math.round(G.dist),y:Math.round(G.cy),l:G.lives,f:R.f||0,o:!!R.out,x:R.fx||null,t:srvNow()}).catch(()=>{})}
+function raceSnap(s){const R=G.race;if(!R)return;const v=s.val()||{},me=myUid();Object.entries(v).forEach(([uid,p])=>{if(uid===me||!p)return;const o=R.others[uid]||(R.others[uid]={});const t=+p.t||0,d=+p.d||0;if(o.t&&t>o.t)o.v=clamp((d-o.d)/(t-o.t),0,1.2);o.n=String(p.n||'?');o.ow=!!p.ow;o.c=String(p.c||'');o.lk=p.lk||null;o.d=d;o.y=clamp(+p.y||0,-400,0);o.l=+p.l||0;o.f=+p.f||0;o.o=!!p.o;o.t=t;if(p.x&&p.x.s&&p.x.s!==o.xs){o.xs=p.x.s;if(srvNow()-(+p.x.t||0)<4000)try{bstRecv(uid,o,p.x)}catch(e){console.warn(e)}}})}
 const estD=o=>o.f||o.o?o.d:o.d+(o.v||0)*clamp(srvNow()-o.t,0,1500);
 const stale=o=>!o.f&&!o.o&&srvNow()-o.t>10000;
 function raceRank(){const R=G.race,me=myUid(),all=[{uid:me,ow:R.me.ow,n:R.me.n,d:R.f?3*R.len:G.dist,f:R.f,o:R.out,me:1}].concat(Object.entries(R.others).map(([uid,o])=>({uid,ow:o.ow,n:o.n,d:estD(o),f:o.f,o:o.o||stale(o)})));all.sort((a,b)=>(a.f&&b.f)?a.f-b.f:a.f?-1:b.f?1:b.d-a.d);return all}
@@ -1606,7 +1624,7 @@ function raceCount(){const R=G.race;if(!R)return;raceSend();const rem=R.go-srvNo
 function raceFinish(){const R=G.race;if(!R||R.f)return;R.f=Math.max(1,srvNow()-R.go);G.dist=3*R.len;raceSend(true);G.mode='rdone';$('#pad').classList.add('off');const pl=raceRank().findIndex(x=>x.me);$('#cardT').textContent=T2('Finished! ','وصلت! ')+(S.lang==='ar'?PLACE[pl]?PLACE[pl][1]:'':PLACE[pl]?PLACE[pl][0]:'');$('#cardF').textContent=T2('Waiting for the others...','بنستنّى الباقيين...');$('#card').classList.add('show');clearTimeout(cardTO);sfx.kn()}
 function raceOut(){const R=G.race;if(!R)return;R.out=true;raceSend(true);G.mode='rdone';$('#pad').classList.add('off');$('#cardT').textContent=T2("You're out!",'خلصت أرواحك!');$('#cardF').textContent=T2('Waiting for the others...','بنستنّى الباقيين...');$('#card').classList.add('show');clearTimeout(cardTO)}
 function raceWait(){const R=G.race;if(!R)return;raceSend();const others=Object.values(R.others);if(others.every(o=>o.f||o.o||stale(o))||srvNow()>R.go+240000)raceEnd()}
-function raceCleanup(){const R=G.race;if(!R)return;try{R.ref.off('value',R.cb)}catch(e){}try{R.myRef.onDisconnect().cancel()}catch(e){}G.race=null;$('#pauseBtn').style.display='';$('#prog').style.display=''}
+function raceCleanup(){G.frozen=G.scare=G.sand=G.turbo=G.mirror=0;const R=G.race;if(!R)return;try{R.ref.off('value',R.cb)}catch(e){}try{R.myRef.onDisconnect().cancel()}catch(e){}G.race=null;$('#pauseBtn').style.display='';$('#prog').style.display=''}
 function raceEnd(){const R=G.race;if(!R||R.ended)return;R.ended=true;const rank=raceRank(),pl=rank.findIndex(x=>x.me),n=rank.length,prize=n<2?0:pl===0?200:pl===1?100:25,u=curU();if(u){u.wallet+=Math.round(G.coinN)+prize;saveUsers()}
 $('#reTitle').textContent=n<2?T2('Race over','خلص السباق'):(S.lang==='ar'?PLACE[pl][1]:PLACE[pl][0]);const ol=$('#reList');ol.innerHTML='';rank.forEach((x,i)=>{const li=document.createElement('li');if(x.me)li.className='me';const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;const nm=document.createElement('span');nm.className='nm';const b=document.createElement('b');b.textContent=x.n;if(x.ow){b.append(crownEl());li.classList.add('ow')}const sm=document.createElement('small');sm.textContent=x.f?T2('Finished','وصل')+' · '+(x.f/1000).toFixed(1)+T2('s','ث'):x.o?T2('Out','طلع'):'';nm.append(b,sm);const sc=document.createElement('span');sc.className='sc';sc.textContent=Math.min(100,Math.round(x.d/(3*R.len)*100))+'%';li.append(rk,nm,sc);ol.appendChild(li)});
 $('#reEarn').textContent=t('earned')+': '+coinTxt(Math.round(G.coinN)+prize)+(prize?' ('+T2('prize','جائزة')+' +'+prize+')':'');$('#reAgain').textContent=R.src==='p'&&LOB?T2('Back to party','ارجع للحفلة'):T2('Race again','سباق ثاني');G.lastSrc=R.src;
@@ -1686,7 +1704,7 @@ function press(k){if(!K[k]&&k==='up')G.jumpBuf=9;K[k]=1;$$('.ar[data-k="'+k+'"]'
 function release(k){K[k]=0;$$('.ar[data-k="'+k+'"]').forEach(b=>b.classList.remove('on'))}
 $$('.ar').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();ac();try{b.setPointerCapture(e.pointerId)}catch(x){}press(k)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>release(k)));b.addEventListener('contextmenu',e=>e.preventDefault())});
 const KM={ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=KM[e.code];if(k&&(G.mode==='play'||G.mode==='count'||G.mode==='rcount')){e.preventDefault();if(!e.repeat)press(k)}if((e.code==='Escape'||e.code==='KeyP')&&G.mode==='play'&&!G.race)pause()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(G.race&&G.mode==='play'&&/^Digit[1-5]$/.test(e.code)&&!e.repeat){e.preventDefault();try{useBoost(BST[+e.code.slice(5)-1][0])}catch(_){}return}const k=KM[e.code];if(k&&(G.mode==='play'||G.mode==='count'||G.mode==='rcount')){e.preventDefault();if(!e.repeat)press(k)}if((e.code==='Escape'||e.code==='KeyP')&&G.mode==='play'&&!G.race)pause()});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)release(k)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play'&&!G.race)pause()});
 addEventListener('blur',()=>{K.up=K.down=K.left=K.right=0});
@@ -1701,6 +1719,54 @@ fontsReady.then(()=>{cache.clear();tiles(RUM);prebuild(0)});
 window.__G=G;
 
 
+
+
+/* ---------- Online Boosts (used in online races) ---------- */
+var BST=[['scare',150,'Jump Scare','تخويفة','😱',"Mama pops up on every opponent's screen!",'ماما بتطلع فجأة على شاشة كل المنافسين!'],
+['freeze',200,'Freeze','تجميد','🧊','Freezes a random opponent for 2.5 seconds.','بجمّد منافس عشوائي ثانيتين ونص.'],
+['sand',150,'Sandstorm','عاصفة رملية','🌪️','Blinds the player in the lead with sand for 4 seconds.','بعمي اللي قدّامك بالرمل ٤ ثواني.'],
+['turbo',180,'Turbo','تيربو','⚡','Super speed for 3 seconds. Nothing can hit you.','سرعة خارقة ٣ ثواني وما في إشي بضربك.'],
+['mirror',220,'Mirror Shield','درع المراية','🪞','For 10 seconds, bounces the next attack back.','لمدة ١٠ ثواني، برجّع أول هجمة على صاحبها.']];
+const BPACK=3,BCD=3000;
+function bstEnsure(u){if(!u)return;if(!u.boosts||typeof u.boosts!=='object')u.boosts={};BST.forEach(([id])=>{u.boosts[id]=Math.max(0,u.boosts[id]|0)})}
+function bstVip(u){if(!u||!u.vip)return false;bstEnsure(u);let ch=false;BST.forEach(([id])=>{if(u.boosts[id]<99){u.boosts[id]=99;ch=true}});return ch}
+let BSTEL=null;
+function bstBar(){const el=BSTEL||(BSTEL=$('#bst'));if(!el)return;const R=G.race,on=!!(R&&(G.mode==='play'||G.mode==='rcount')&&!R.f&&!R.out);if(el._on!==on){el._on=on;el.classList.toggle('on',on)}if(!on)return;const u=curU();if(!u)return;bstEnsure(u);
+const key=S.lang+'|'+BST.map(([id])=>u.boosts[id]).join(',');if(el._k!==key){el._k=key;el.innerHTML=BST.map(([id,,en,a,ic],i)=>`<button class="bb${u.boosts[id]>0?'':' no'}" data-bst="${id}" aria-label="${S.lang==='ar'?a:en}" title="${S.lang==='ar'?a:en} (${i+1})"><i>${ic}</i><em>${u.boosts[id]}</em></button>`).join('')}
+const cd=R.bcd?clamp((R.bcd-performance.now())/BCD,0,1):0;if(el._cd!==cd){el._cd=cd;el.style.setProperty('--cd',cd.toFixed(3))}}
+function bstNone(){popText(T2('No opponents to hit right now','ما في منافسين هلّق'));tone(220,.1,'square',.04)}
+function bstSend(k,to,r){const R=G.race;if(!R)return;R.fxs=(R.fxs||0)+1;R.fx={s:R.fxs,k,to,r:r?1:0,t:srvNow()};raceSend(true)}
+function useBoost(id){const R=G.race,u=curU();if(!R||G.mode!=='play'||R.f||R.out||!u)return;bstEnsure(u);const it=BST.find(x=>x[0]===id);if(!it)return;
+if(!(u.boosts[id]>0)){popText(T2('Buy Online Boosts in the shop!','اشتري تعزيزات أونلاين من المتجر!'));tone(200,.12,'square',.05);return}
+const now=performance.now();if(R.bcd&&now<R.bcd){tone(220,.08,'square',.04);return}
+const opp=Object.entries(R.others).filter(([,o])=>!o.f&&!o.o&&!stale(o));let to=null;
+if(id==='scare'){if(!opp.length)return bstNone();to='*'}
+else if(id==='freeze'){if(!opp.length)return bstNone();to=opp[Math.floor(Math.random()*opp.length)][0]}
+else if(id==='sand'){if(!opp.length)return bstNone();const ahead=opp.filter(([,o])=>estD(o)>G.dist).sort((a,b)=>estD(b[1])-estD(a[1]));to=(ahead[0]||opp[Math.floor(Math.random()*opp.length)])[0]}
+u.boosts[id]--;saveUsers();R.bcd=now+BCD;
+if(id==='turbo'){G.turbo=180;tone(200,.6,'sawtooth',.06,4);popText('⚡ '+T2('TURBO!','تيربو!'))}
+else if(id==='mirror'){G.mirror=600;tone(1200,.25,'triangle',.06,1.5);popText('🪞 '+T2('Mirror shield on!','درع المراية شغّال!'))}
+else{bstSend(id,to,0);const nm=to==='*'?T2('everyone','الكل'):((R.others[to]&&R.others[to].n)||'?');popText(it[4]+' '+(S.lang==='ar'?it[3]:it[2])+T2(' → ',' ← ')+nm);tone(700,.12,'triangle',.06);tone(1000,.14,'triangle',.06,0,.1)}
+bstBar()}
+function bstRecv(from,o,x){const R=G.race,me=myUid();if(!R||R.f||R.out||!x||!x.k)return;if(x.to!=='*'&&x.to!==me)return;if(!['scare','freeze','sand'].includes(x.k))return;
+const nm=String((o&&o.n)||'?');
+if(G.mirror>0&&!x.r){G.mirror=0;bstSend(x.k,from,1);popText('🪞 '+T2('Reflected back to ','رجعت على ')+nm+'!');tone(1600,.2,'triangle',.07,.5);return}
+G.fxBy=nm;
+if(x.k==='scare'){G.scare=95;$('#card').classList.remove('show');G.shake=Math.max(G.shake,14);tone(900,.5,'sawtooth',.12,.3);tone(500,.6,'square',.08,.5,.05)}
+else if(x.k==='freeze'){G.frozen=150;tone(1800,.35,'sine',.06,.4);tone(2400,.3,'sine',.04,.5,.08);$('#card').classList.remove('show')}
+else if(x.k==='sand'){G.sand=240;tone(120,.9,'sawtooth',.05,1.6);$('#card').classList.remove('show')}}
+function txtBig(c,s,x,y,fill,stroke,size){c.font='900 '+(size||36)+'px "Reem Kufi",Cairo,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.lineJoin='round';c.strokeStyle=stroke;c.strokeText(s,x,y);c.fillStyle=fill;c.fillText(s,x,y)}
+function drawBst(c){const cy=GY+G.cy,cx=G.cx;
+if(G.turbo>0){c.save();c.globalAlpha=Math.min(1,G.turbo/30);c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=3;c.lineCap='round';for(let i=0;i<14;i++){const y=(i*53)%(GY-30)+24,x=((i*97-G.t*38)%(W+220)+W+220)%(W+220)-110;c.beginPath();c.moveTo(x,y);c.lineTo(x+70+(i*13)%50,y);c.stroke()}
+const g=c.createRadialGradient(cx-70,cy-55,4,cx-70,cy-55,70);g.addColorStop(0,'rgba(255,240,150,.95)');g.addColorStop(.5,'rgba(255,140,30,.6)');g.addColorStop(1,'rgba(255,60,0,0)');c.fillStyle=g;c.beginPath();c.ellipse(cx-82,cy-55,72+Math.sin(G.t*.8)*8,26,0,0,7);c.fill();c.restore()}
+if(G.mirror>0){const pr=1+Math.sin(G.t*.15)*.04;c.save();c.globalAlpha=G.mirror<90&&((G.mirror/6|0)%2)?.35:1;const g=c.createLinearGradient(cx-80,cy-140,cx+90,cy);g.addColorStop(0,'rgba(220,240,255,.4)');g.addColorStop(.5,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(160,220,255,.4)');c.fillStyle=g;c.strokeStyle='rgba(235,250,255,.95)';c.lineWidth=3.5;c.beginPath();c.ellipse(cx+8,cy-62,84*pr,80*pr,0,0,7);c.fill();c.stroke();c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=5;c.lineCap='round';c.beginPath();c.ellipse(cx+8,cy-62,70*pr,66*pr,0,-2.5,-1.8);c.stroke();c.restore()}
+if(G.frozen>0){c.save();c.globalAlpha=Math.min(1,G.frozen/20);c.fillStyle='rgba(170,225,255,.5)';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3;rr(c,cx-80,cy-170,175,174,18);c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.moveTo(cx-62,cy-152);c.lineTo(cx-28,cy-152);c.lineTo(cx-62,cy-104);c.closePath();c.fill();
+const v=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);v.addColorStop(0,'rgba(180,230,255,0)');v.addColorStop(1,'rgba(180,230,255,.8)');c.fillStyle=v;c.fillRect(-30,-30,W+60,H+60);txtBig(c,'🧊 '+T2('FROZEN!','متجمّد!'),W/2,H*.2,'#eef9ff','#2b6c9c');if(G.fxBy)txtBig(c,T2('by ','من ')+G.fxBy,W/2,H*.2+40,'#fff','rgba(0,0,0,.55)',22);c.restore()}
+if(G.sand>0){c.save();c.globalAlpha=Math.min(1,G.sand/30);const g=c.createRadialGradient(cx+20,cy-70,70,cx+20,cy-70,270);g.addColorStop(0,'rgba(196,150,86,0)');g.addColorStop(.45,'rgba(196,150,86,.88)');g.addColorStop(1,'rgba(176,130,70,.98)');c.fillStyle=g;c.fillRect(-30,-30,W+60,H+60);
+c.fillStyle='rgba(255,230,180,.55)';for(let i=0;i<60;i++){const x=((i*131-G.t*(9+i%5*3))%(W+60)+W+60)%(W+60)-30,y=(i*67+Math.sin(G.t*.05+i)*20+H)%H;c.fillRect(x,y,8+(i%4)*6,2)}txtBig(c,'🌪️ '+T2('SANDSTORM!','عاصفة رملية!'),W/2,H*.2,'#fff3d6','#7a4b1a');if(G.fxBy)txtBig(c,T2('by ','من ')+G.fxBy,W/2,H*.2+40,'#fff','rgba(0,0,0,.55)',22);c.restore()}
+if(G.scare>0){const k=1-G.scare/95,a=k<.12?k/.12:G.scare<20?G.scare/20:1;c.save();c.globalAlpha=a;c.fillStyle='rgba(110,0,0,.6)';c.fillRect(-30,-30,W+60,H+60);const s=2.2+k*2.4;c.translate(W/2+(Math.random()-.5)*10,H*.52+(Math.random()-.5)*10);c.scale(s,s);drawMama(c,-4,112,0,G.t*.6,true);c.restore();
+c.save();c.globalAlpha=a;txtBig(c,T2('YA WALAD!! 😱','يا وَلَد!! 😱'),W/2,H*.16,'#fff','#b3122a',46);if(G.fxBy)txtBig(c,'— '+G.fxBy,W/2,H*.16+44,'#ffe08a','rgba(0,0,0,.6)',22);c.restore()}}
+$('#bst').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-bst]');if(!b)return;e.preventDefault();useBoost(b.dataset.bst)});
 
 /* ---------- Admin: owner tools + player powers ---------- */
 const ADMIN_EMAIL='530c4fc0e55038578184991c3f991043@players.camelrun.game';
@@ -1878,7 +1944,7 @@ show('sBank');if(u.vip){cancelAnimationFrame(ccRaf);$('#ccBal').textContent='∞
 $('#walBtn').onclick=openBank;
 $('#cc').onclick=()=>{$('#cc').classList.toggle('flip');tone(520,.08,'triangle',.04);tone(780,.1,'triangle',.04,0,.07)};
 $('#bankBack').onclick=()=>{cancelAnimationFrame(ccRaf);goMenu()};
-window.__dbg={ADM,ADMV,openAdm,isAdmin,evOn,annShow,setEvt:v=>{EVT=v;annShow()},setAnn:v=>{ANN=v;annShow()},banned:()=>BANNED,setBan:v=>{BANNED=v;banShow()},fbErr,openCash,CASH,posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
+window.__dbg={useBoost,bstRecv,BSTL:()=>BST,ADM,ADMV,openAdm,isAdmin,evOn,annShow,setEvt:v=>{EVT=v;annShow()},setAnn:v=>{ANN=v;annShow()},banned:()=>BANNED,setBan:v=>{BANNED=v;banShow()},fbErr,openCash,CASH,posPay,POS,openBank,cardNo,FR,raceRank:()=>G.race&&raceRank(),ONLINE:()=>ONLINE,cloudSaveNow,CI,NC,startChase,chaseUpdate,renderChar,M,MINIS,startMini,finishMini,resumeAfterMini,update,curU,saveUsers,renderShop,refresh,boxes,startGame,gameOver,win,setCity,CITIES,tiles,K,press,release};
 }
 </script>
 </body>
