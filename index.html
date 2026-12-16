@@ -459,6 +459,17 @@ input::placeholder{color:rgba(255,255,255,.55)}
 .keys i{font-style:normal;display:grid;place-items:center;height:24px;border-radius:7px;background:linear-gradient(#5a5a64,#3b3b43);color:#eee;font:800 12px sans-serif;box-shadow:0 2px 0 #111114}
 .keys i.r{background:#c0392b}.keys i.g{background:#1e8c45}
 #pos.done .keys{max-height:0;opacity:0;margin-top:0}
+#pos.nfc .posTrack{z-index:3}
+#pos.nfc .term .lip{opacity:0}
+#pos.nfc .posArrow{right:auto;left:52%;top:10px;letter-spacing:0;animation:posArrD 1s ease-in-out infinite}
+@keyframes posArrD{0%,100%{transform:translateY(-6px);opacity:.35}50%{transform:translateY(6px);opacity:1}}
+.lcd{position:relative}
+.nfcMk{position:absolute;inset-inline-end:10px;top:50%;width:36px;height:36px;margin-top:-18px;opacity:0;transition:opacity .3s;pointer-events:none}
+#pos.nfc.ready .nfcMk,#pos.read .nfcMk{opacity:1;animation:nfcP 1.1s ease-in-out infinite}
+@keyframes nfcP{50%{transform:scale(1.15)}}
+#pos.nfc .lcd{padding-inline-end:52px}
+#pos.read .lcd{box-shadow:inset 0 3px 10px rgba(0,0,0,.7),0 0 0 3px #0d0d10,0 0 22px 6px rgba(120,255,140,.6)}
+.posCard .pcN{position:absolute;top:9%;right:7%;left:auto;width:10%}
 .term .brand{text-align:center;margin-top:10px;font:800 11px sans-serif;letter-spacing:.14em;color:#9b9ba8}
 .term .pslot{height:6px;margin:10px 22px 0;border-radius:3px;background:#08080a;box-shadow:inset 0 2px 3px rgba(0,0,0,.95)}
 .rcpt{grid-area:rcpt;position:relative;z-index:1;margin:-10px 36px 0;max-height:0;overflow:hidden;transition:max-height 1.7s linear}
@@ -483,12 +494,12 @@ input::placeholder{color:rgba(255,255,255,.55)}
 <div id="pos" class="hide" role="dialog" aria-modal="true">
  <div class="posBox">
   <div class="posTrack" id="posTrack" dir="ltr">
-   <div class="posCard" id="posCard" tabindex="0" aria-label="Badia card: slide it to the right to pay"><b>بنك البادية</b><svg viewBox="0 0 54 42"><rect x="1" y="1" width="52" height="40" rx="8" fill="#e2b545" stroke="#8a6212" stroke-width="1.5"/><path d="M1 15h16m20 0h16M1 27h16m20 0h16M17 1v40M37 1v40" stroke="#8a6212" stroke-width="1.6" fill="none"/></svg><em id="posCardN">•••• 0000</em></div>
+   <div class="posCard" id="posCard" tabindex="0" aria-label="Badia card: slide it to the right to pay"><b>بنك البادية</b><svg viewBox="0 0 54 42"><rect x="1" y="1" width="52" height="40" rx="8" fill="#e2b545" stroke="#8a6212" stroke-width="1.5"/><path d="M1 15h16m20 0h16M1 27h16m20 0h16M17 1v40M37 1v40" stroke="#8a6212" stroke-width="1.6" fill="none"/></svg><em id="posCardN">•••• 0000</em><svg class="pcN" viewBox="0 0 24 28" fill="none" stroke="#fff8ec" stroke-width="2.6" stroke-linecap="round"><path d="M5 9c2 3 2 7 0 10"/><path d="M10 6c3.5 4.5 3.5 11.5 0 16"/><path d="M15 3c5 6 5 16 0 22"/></svg></div>
    <div class="posArrow">›››</div>
   </div>
   <div class="term">
    <div class="lip"></div>
-   <div class="lcd" id="posLcd"><div class="l1" id="posL1"></div><div class="l2" id="posL2"></div><div class="l3" id="posL3"></div><div class="l4" id="posL4"></div></div>
+   <div class="lcd" id="posLcd"><svg class="nfcMk" viewBox="0 0 24 24" fill="none" stroke="#b8f5aa" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.5c1.6 2.2 1.6 4.8 0 7"/><path d="M10 6c2.8 3.6 2.8 8.4 0 12"/><path d="M14 3.5c4 5 4 12 0 17"/></svg><div class="l1" id="posL1"></div><div class="l2" id="posL2"></div><div class="l3" id="posL3"></div><div class="l4" id="posL4"></div></div>
    <div class="keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="r">✕</i><i>0</i><i class="g">✓</i></div>
    <div class="brand">BADIA POS · بنك البادية</div>
    <div class="pslot"></div>
@@ -1897,17 +1908,19 @@ const POS={st:'',price:0,label:'',place:'',apply:null,res:null,x:0,drag:null,tm:
 const posEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function posLines(a,b,c,d,cls){[a,b,c,d].forEach((v,i)=>{const el=$('#posL'+(i+1));el.textContent=v||'';el.className='l'+(i+1)+(cls&&cls[i]?' '+cls[i]:'')})}
 function posMax(){return Math.max(1,$('#posTrack').clientWidth-$('#posCard').offsetWidth)}
-function posSet(x,anim){const c=$('#posCard');c.style.transition=anim?'transform .4s cubic-bezier(.2,.8,.2,1)':'none';c.style.transform='translateX('+x+'px)';POS.x=x}
+function posSet(x,anim,y){y=y||0;const c=$('#posCard');c.style.transition=anim?'transform .4s cubic-bezier(.2,.8,.2,1)':'none';c.style.transform='translate('+x+'px,'+y+'px)';POS.x=x;POS.y=y}
 function posClear(){POS.tm.forEach(clearTimeout);POS.tm=[]}
 function posLater(f,ms){POS.tm.push(setTimeout(f,ms))}
-function posReady(){POS.st='ready';$('#pos').classList.add('ready');posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',T2('SWIPE CARD ›››','مرّر البطاقة ›››'),[0,0,0,'blink'])}
+function posReady(){POS.st='ready';$('#pos').classList.add('ready');posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',POS.mode==='tap'?T2('TAP CARD ON SCREEN','قرّب البطاقة عالشاشة'):T2('SWIPE CARD ›››','مرّر البطاقة ›››'),[0,0,0,'blink'])}
 function posPay(price,label,apply,place){if(POS.st)return Promise.resolve(false);const u=curU();if(!u)return Promise.resolve(false);
 POS.price=price;POS.label=label;POS.apply=apply;POS.place=place||T2('Camel Run Shop','متجر جمل الأردن');posClear();
 $('#posCardN').textContent='•••• '+cardNo(u).slice(-4);$('#posCancel').textContent=T2('Cancel','إلغاء');$('#posDone').textContent=T2('Done','تمام');$('#posRin').innerHTML='';
-const P=$('#pos');P.classList.remove('done');P.classList.remove('hide');posSet(0);posReady();tone(988,.06,'square',.03);
+POS.mode=window.__POS_MODE||(Math.random()<.5?'tap':'swipe');const P=$('#pos');P.classList.remove('done','read');P.classList.toggle('nfc',POS.mode==='tap');$('#pos .posArrow').textContent=POS.mode==='tap'?'⇩':'›››';P.classList.remove('hide');posSet(0);posReady();tone(988,.06,'square',.03);
 return new Promise(r=>{POS.res=r})}
-function posClose(ok){posClear();POS.drag=null;const r=POS.res;POS.res=null;POS.st='';$('#pos').classList.add('hide');$('#pos').classList.remove('ready');if(r)r(!!ok)}
-function posSwiped(){if(POS.st!=='ready')return;POS.st='proc';$('#pos').classList.remove('ready');posSet(posMax(),true);tone(200,.28,'sawtooth',.03,3);
+function posClose(ok){posClear();POS.drag=null;$('#pos').classList.remove('read');const r=POS.res;POS.res=null;POS.st='';$('#pos').classList.add('hide');$('#pos').classList.remove('ready');if(r)r(!!ok)}
+function posSwiped(){if(POS.st!=='ready')return;POS.st='proc';POS.how='swipe';$('#pos').classList.remove('ready');posSet(posMax(),true);tone(200,.28,'sawtooth',.03,3);posProcess()}
+function posTapped(){if(POS.st!=='ready')return;POS.st='proc';POS.how='tap';POS.drag=null;const P=$('#pos');P.classList.remove('ready');P.classList.add('read');tone(2093,.09,'square',.05);tone(2637,.12,'square',.05,0,.1);posLater(()=>{posSet(0,true,0);P.classList.remove('read')},550);posProcess()}
+function posProcess(){
 let k=0;posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('PROCESSING','جاري الدفع'),'');
 const dots=()=>{if(POS.st!=='proc')return;k=(k+1)%4;$('#posL3').textContent=T2('PROCESSING','جاري الدفع')+'.'.repeat(k);tone(880,.05,'square',.025);posLater(dots,260)};posLater(dots,260);
 posLater(()=>{const u=curU();if(POS.st!=='proc')return;if(!u||u.wallet<POS.price){POS.st='bad';posLines(T2('BADIA BANK','بنك البادية'),'✕ '+T2('DECLINED','مرفوضة'),T2('Not enough dinars','ما معك دنانير كفاية'),'',[0,'bad','bad']);tone(220,.35,'square',.06);posLater(()=>posClose(false),1700);return}
@@ -1916,14 +1929,18 @@ pr.then(()=>{if(POS.st!=='proc')return;POS.st='ok';const left=wfmt(u),pd=POS.pri
 posLines('✓ '+T2('APPROVED','تمت العملية'),POS.label,T2('PAID  ','دفعت  ')+pd+' د',T2('LEFT  ','ضلّ معك  ')+left+' د',['ok',0,0,'ok']);
 tone(1046,.12,'triangle',.07);tone(1568,.22,'triangle',.07,0,.12);
 const d=new Date(),z=n=>String(n).padStart(2,'0');
-$('#posRin').innerHTML='<div class="rh">بنك البادية · BADIA BANK</div><div class="rs">'+posEsc(POS.place)+'</div><hr><div class="rr"><span>'+posEsc(POS.label)+'</span><span>'+pd+' د</span></div><hr><div class="rr rb"><span>'+T2('PAID','دفعت')+'</span><span>'+pd+' د</span></div><div class="rr rb"><span>'+T2('LEFT','الباقي')+'</span><span>'+left+' د</span></div><div class="rr"><span>'+T2('CARD','البطاقة')+'</span><span>•••• '+cardNo(u).slice(-4)+'</span></div><div class="rr"><span>'+z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+'</span><span>'+z(d.getHours())+':'+z(d.getMinutes())+'</span></div><hr><div class="rh">'+T2('THANK YOU!','شكراً إلك!')+'</div>';
+$('#posRin').innerHTML='<div class="rh">بنك البادية · BADIA BANK</div><div class="rs">'+posEsc(POS.place)+'</div><hr><div class="rr"><span>'+posEsc(POS.label)+'</span><span>'+pd+' د</span></div><hr><div class="rr rb"><span>'+T2('PAID','دفعت')+'</span><span>'+pd+' د</span></div><div class="rr rb"><span>'+T2('LEFT','الباقي')+'</span><span>'+left+' د</span></div><div class="rr"><span>'+T2('CARD','البطاقة')+'</span><span>•••• '+cardNo(u).slice(-4)+'</span></div><div class="rr"><span>'+T2('PAID BY','طريقة الدفع')+'</span><span>'+(POS.how==='tap'?T2('Contactless ((·))','بدون لمس ((·))'):T2('Card swipe','سحب البطاقة'))+'</span></div><div class="rr"><span>'+z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+'</span><span>'+z(d.getHours())+':'+z(d.getMinutes())+'</span></div><hr><div class="rh">'+T2('THANK YOU!','شكراً إلك!')+'</div>';
 posLater(()=>{$('#pos').classList.add('done');for(let i=0;i<12;i++)tone(i%2?170:140,.05,'square',.022,0,i*.12)},450)},e=>{if(POS.st!=='proc')return;POS.st='bad';posLines(T2('BADIA BANK','بنك البادية'),'✕ '+T2('DECLINED','مرفوضة'),(e&&e.posMsg)||T2('Please try again','جرّب كمان مرة'),'',[0,'bad','bad']);tone(220,.35,'square',.06);posLater(()=>posClose(false),2000)})},1300)}
 (()=>{const c=$('#posCard');
-c.addEventListener('pointerdown',e=>{if(POS.st!=='ready')return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.remove('wig');POS.drag={x0:e.clientX-POS.x,moved:false,max:posMax()};$('#posTrack').classList.add('drag')});
-c.addEventListener('pointermove',e=>{const d=POS.drag;if(!d)return;const x=Math.max(0,Math.min(d.max,e.clientX-d.x0));if(x>6)d.moved=true;posSet(x)});
-const up=()=>{const d=POS.drag;if(!d)return;POS.drag=null;$('#posTrack').classList.remove('drag');if(POS.st!=='ready')return;if(POS.x>=d.max*.82){posSwiped();return}posSet(0,true);if(d.moved){posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',T2('SWIPE ALL THE WAY','مرّرها للآخر'),[0,0,0,'bad']);tone(300,.12,'square',.04);posLater(()=>{if(POS.st==='ready')posReady()},1300)}else{void c.offsetWidth;c.classList.add('wig')}};
+const overScreen=()=>{const a=c.getBoundingClientRect(),b=$('#posLcd').getBoundingClientRect(),mx=a.left+a.width/2,my=a.top+a.height/2;return mx>b.left-10&&mx<b.right+10&&my>b.top-14&&my<b.bottom+14};
+const tapLoop=()=>{const d=POS.drag;if(!d||!d.tap||POS.st!=='ready')return;if(overScreen()){if(!d.hold){d.hold=performance.now();$('#pos').classList.add('read');$('#posL4').textContent=T2('READING…','عم نقرأ البطاقة…');$('#posL4').className='l4';tone(1760,.05,'square',.03)}else if(performance.now()-d.hold>=450){posTapped();return}}else if(d.hold){d.hold=0;$('#pos').classList.remove('read');posReady()}requestAnimationFrame(tapLoop)};
+c.addEventListener('pointerdown',e=>{if(POS.st!=='ready')return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.remove('wig');if(POS.mode==='tap'){POS.drag={tap:1,x0:e.clientX-POS.x,y0:e.clientY-POS.y,sx:e.clientX,sy:e.clientY,moved:false,hold:0};$('#posTrack').classList.add('drag');requestAnimationFrame(tapLoop);return}POS.drag={x0:e.clientX-POS.x,moved:false,max:posMax()};$('#posTrack').classList.add('drag')});
+c.addEventListener('pointermove',e=>{const d=POS.drag;if(!d)return;if(d.tap){const x=clamp(e.clientX-d.x0,-60,posMax()+60),y=clamp(e.clientY-d.y0,-30,320);if(Math.abs(e.clientX-d.sx)+Math.abs(e.clientY-d.sy)>8)d.moved=true;posSet(x,false,y);return}const x=Math.max(0,Math.min(d.max,e.clientX-d.x0));if(x>6)d.moved=true;posSet(x)});
+const up=()=>{const d=POS.drag;if(!d)return;POS.drag=null;$('#posTrack').classList.remove('drag');if(POS.st!=='ready')return;
+if(d.tap){$('#pos').classList.remove('read');posSet(0,true,0);if(d.moved){posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',T2('HOLD IT ON THE SCREEN','ثبّتها عالشاشة'),[0,0,0,'bad']);tone(300,.12,'square',.04);posLater(()=>{if(POS.st==='ready')posReady()},1300)}else{void c.offsetWidth;c.classList.add('wig')}return}
+if(POS.x>=d.max*.82){posSwiped();return}posSet(0,true);if(d.moved){posLines(T2('BADIA BANK','بنك البادية'),POS.label,T2('TOTAL ','المجموع ')+POS.price+' د',T2('SWIPE ALL THE WAY','مرّرها للآخر'),[0,0,0,'bad']);tone(300,.12,'square',.04);posLater(()=>{if(POS.st==='ready')posReady()},1300)}else{void c.offsetWidth;c.classList.add('wig')}};
 c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('lostpointercapture',up);
-c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' '||e.key==='ArrowRight')&&POS.st==='ready'){e.preventDefault();posSwiped()}});
+c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' '||e.key==='ArrowRight'||e.key==='ArrowDown')&&POS.st==='ready'){e.preventDefault();if(POS.mode==='tap')posTapped();else posSwiped()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&POS.st==='ready')posClose(false)});
 $('#posCancel').onclick=()=>{if(POS.st==='ready'){sfx.click();posClose(false)}};
 $('#posDone').onclick=()=>{if(POS.st==='ok'){sfx.click();posClose(true)}};})();
