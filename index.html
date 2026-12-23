@@ -232,7 +232,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
   <p class="gift" id="gift"></p>
   <div class="annBar hide" id="annBar"><p id="annT"></p><p class="ev" id="evT"></p><p class="ev" id="snT"></p><button id="annX" aria-label="Hide">✕</button></div>
   <button class="btn" id="playBtn" data-t="play">Play</button>
-  <button class="btn" id="dtBtn" style="background:linear-gradient(#1fb3a8,#0f6f69);box-shadow:0 6px 0 #0a4a46;color:#fff">🏙️ <span id="dtL">Downtown · Sahra City</span></button>
+  <button class="btn" id="dtBtn" style="background:linear-gradient(#1fb3a8,#0f6f69);box-shadow:0 6px 0 #0a4a46;color:#fff">🏘️ <span id="dtL">Al-Hara · The village</span></button>
   <button class="btn" id="raceBtn" data-t="race" style="display:none;background:#7d3c98;box-shadow:0 6px 0 #4a2060">Online race</button>
   <button class="btn ghost" id="friendsBtn" style="display:none"><span data-t="friends">Friends</span><span class="badge" id="fBadge" style="display:none"></span></button>
   <button class="btn y" id="charBtn" data-t="char">Character</button>
@@ -719,7 +719,7 @@ input::placeholder{color:rgba(255,255,255,.55)}
 <section id="sBdg" class="scr hide"><div class="panel bdgP"><h2>🏆 <span id="bdgH">Badges</span></h2><p class="note" id="bdgN"></p><div class="bdgGrid" id="bdgGrid"></div><p class="note" id="bdgInfo"></p><button class="btn" id="bdgBack" data-t="back">Back</button></div></section>
 <div id="nmPop" role="status"><span class="nmi" id="nmIc">🏆</span><p id="nmT"></p></div>
 
-<div id="dtLoad" class="hide" style="position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(circle,#3a2410,#0d0704);color:#fff;font:800 18px Cairo,sans-serif;text-align:center"><div><div style="font-size:64px">🏙️🐪</div><p id="dtLT">Loading…</p><div style="width:200px;height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 auto"><i id="dtBar" style="display:block;height:100%;width:30%;background:#f5c542;animation:dtB 1.2s infinite ease-in-out"></i></div></div></div>
+<div id="dtLoad" class="hide" style="position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(circle,#3a2410,#0d0704);color:#fff;font:800 18px Cairo,sans-serif;text-align:center"><div><div style="font-size:64px">🏘️🌴</div><p id="dtLT">Loading…</p><div style="width:200px;height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 auto"><i id="dtBar" style="display:block;height:100%;width:30%;background:#f5c542;animation:dtB 1.2s infinite ease-in-out"></i></div></div></div>
 <style>#dtLoad.hide{display:none!important}@keyframes dtB{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}</style>
 <!-- SHOP -->
 <section id="sShop" class="scr hide">
@@ -1320,7 +1320,7 @@ CH_OPTS.forEach(row=>{if(row.shop)(SHOP[row.k]||[]).forEach(([id,p])=>{if(p>0)ow
 try{(CTHEMES||[]).forEach(([id,p])=>{if(p>0)own('card:'+id)})}catch(e){}try{(PETS||[]).forEach(([id])=>own('pet:'+id))}catch(e){}(SHOP.city||[]).forEach(([id])=>{if(!u.cities.includes(id)){u.cities.push(id);ch=true}});
 (SHOP.power||[]).forEach(([id])=>{if((u.items[id]||0)<99){u.items[id]=99;ch=true}});
 try{if(bstVip(u))ch=true}catch(e){}if(ch)saveUsers()}
-function refresh(){const u=curU();vipUnlock(u);refreshLook();$('#admBtn').style.display=u&&u.vip?'':'none';try{$('#misL').textContent=T2('Missions','المهمات');$('#bdgL').textContent=T2('Badges','الأوسمة');if(u)misBadge()}catch(e){}try{annShow()}catch(e){}$('#welcome').textContent=u?t('welcome')+u.name+(u.vip?' ♛':'')+(u.char.cname?' · '+t('camelIs')+u.char.cname:''):'';if(u){try{lvOf(u);$('#welcome').textContent+=' · ⭐ '+T2('Lv ','مستوى ')+u.lvl;$('#dtL').textContent=T2('Downtown · Sahra City','داون تاون · مدينة الصحرا')}catch(e){}}$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);
+function refresh(){const u=curU();vipUnlock(u);refreshLook();$('#admBtn').style.display=u&&u.vip?'':'none';try{$('#misL').textContent=T2('Missions','المهمات');$('#bdgL').textContent=T2('Badges','الأوسمة');if(u)misBadge()}catch(e){}try{annShow()}catch(e){}$('#welcome').textContent=u?t('welcome')+u.name+(u.vip?' ♛':'')+(u.char.cname?' · '+t('camelIs')+u.char.cname:''):'';if(u){try{lvOf(u);$('#welcome').textContent+=' · ⭐ '+T2('Lv ','مستوى ')+u.lvl;$('#dtL').textContent=T2('Al-Hara · The village','الحارة · القرية')}catch(e){}}$('#wallet1').textContent=wfmt(u);$('#wallet2').textContent=wfmt(u);
 if(u){if(!u.cities.includes(G.startCity))G.startCity='aqaba';$('#startChips').innerHTML=u.cities.filter(id=>CI(id)>=0).sort((a,b)=>CI(a)-CI(b)).map(id=>`<button data-sc="${id}" class="${id===G.startCity?'on':''}">${S.lang==='ar'?CITIES[CI(id)].ar:CITIES[CI(id)].en}</button>`).join('');const pw=SHOP.power.filter(p=>u.items[p[0]]>0);$('#puChips').innerHTML=pw.length?pw.map(p=>`<button data-pu="${p[0]}" class="${u.use[p[0]]?'on':''}">${S.lang==='ar'?p[3]:p[2]} ×${u.items[p[0]]}</button>`).join(''):`<p>${t('noPU')}</p>`;if(!$('#sShop').classList.contains('hide'))renderShop()}$('#menuBest').innerHTML=bestsHTML();$('#setBest').innerHTML=bestsHTML();
 $('#dlist').innerHTML=[['easy','e',1],['medium','m',2],['hard','h',3]].map(([d,c,n])=>`<button class="dcard ${c}" data-d="${d}"><span class="sp">${[1,2,3].map(i=>`<i class="${i>n?'o':''}"></i>`).join('')}</span><span><b>${t(d)}</b><span>${t(d+'D')}</span></span><em>${t('best')}: ${(u&&u.best[d])||0}</em></button>`).join('')}
 function applyLang(){const L=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!=null)e.textContent=v});$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));$$('[data-snd]').forEach(b=>b.classList.toggle('on',(b.dataset.snd==='1')===!!S.sound));$$('[data-eye]').forEach(b=>{b.textContent=$('#'+b.dataset.eye).type==='password'?L.show:L.hide});$('#aGo').textContent=authMode==='up'?L.create:L.enter;if(ONLINE){$('#aNote').textContent=L.online;$('#topBtn').style.display='';$('#raceBtn').style.display='';$('#friendsBtn').style.display='';$('#fName').placeholder=L.fPh;renderFriends()}refresh();if(G.mode==='play'||G.mode==='pause')hud()}
@@ -2112,12 +2112,12 @@ var LVMAX=100;function lvNeed(l){return 60+15*l}
 function lvOf(u){u.lvl=Math.max(1,Math.min(100,(u.lvl|0)||1));u.xp=Math.max(0,u.xp|0);return u.lvl}
 function addXP(n){const u=curU();if(!u||!(n>0))return 0;lvOf(u);if(u.lvl>=LVMAX)return 0;u.xp+=Math.round(n);let ups=0;while(u.lvl<LVMAX&&u.xp>=lvNeed(u.lvl)){u.xp-=lvNeed(u.lvl);u.lvl++;ups++;const rw=25+5*u.lvl;u.wallet+=rw;try{if(window.DT&&DT.on)DT.levelUp(u.lvl,rw);else nmPop('⭐',T2('Level up! Level '+u.lvl+' · +'+rw+' د','مستوى جديد! المستوى '+u.lvl+' · +'+rw+' د'))}catch(e){}}if(u.lvl>=LVMAX)u.xp=0;return ups}
 /* ---------- Downtown: Sahra City (3D, loads on demand) ---------- */
-var DTV='20261223a';let DTP=null;
+var DTV='20261223v1';let DTP=null;
 function webglOk(){try{const c=document.createElement('canvas');return!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 function openDowntown(){const u=curU();if(!u)return;sfx.click();if(!webglOk()){nmPop('🏙️',T2('Your browser does not support 3D (WebGL).','متصفحك ما بدعم الـ3D (WebGL).'));return}if(window.DT&&DT.start){DT.start();return}
 window.__CR={S,curU,saveUsers,refresh,posPay,T2,tone,sfx,fmtN,bankOf,bankId,cardNo,CAMELS,G,LS,show,playUI,goMenu,rtInit,myUid,srvNow,ONLINE,lvOf,lvNeed,addXP,LVMAX:100,ac};
-const L=$('#dtLoad');L.classList.remove('hide');$('#dtLT').textContent=T2('Loading Sahra City…','جاري تحميل مدينة الصحرا…');
-DTP=DTP||(async()=>{if(!window.THREE)await loadJS('three.min.js?v=149');await loadJS('downtown.js?v='+DTV)})();
+const L=$('#dtLoad');L.classList.remove('hide');$('#dtLT').textContent=T2('Loading the village…','جاري تحميل الحارة…');
+DTP=DTP||(async()=>{if(!window.THREE)await loadJS('three.min.js?v=149');await loadJS('village.js?v='+DTV)})();
 DTP.then(()=>{L.classList.add('hide');DT.start()}).catch(e=>{console.warn(e);DTP=null;$('#dtLT').textContent=T2("Couldn't load the city. Check your internet and try again.",'ما قدرنا نحمّل المدينة. تأكد من النت وجرّب كمان مرة.');setTimeout(()=>L.classList.add('hide'),2600)})}
 $('#dtBtn').onclick=openDowntown;
 /* ---------- Badia Cash: send dinars to any player by name ---------- */
