@@ -1783,8 +1783,8 @@ const fClick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const fid=b
 $('#fReqs').onclick=fClick;$('#fList').onclick=fClick;
 $('#friendsBtn').onclick=()=>{sfx.click();fMsg('');show('sFriends');renderFriends(1);if(!FR.uid)friendsInit()};$('#fBack').onclick=()=>goMenu();
 function hideInv(){$('#invPop').classList.remove('show')}
-function checkInvite(){const iv=FR.pend;if(!iv||FR.inv&&FR.inv.at===iv.at&&FR.inv.fid===iv.fid&&$('#invPop').classList.contains('show'))return;if(G.mode!=='attract'||G.race)return;if(LOB&&LOB.mode==='p'&&LOB.code===iv.code)return;FR.inv=iv;$('#invT').textContent=String(iv.n||'?')+(iv.ow?' ♛':'')+T2(' invited you to a race!',' عزمك على سباق!');$('#invPop').classList.add('show');tone(880,.1,'triangle',.06);tone(1175,.14,'triangle',.06,0,.1)}
-$('#invYes').onclick=async()=>{const iv=FR.inv;hideInv();FR.pend=null;if(!iv)return;try{await RT.ref('inv/'+FR.uid+'/'+iv.fid).remove()}catch(e){}if(LOB)await olLeave('');openOnline();$('#pCode').value=iv.code;partyJoin()};
+function checkInvite(){const iv=FR.pend;if(!iv||FR.inv&&FR.inv.at===iv.at&&FR.inv.fid===iv.fid&&$('#invPop').classList.contains('show'))return;if(G.mode!=='attract'&&G.mode!=='town'||G.race)return;if(LOB&&LOB.mode==='p'&&LOB.code===iv.code)return;FR.inv=iv;$('#invT').textContent=String(iv.n||'?')+(iv.ow?' ♛':'')+T2(' invited you to a race!',' عزمك على سباق!');$('#invPop').classList.add('show');tone(880,.1,'triangle',.06);tone(1175,.14,'triangle',.06,0,.1)}
+$('#invYes').onclick=async()=>{const iv=FR.inv;hideInv();FR.pend=null;if(!iv)return;try{await RT.ref('inv/'+FR.uid+'/'+iv.fid).remove()}catch(e){}if(G.mode==='town'&&window.DT&&DT.stop){DT.stop();hideInv();await new Promise(r=>setTimeout(r,300))}if(LOB)await olLeave('');openOnline();$('#pCode').value=iv.code;partyJoin()};
 $('#invNo').onclick=()=>{const iv=FR.inv;hideInv();FR.pend=null;if(iv&&RT)RT.ref('inv/'+FR.uid+'/'+iv.fid).remove().catch(()=>{})};
 
 /* ---------- auth ---------- */
@@ -2112,10 +2112,10 @@ var LVMAX=100;function lvNeed(l){return 60+15*l}
 function lvOf(u){u.lvl=Math.max(1,Math.min(100,(u.lvl|0)||1));u.xp=Math.max(0,u.xp|0);return u.lvl}
 function addXP(n){const u=curU();if(!u||!(n>0))return 0;lvOf(u);if(u.lvl>=LVMAX)return 0;u.xp+=Math.round(n);let ups=0;while(u.lvl<LVMAX&&u.xp>=lvNeed(u.lvl)){u.xp-=lvNeed(u.lvl);u.lvl++;ups++;const rw=25+5*u.lvl;u.wallet+=rw;try{if(window.DT&&DT.on)DT.levelUp(u.lvl,rw);else nmPop('⭐',T2('Level up! Level '+u.lvl+' · +'+rw+' د','مستوى جديد! المستوى '+u.lvl+' · +'+rw+' د'))}catch(e){}}if(u.lvl>=LVMAX)u.xp=0;return ups}
 /* ---------- Downtown: Sahra City (3D, loads on demand) ---------- */
-var DTV='20261224v4';let DTP=null;
+var DTV='20261224v5';let DTP=null;
 function webglOk(){try{const c=document.createElement('canvas');return!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 function openDowntown(){const u=curU();if(!u)return;sfx.click();if(!webglOk()){nmPop('🏙️',T2('Your browser does not support 3D (WebGL).','متصفحك ما بدعم الـ3D (WebGL).'));return}if(window.DT&&DT.start){DT.start();return}
-window.__CR={S,curU,saveUsers,refresh,posPay,T2,tone,sfx,fmtN,bankOf,bankId,cardNo,CAMELS,G,LS,show,playUI,goMenu,rtInit,myUid,srvNow,ONLINE,lvOf,lvNeed,addXP,LVMAX:100,ac};
+window.__CR={S,curU,saveUsers,refresh,posPay,T2,tone,sfx,fmtN,bankOf,bankId,cardNo,CAMELS,G,LS,show,playUI,goMenu,rtInit,myUid,srvNow,ONLINE,isOnline:()=>ONLINE,inviteFriend,lvOf,lvNeed,addXP,LVMAX:100,ac};
 const L=$('#dtLoad');L.classList.remove('hide');$('#dtLT').textContent=T2('Loading the village…','جاري تحميل الحارة…');
 DTP=DTP||(async()=>{if(!window.THREE)await loadJS('three.min.js?v=149');await loadJS('village.js?v='+DTV)})();
 DTP.then(()=>{L.classList.add('hide');DT.start()}).catch(e=>{console.warn(e);DTP=null;$('#dtLT').textContent=T2("Couldn't load the city. Check your internet and try again.",'ما قدرنا نحمّل المدينة. تأكد من النت وجرّب كمان مرة.');setTimeout(()=>L.classList.add('hide'),2600)})}
