@@ -1,0 +1,23 @@
+{
+ "id": "./",
+ "name": "Camel Run Jordan · جمل الأردن",
+ "short_name": "Camel Run",
+ "description": "Race your camel across Jordan and live in Al-Hara, the old village. By Baker.",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": ["fullscreen", "standalone"],
+ "orientation": "any",
+ "background_color": "#1d0e08",
+ "theme_color": "#1d0e08",
+ "categories": ["games"],
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "screenshots": [
+  {"src": "shot-hara.jpg", "sizes": "540x1170", "type": "image/jpeg", "form_factor": "narrow", "label": "Al-Hara, the old village"},
+  {"src": "shot-run.jpg", "sizes": "540x1170", "type": "image/jpeg", "form_factor": "narrow", "label": "Camel race"}
+ ]
+}
