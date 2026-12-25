@@ -2160,7 +2160,7 @@ var LVMAX=100;function lvNeed(l){return 60+15*l}
 function lvOf(u){u.lvl=Math.max(1,Math.min(100,(u.lvl|0)||1));u.xp=Math.max(0,u.xp|0);return u.lvl}
 function addXP(n){const u=curU();if(!u||!(n>0))return 0;lvOf(u);if(u.lvl>=LVMAX)return 0;u.xp+=Math.round(n);let ups=0;while(u.lvl<LVMAX&&u.xp>=lvNeed(u.lvl)){u.xp-=lvNeed(u.lvl);u.lvl++;ups++;const rw=5+u.lvl;u.wallet+=rw;try{if(window.DT&&DT.on)DT.levelUp(u.lvl,rw);else nmPop('⭐',T2('Level up! Level '+u.lvl+' · +'+rw+' د','مستوى جديد! المستوى '+u.lvl+' · +'+rw+' د'))}catch(e){}}if(u.lvl>=LVMAX)u.xp=0;return ups}
 /* ---------- Downtown: Sahra City (3D, loads on demand) ---------- */
-var DTV='20261225v37';let DTP=null;
+var DTV='20261225v38';let DTP=null;
 function webglOk(){try{const c=document.createElement('canvas');return!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 /* ---------- Download game: puts it on the phone as an app (free, no store) ---------- */
 const DL={p:0,st:'',sw:null};const DLU='https://camelrunjo.github.io/Camel-run/';
