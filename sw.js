@@ -1,7 +1,7 @@
 /* Camel Run Jordan: keeps the whole game on the phone, so it opens without internet.
    Only starts when somebody taps "Download game" or opens the installed app. */
-const V='20261225v40',C='camelrun-'+V,X='camelrun-extra';
-const CORE=[['./',36],['three.min.js?v=149',60],['village.js?v='+V,62],['manifest.webmanifest',1],['camel-192.png',7],['camel-512.png',32]];
+const V='20261226v41',C='camelrun-'+V,X='camelrun-extra';
+const CORE=[['./',36],['three.min.js?v=149',60],['village.js?v='+V,62],['goods.webp?v='+V,48],['manifest.webmanifest',1],['camel-192.png',7],['camel-512.png',32]];
 const FB='https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-',FONT='https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@600;700&display=swap';
 const MORE=[['adhan1.mp3',205],[FB+'app-compat.js',5],[FB+'auth-compat.js',18],[FB+'firestore-compat.js',45],[FB+'database-compat.js',22],[FONT,30]];
 const ALL=[...CORE,...MORE].reduce((a,q)=>a+q[1],0);
